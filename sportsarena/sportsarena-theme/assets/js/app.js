@@ -503,6 +503,27 @@
 			} catch ( e ) {}
 		} );
 	}
+	/* Share: native share sheet on phones, otherwise copy the link. */
+	document.querySelectorAll( '[data-sa-copy]' ).forEach( function ( btn ) {
+		btn.addEventListener( 'click', function () {
+			var url = btn.getAttribute( 'data-sa-copy' );
+			var done = function () {
+				var text = btn.querySelector( '.sa-share__copy-text' );
+				if ( text ) {
+					var before = text.textContent;
+					text.textContent = btn.getAttribute( 'data-sa-copied' ) || before;
+					setTimeout( function () {
+						text.textContent = before;
+					}, 2000 );
+				}
+			};
+			if ( navigator.share && window.matchMedia && window.matchMedia( '(pointer: coarse)' ).matches ) {
+				navigator.share( { title: document.title, url: url } ).catch( function () {} );
+			} else if ( navigator.clipboard ) {
+				navigator.clipboard.writeText( url ).then( done ).catch( function () {} );
+			}
+		} );
+	} );
 	document.querySelectorAll( '[data-sa-retry]' ).forEach( function ( btn ) {
 		btn.addEventListener( 'click', function () {
 			window.location.reload();

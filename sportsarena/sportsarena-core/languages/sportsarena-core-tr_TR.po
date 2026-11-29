@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: SportsArena Core 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sportsarena-core\n"
 "POT-Creation-Date: 2026-11-29T00:04:04+00:00\n"
-"PO-Revision-Date: 2026-11-29T00:04:04+00:00\n"
+"PO-Revision-Date: 2026-11-29T00:29:58+00:00\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: tr_TR\n"
 "Language: tr_TR\n"
@@ -58,6 +58,7 @@ msgstr "Sayfalar ve içerik"
 
 #: includes/admin/class-adsense-check.php:75
 #: includes/admin/class-settings.php:46
+#: includes/admin/class-setup-checklist.php:82
 msgid "الإعلانات"
 msgstr "Reklamlar"
 
@@ -125,6 +126,7 @@ msgid "اختر «اسم المقالة» من الإعدادات > الرواب
 msgstr "Ayarlar > Kalıcı bağlantılar bölümünden «Yazı adı»nı seçin."
 
 #: includes/admin/class-adsense-check.php:92
+#: includes/admin/class-setup-checklist.php:72
 msgid "اسم الموقع ووصفه"
 msgstr "Site başlığı ve sloganı"
 
@@ -295,6 +297,7 @@ msgstr ""
 
 #: includes/admin/class-adsense-check.php:168
 #: includes/admin/class-settings.php:624
+#: includes/admin/class-setup-checklist.php:79
 msgid "حذف البيانات التجريبية"
 msgstr "Demo verilerini sil"
 
@@ -846,6 +849,8 @@ msgid "يظهر الخبر في صفحات هذه اللغة فقط."
 msgstr "Haber yalnızca bu dildeki sayfalarda görünür."
 
 #: includes/admin/class-settings.php:45
+#: includes/admin/class-setup-checklist.php:76
+#: includes/admin/class-setup-checklist.php:77
 msgid "البيانات والمزامنة"
 msgstr "Veri ve senkronizasyon"
 
@@ -858,6 +863,7 @@ msgid "السجل"
 msgstr "Kayıt"
 
 #: includes/admin/class-settings.php:49
+#: includes/admin/class-setup-checklist.php:79
 msgid "الأدوات"
 msgstr "Araçlar"
 
@@ -886,6 +892,7 @@ msgid "مزوّدو البيانات"
 msgstr "Veri sağlayıcılar"
 
 #: includes/admin/class-settings.php:299
+#: includes/admin/class-setup-checklist.php:77
 msgid "تفعيل المزامنة"
 msgstr "Senkronizasyonu etkinleştir"
 
@@ -1455,6 +1462,72 @@ msgstr "Kalıcı bağlantıları ve önbelleği yenile"
 #: includes/admin/class-settings.php:638
 msgid "استخدمه إذا ظهرت صفحة 404 لروابط المباريات."
 msgstr "Maç bağlantıları 404 sayfası veriyorsa kullanın."
+
+#: includes/admin/class-setup-checklist.php:40
+msgid "SportsArena: خطوات إطلاق الموقع"
+msgstr "SportsArena: yayına alma adımları"
+
+#: includes/admin/class-setup-checklist.php:72
+#: includes/admin/class-setup-checklist.php:75
+msgid "الإعدادات العامة"
+msgstr "Genel ayarlar"
+
+#: includes/admin/class-setup-checklist.php:73
+msgid "شعار الموقع أو أيقونته"
+msgstr "Site logosu veya simgesi"
+
+#: includes/admin/class-setup-checklist.php:73
+msgid "هوية الموقع"
+msgstr "Site kimliği"
+
+#: includes/admin/class-setup-checklist.php:74
+msgid "ألوان الموقع (اختياري)"
+msgstr "Site renkleri (isteğe bağlı)"
+
+#: includes/admin/class-setup-checklist.php:74
+msgid "الألوان"
+msgstr "Renkler"
+
+#: includes/admin/class-setup-checklist.php:75
+msgid "الموقع على HTTPS"
+msgstr "Site HTTPS üzerinde"
+
+#: includes/admin/class-setup-checklist.php:76
+msgid "مفتاح API-Football للبيانات الحقيقية"
+msgstr "Gerçek veriler için API-Football anahtarı"
+
+#: includes/admin/class-setup-checklist.php:78
+msgid "Cron حقيقي على الاستضافة (لتحديث النتائج كل دقيقة)"
+msgstr "Barındırmada gerçek cron (skorlar her dakika)"
+
+#: includes/admin/class-setup-checklist.php:78
+msgid "الشرح في README"
+msgstr "Açıklama README’de"
+
+#. translators: %d: number of original posts.
+#: includes/admin/class-setup-checklist.php:81
+#, php-format
+msgid "25 خبراً أصلياً على الأقل (لديك %d)"
+msgstr "En az 25 özgün haber (%d haberiniz var)"
+
+#. translators: %d: number of original posts.
+#: includes/admin/class-setup-checklist.php:81
+msgid "خبر جديد"
+msgstr "Yeni haber"
+
+#: includes/admin/class-setup-checklist.php:82
+msgid "معرّف ناشر AdSense"
+msgstr "AdSense yayıncı kimliği"
+
+#. translators: 1: steps done, 2: total steps.
+#: includes/admin/class-setup-checklist.php:99
+#, php-format
+msgid "أنجزت %1$d من %2$d خطوات."
+msgstr "%1$d / %2$d adım tamamlandı."
+
+#: includes/admin/class-setup-checklist.php:115
+msgid "فحص جاهزية AdSense الكامل"
+msgstr "Tam AdSense hazırlık kontrolü"
 
 #: includes/admin/class-tools.php:47 includes/admin/class-tools.php:182
 msgid "ليست لديك صلاحية."

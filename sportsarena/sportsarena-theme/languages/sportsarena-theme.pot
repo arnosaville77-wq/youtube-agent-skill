@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-29T00:04:04+00:00\n"
+"POT-Creation-Date: 2026-11-29T00:29:58+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: sportsarena-theme\n"
@@ -535,7 +535,7 @@ msgid "كل المباريات"
 msgstr ""
 
 #: single-competition.php:77
-#: single-match.php:298
+#: single-match.php:300
 msgid "جدول الترتيب"
 msgstr ""
 
@@ -578,81 +578,81 @@ msgstr ""
 msgid "القناة الناقلة"
 msgstr ""
 
-#: single-match.php:89
+#: single-match.php:91
 msgid "أقسام الصفحة"
 msgstr ""
 
-#: single-match.php:93
+#: single-match.php:95
 msgid "الأحداث"
 msgstr ""
 
-#: single-match.php:97
-#: single-match.php:142
+#: single-match.php:99
+#: single-match.php:144
 msgid "التشكيلة"
 msgstr ""
 
-#: single-match.php:101
+#: single-match.php:103
 msgid "الإحصائيات"
 msgstr ""
 
-#: single-match.php:102
-#: single-match.php:193
+#: single-match.php:104
+#: single-match.php:195
 msgid "المواجهات السابقة"
 msgstr ""
 
-#: single-match.php:106
+#: single-match.php:108
 msgid "المعاينة"
 msgstr ""
 
-#: single-match.php:111
+#: single-match.php:113
 msgid "الأهداف والبطاقات"
 msgstr ""
 
 #. translators: %s: player.
-#: single-match.php:129
+#: single-match.php:131
 #, php-format
 msgid "صناعة: %s"
 msgstr ""
 
-#: single-match.php:154
+#: single-match.php:156
 msgid "البدلاء"
 msgstr ""
 
-#: single-match.php:162
+#: single-match.php:164
 msgid "المدرب:"
 msgstr ""
 
-#: single-match.php:172
+#: single-match.php:174
 msgid "إحصائيات المباراة"
 msgstr ""
 
 #. translators: %s: team.
-#: single-match.php:223
 #: single-match.php:225
+#: single-match.php:227
 #, php-format
 msgid "فوز %s"
 msgstr ""
 
 #. translators: %s: team.
-#: single-match.php:224
+#: single-match.php:226
 #: template-parts/standings-table.php:49
 msgid "تعادل"
 msgstr ""
 
-#: single-match.php:251
+#: single-match.php:253
 msgid "لا توجد مواجهات سابقة مسجلة بين الفريقين."
 msgstr ""
 
-#: single-match.php:258
+#: single-match.php:260
 msgid "معاينة وتحليل"
 msgstr ""
 
-#: single-match.php:270
+#: single-match.php:272
 msgid "أخبار مرتبطة"
 msgstr ""
 
 #. translators: %s: competition.
-#: single-match.php:294
+#: single-match.php:296
 #, php-format
 msgid "مباريات قادمة في %s"
 msgstr ""
@@ -725,11 +725,11 @@ msgstr ""
 msgid "آخر أخبار %s"
 msgstr ""
 
-#: single.php:56
+#: single.php:63
 msgid "مرتبط بهذا الخبر"
 msgstr ""
 
-#: single.php:81
+#: single.php:88
 msgid "أخبار ذات صلة"
 msgstr ""
 
@@ -825,6 +825,23 @@ msgstr ""
 
 #: template-parts/scorers-table.php:27
 msgid "صناعة"
+msgstr ""
+
+#: template-parts/share.php:22
+msgid "مشاركة"
+msgstr ""
+
+#: template-parts/share.php:23
+msgid "مشاركة:"
+msgstr ""
+
+#: template-parts/share.php:30
+msgid "تم النسخ"
+msgstr ""
+
+#: template-parts/share.php:30
+#: template-parts/share.php:32
+msgid "نسخ الرابط"
 msgstr ""
 
 #: template-parts/standings-table.php:17

@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: SportsArena Core 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sportsarena-core\n"
 "POT-Creation-Date: 2026-11-29T00:04:04+00:00\n"
-"PO-Revision-Date: 2026-11-29T00:04:04+00:00\n"
+"PO-Revision-Date: 2026-11-29T00:29:58+00:00\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: fr_FR\n"
 "Language: fr_FR\n"
@@ -58,6 +58,7 @@ msgstr "Pages et contenu"
 
 #: includes/admin/class-adsense-check.php:75
 #: includes/admin/class-settings.php:46
+#: includes/admin/class-setup-checklist.php:82
 msgid "الإعلانات"
 msgstr "Publicités"
 
@@ -127,6 +128,7 @@ msgid "اختر «اسم المقالة» من الإعدادات > الرواب
 msgstr "Choisissez « Titre de la publication » dans Réglages > Permaliens."
 
 #: includes/admin/class-adsense-check.php:92
+#: includes/admin/class-setup-checklist.php:72
 msgid "اسم الموقع ووصفه"
 msgstr "Titre et slogan du site"
 
@@ -301,6 +303,7 @@ msgstr ""
 
 #: includes/admin/class-adsense-check.php:168
 #: includes/admin/class-settings.php:624
+#: includes/admin/class-setup-checklist.php:79
 msgid "حذف البيانات التجريبية"
 msgstr "Supprimer les données de démonstration"
 
@@ -858,6 +861,8 @@ msgid "يظهر الخبر في صفحات هذه اللغة فقط."
 msgstr "L’article n’apparaît que sur les pages de cette langue."
 
 #: includes/admin/class-settings.php:45
+#: includes/admin/class-setup-checklist.php:76
+#: includes/admin/class-setup-checklist.php:77
 msgid "البيانات والمزامنة"
 msgstr "Données et synchronisation"
 
@@ -870,6 +875,7 @@ msgid "السجل"
 msgstr "Journal"
 
 #: includes/admin/class-settings.php:49
+#: includes/admin/class-setup-checklist.php:79
 msgid "الأدوات"
 msgstr "Outils"
 
@@ -899,6 +905,7 @@ msgid "مزوّدو البيانات"
 msgstr "Fournisseurs de données"
 
 #: includes/admin/class-settings.php:299
+#: includes/admin/class-setup-checklist.php:77
 msgid "تفعيل المزامنة"
 msgstr "Activer la synchronisation"
 
@@ -1477,6 +1484,72 @@ msgstr "Actualiser les permaliens et le cache"
 #: includes/admin/class-settings.php:638
 msgid "استخدمه إذا ظهرت صفحة 404 لروابط المباريات."
 msgstr "À utiliser si les liens des matchs renvoient une page 404."
+
+#: includes/admin/class-setup-checklist.php:40
+msgid "SportsArena: خطوات إطلاق الموقع"
+msgstr "SportsArena : étapes de lancement"
+
+#: includes/admin/class-setup-checklist.php:72
+#: includes/admin/class-setup-checklist.php:75
+msgid "الإعدادات العامة"
+msgstr "Réglages généraux"
+
+#: includes/admin/class-setup-checklist.php:73
+msgid "شعار الموقع أو أيقونته"
+msgstr "Logo ou icône du site"
+
+#: includes/admin/class-setup-checklist.php:73
+msgid "هوية الموقع"
+msgstr "Identité du site"
+
+#: includes/admin/class-setup-checklist.php:74
+msgid "ألوان الموقع (اختياري)"
+msgstr "Couleurs du site (facultatif)"
+
+#: includes/admin/class-setup-checklist.php:74
+msgid "الألوان"
+msgstr "Couleurs"
+
+#: includes/admin/class-setup-checklist.php:75
+msgid "الموقع على HTTPS"
+msgstr "Site en HTTPS"
+
+#: includes/admin/class-setup-checklist.php:76
+msgid "مفتاح API-Football للبيانات الحقيقية"
+msgstr "Clé API-Football pour les vraies données"
+
+#: includes/admin/class-setup-checklist.php:78
+msgid "Cron حقيقي على الاستضافة (لتحديث النتائج كل دقيقة)"
+msgstr "Vrai cron sur l’hébergement (scores chaque minute)"
+
+#: includes/admin/class-setup-checklist.php:78
+msgid "الشرح في README"
+msgstr "Explications dans le README"
+
+#. translators: %d: number of original posts.
+#: includes/admin/class-setup-checklist.php:81
+#, php-format
+msgid "25 خبراً أصلياً على الأقل (لديك %d)"
+msgstr "Au moins 25 articles originaux (vous en avez %d)"
+
+#. translators: %d: number of original posts.
+#: includes/admin/class-setup-checklist.php:81
+msgid "خبر جديد"
+msgstr "Nouvel article"
+
+#: includes/admin/class-setup-checklist.php:82
+msgid "معرّف ناشر AdSense"
+msgstr "ID d’éditeur AdSense"
+
+#. translators: 1: steps done, 2: total steps.
+#: includes/admin/class-setup-checklist.php:99
+#, php-format
+msgid "أنجزت %1$d من %2$d خطوات."
+msgstr "%1$d étapes sur %2$d terminées."
+
+#: includes/admin/class-setup-checklist.php:115
+msgid "فحص جاهزية AdSense الكامل"
+msgstr "Vérification complète AdSense"
 
 #: includes/admin/class-tools.php:47 includes/admin/class-tools.php:182
 msgid "ليست لديك صلاحية."

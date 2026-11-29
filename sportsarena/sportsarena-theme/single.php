@@ -11,8 +11,8 @@ get_header();
 
 while ( have_posts() ) :
 	the_post();
-	$sportsarena_teams = array_map( 'intval', (array) get_post_meta( get_the_ID(), '_sa_team_id' ) );
-	$sportsarena_comps = array_map( 'intval', (array) get_post_meta( get_the_ID(), '_sa_competition_id' ) );
+	$sportsarena_teams = array_values( array_unique( array_filter( array_map( 'intval', (array) get_post_meta( get_the_ID(), '_sa_team_id' ) ) ) ) );
+	$sportsarena_comps = array_values( array_unique( array_filter( array_map( 'intval', (array) get_post_meta( get_the_ID(), '_sa_competition_id' ) ) ) ) );
 	?>
 <div class="sa-container sa-layout">
 	<article id="post-<?php the_ID(); ?>" <?php post_class( 'sa-content sa-article' ); ?>>
@@ -20,8 +20,11 @@ while ( have_posts() ) :
 			<h1 class="sa-page-title"><?php the_title(); ?></h1>
 			<p class="sa-article__meta">
 				<?php sportsarena_theme_posted_on(); ?>
-				<span class="sa-meta"> · <?php the_author(); ?></span>
+				<?php if ( get_the_author() ) : ?>
+					<span class="sa-meta"> · <?php the_author(); ?></span>
+				<?php endif; ?>
 			</p>
+			<?php get_template_part( 'template-parts/share' ); ?>
 		</header>
 
 		<?php if ( has_post_thumbnail() ) : ?>
@@ -39,6 +42,10 @@ while ( have_posts() ) :
 				<?php if ( get_the_post_thumbnail_caption() ) : ?>
 					<figcaption><?php the_post_thumbnail_caption(); ?></figcaption>
 				<?php endif; ?>
+			</figure>
+		<?php else : ?>
+			<figure class="sa-article__media sa-article__media--auto">
+				<?php echo sportsarena_theme_auto_image( get_the_ID() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in helper. ?>
 			</figure>
 		<?php endif; ?>
 

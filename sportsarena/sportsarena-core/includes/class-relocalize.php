@@ -36,6 +36,18 @@ final class Relocalize {
 		add_action( 'add_option_WPLANG', array( $this, 'flag' ) );
 		// Runs on the next admin request, once the new language is loaded.
 		add_action( 'admin_init', array( $this, 'maybe_run' ) );
+		// The required pages quote the site name and email: keep untouched ones in step.
+		add_action( 'update_option_blogname', array( __CLASS__, 'refresh_pages' ) );
+		add_action( 'update_option_admin_email', array( __CLASS__, 'refresh_pages' ) );
+	}
+
+	/**
+	 * Rewrite the unedited required pages (site name or email changed).
+	 *
+	 * @return void
+	 */
+	public static function refresh_pages() {
+		self::pages();
 	}
 
 	/**

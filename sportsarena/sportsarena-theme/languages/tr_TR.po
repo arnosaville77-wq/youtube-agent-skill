@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: SportsArena 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/sportsarena-theme\n"
 "POT-Creation-Date: 2026-11-29T00:04:04+00:00\n"
-"PO-Revision-Date: 2026-11-29T00:04:04+00:00\n"
+"PO-Revision-Date: 2026-11-29T00:29:58+00:00\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: tr_TR\n"
 "Language: tr_TR\n"
@@ -527,7 +527,7 @@ msgstr "Yaklaşan maç yok."
 msgid "كل المباريات"
 msgstr "Tüm maçlar"
 
-#: single-competition.php:77 single-match.php:298
+#: single-competition.php:77 single-match.php:300
 msgid "جدول الترتيب"
 msgstr "Puan durumu"
 
@@ -569,77 +569,77 @@ msgstr "Hakem"
 msgid "القناة الناقلة"
 msgstr "TV kanalı"
 
-#: single-match.php:89
+#: single-match.php:91
 msgid "أقسام الصفحة"
 msgstr "Sayfa bölümleri"
 
-#: single-match.php:93
+#: single-match.php:95
 msgid "الأحداث"
 msgstr "Olaylar"
 
-#: single-match.php:97 single-match.php:142
+#: single-match.php:99 single-match.php:144
 msgid "التشكيلة"
 msgstr "Kadrolar"
 
-#: single-match.php:101
+#: single-match.php:103
 msgid "الإحصائيات"
 msgstr "İstatistikler"
 
-#: single-match.php:102 single-match.php:193
+#: single-match.php:104 single-match.php:195
 msgid "المواجهات السابقة"
 msgstr "Aralarındaki maçlar"
 
-#: single-match.php:106
+#: single-match.php:108
 msgid "المعاينة"
 msgstr "Maç önü"
 
-#: single-match.php:111
+#: single-match.php:113
 msgid "الأهداف والبطاقات"
 msgstr "Goller ve kartlar"
 
 #. translators: %s: player.
-#: single-match.php:129
+#: single-match.php:131
 #, php-format
 msgid "صناعة: %s"
 msgstr "Asist: %s"
 
-#: single-match.php:154
+#: single-match.php:156
 msgid "البدلاء"
 msgstr "Yedekler"
 
-#: single-match.php:162
+#: single-match.php:164
 msgid "المدرب:"
 msgstr "Teknik direktör:"
 
-#: single-match.php:172
+#: single-match.php:174
 msgid "إحصائيات المباراة"
 msgstr "Maç istatistikleri"
 
 #. translators: %s: team.
-#: single-match.php:223 single-match.php:225
+#: single-match.php:225 single-match.php:227
 #, php-format
 msgid "فوز %s"
 msgstr "%s galibiyeti"
 
 #. translators: %s: team.
-#: single-match.php:224 template-parts/standings-table.php:49
+#: single-match.php:226 template-parts/standings-table.php:49
 msgid "تعادل"
 msgstr "Beraberlik"
 
-#: single-match.php:251
+#: single-match.php:253
 msgid "لا توجد مواجهات سابقة مسجلة بين الفريقين."
 msgstr "Bu takımlar arasında kayıtlı önceki maç yok."
 
-#: single-match.php:258
+#: single-match.php:260
 msgid "معاينة وتحليل"
 msgstr "Maç önü ve analiz"
 
-#: single-match.php:270
+#: single-match.php:272
 msgid "أخبار مرتبطة"
 msgstr "İlgili haberler"
 
 #. translators: %s: competition.
-#: single-match.php:294
+#: single-match.php:296
 #, php-format
 msgid "مباريات قادمة في %s"
 msgstr "%s yaklaşan maçları"
@@ -708,11 +708,11 @@ msgstr "Kayıtlı geçmiş sonuç yok."
 msgid "آخر أخبار %s"
 msgstr "%s son haberleri"
 
-#: single.php:56
+#: single.php:63
 msgid "مرتبط بهذا الخبر"
 msgstr "Bu haberle ilgili"
 
-#: single.php:81
+#: single.php:88
 msgid "أخبار ذات صلة"
 msgstr "İlgili haberler"
 
@@ -812,6 +812,22 @@ msgstr "Gol"
 #: template-parts/scorers-table.php:27
 msgid "صناعة"
 msgstr "Asist"
+
+#: template-parts/share.php:22
+msgid "مشاركة"
+msgstr "Paylaş"
+
+#: template-parts/share.php:23
+msgid "مشاركة:"
+msgstr "Paylaş:"
+
+#: template-parts/share.php:30
+msgid "تم النسخ"
+msgstr "Kopyalandı"
+
+#: template-parts/share.php:30 template-parts/share.php:32
+msgid "نسخ الرابط"
+msgstr "Bağlantıyı kopyala"
 
 #: template-parts/standings-table.php:17
 msgid "جدول الترتيب غير متوفر حالياً."

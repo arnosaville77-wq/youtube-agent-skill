@@ -71,6 +71,7 @@ final class Plugin {
 			( new Admin\Meta_Boxes() )->register_hooks();
 			( new Admin\Tools() )->register_hooks();
 			( new Admin\Adsense_Check() )->register_hooks();
+			( new Admin\Setup_Checklist() )->register_hooks();
 		}
 
 		if ( defined( 'WP_CLI' ) && WP_CLI ) {

@@ -86,6 +86,8 @@ while ( have_posts() ) :
 			</dl>
 		</header>
 
+		<?php get_template_part( 'template-parts/share' ); ?>
+
 		<nav class="sa-jump" aria-label="<?php esc_attr_e( 'أقسام الصفحة', 'sportsarena-theme' ); ?>">
 			<?php
 			if ( $sportsarena_m['events'] ) :
