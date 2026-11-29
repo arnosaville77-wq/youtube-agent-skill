@@ -74,6 +74,7 @@ final class Setup_Checklist {
 			array( __( 'ألوان الموقع (اختياري)', 'sportsarena-core' ), false !== get_theme_mod( 'sportsarena_palette', false ), admin_url( 'customize.php?autofocus[section]=colors' ), __( 'الألوان', 'sportsarena-core' ) ),
 			array( __( 'الموقع على HTTPS', 'sportsarena-core' ), str_starts_with( (string) get_option( 'home' ), 'https://' ), admin_url( 'options-general.php' ), __( 'الإعدادات العامة', 'sportsarena-core' ) ),
 			array( __( 'مفتاح API-Football للبيانات الحقيقية', 'sportsarena-core' ), '' !== $key, admin_url( 'admin.php?page=' . Settings::SLUG ), __( 'البيانات والمزامنة', 'sportsarena-core' ) ),
+			array( __( 'عرض شعارات الأندية والبطولات', 'sportsarena-core' ), (bool) Options::get( 'allow_logos' ), admin_url( 'admin.php?page=' . Settings::SLUG ), __( 'البيانات والمزامنة', 'sportsarena-core' ) ),
 			array( __( 'تفعيل المزامنة', 'sportsarena-core' ), (bool) Options::get( 'sync_enabled' ), admin_url( 'admin.php?page=' . Settings::SLUG ), __( 'البيانات والمزامنة', 'sportsarena-core' ) ),
 			array( __( 'Cron حقيقي على الاستضافة (لتحديث النتائج كل دقيقة)', 'sportsarena-core' ), defined( 'DISABLE_WP_CRON' ) && DISABLE_WP_CRON, admin_url( 'admin.php?page=' . Settings::SLUG ), __( 'الشرح في README', 'sportsarena-core' ) ),
 			array( __( 'حذف البيانات التجريبية', 'sportsarena-core' ), ! Seeder::has_demo(), admin_url( 'admin.php?page=' . Settings::SLUG . '-tools' ), __( 'الأدوات', 'sportsarena-core' ) ),

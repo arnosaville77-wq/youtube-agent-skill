@@ -219,6 +219,10 @@ final class Sync {
 			}
 			$importer = new Importer( $provider->get_id() );
 			foreach ( $provider->get_tracked_competitions() as $external_id => $season ) {
+				$comp_id = $importer->find( Post_Types::COMPETITION, (string) $external_id );
+				if ( $comp_id && ! self::tables_due( $comp_id ) ) {
+					continue; // No new result since the last update: save the API quota.
+				}
 				$standings = $provider->get_standings( (string) $external_id, $season );
 				$scorers   = $provider->supports( 'scorers' ) ? $provider->get_top_scorers( (string) $external_id, $season ) : array();
 				$importer->save_tables(
@@ -227,9 +231,55 @@ final class Sync {
 					is_wp_error( $standings ) ? array() : $standings,
 					is_wp_error( $scorers ) ? array() : $scorers
 				);
+				$comp_id = $comp_id ? $comp_id : $importer->find( Post_Types::COMPETITION, (string) $external_id );
+				if ( $comp_id && ! is_wp_error( $standings ) ) {
+					update_post_meta( $comp_id, '_sa_tables_at', time() );
+				}
 			}
 		}
 		$this->unlock( 'tables' );
+	}
+
+	/**
+	 * Whether a competition's table and scorers need refreshing: never
+	 * fetched, older than three days, or a match of it finished since.
+	 *
+	 * @param int $competition_id Competition ID.
+	 * @return bool
+	 */
+	public static function tables_due( $competition_id ) {
+		$last = (int) get_post_meta( $competition_id, '_sa_tables_at', true );
+		if ( ! $last || time() - $last > 3 * DAY_IN_SECONDS ) {
+			return true;
+		}
+		$finished = get_posts(
+			array(
+				'post_type'        => Post_Types::MATCH,
+				'post_status'      => 'publish',
+				'posts_per_page'   => 1,
+				'fields'           => 'ids',
+				'no_found_rows'    => true,
+				'suppress_filters' => true,
+				// phpcs:ignore WordPress.DB.SlowDBQuery.slow_query_meta_query -- Background job, a few rows.
+				'meta_query'       => array(
+					array(
+						'key'   => '_sa_competition',
+						'value' => (int) $competition_id,
+					),
+					array(
+						'key'   => '_sa_status',
+						'value' => 'finished',
+					),
+					array(
+						'key'     => '_sa_kickoff',
+						'value'   => $last - 3 * HOUR_IN_SECONDS,
+						'compare' => '>',
+						'type'    => 'NUMERIC',
+					),
+				),
+			)
+		);
+		return (bool) $finished;
 	}
 
 	/**

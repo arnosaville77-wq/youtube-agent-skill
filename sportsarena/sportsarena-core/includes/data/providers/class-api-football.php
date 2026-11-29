@@ -223,7 +223,19 @@ class Api_Football implements Provider {
 		if ( is_wp_error( $items ) ) {
 			return $items;
 		}
-		$rows = array();
+		$rows   = array();
+		$league = $items[0]['league'] ?? array();
+		// The league itself (name, country, emblem) so tracked competitions and
+		// all of their clubs exist with their logos before any match is synced.
+		$competition = array(
+			'external_id' => (string) ( $league['id'] ?? $competition_external_id ),
+			'name'        => (string) ( $league['name'] ?? '' ),
+			'country'     => (string) ( $league['country'] ?? '' ),
+			'logo'        => (string) ( $league['logo'] ?? '' ),
+			'season'      => (string) ( $league['season'] ?? $season ),
+			'type'        => '',
+			'sport'       => 'football',
+		);
 		foreach ( $items[0]['league']['standings'] ?? array() as $group ) {
 			foreach ( (array) $group as $row ) {
 				$rows[] = array(
@@ -244,6 +256,7 @@ class Api_Football implements Provider {
 					'points'        => (int) ( $row['points'] ?? 0 ),
 					'form'          => (string) ( $row['form'] ?? '' ),
 					'description'   => (string) ( $row['description'] ?? '' ),
+					'competition'   => $competition,
 				);
 			}
 		}

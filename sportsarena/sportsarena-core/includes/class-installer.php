@@ -61,6 +61,16 @@ final class Installer {
 			Languages::tag_existing_posts();
 			update_option( 'sportsarena_posts_language', 1, false );
 		}
+		if ( ! get_option( 'sportsarena_logos_on' ) ) {
+			// Club and competition crests are shown by default (once; the
+			// setting can still be turned off afterwards).
+			$general = get_option( Options::GENERAL );
+			if ( is_array( $general ) && empty( $general['allow_logos'] ) ) {
+				$general['allow_logos'] = 1;
+				update_option( Options::GENERAL, $general );
+			}
+			update_option( 'sportsarena_logos_on', 1, false );
+		}
 	}
 
 	/**

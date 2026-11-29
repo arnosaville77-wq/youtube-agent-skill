@@ -30,7 +30,7 @@ final class Options {
 		return array(
 			'sync_enabled'           => 0,
 			'api_football_key'       => '',
-			'api_football_leagues'   => '39,140,135,78,61,2,3,1,4,9,6,307,233,200,12',
+			'api_football_leagues'   => '39,140,135,78,61,2,3,848,88,94,203,144,179,1,4,9,6,307,233,200,12',
 			'api_basketball_key'     => '',
 			'api_basketball_leagues' => '12,120',
 			'thesportsdb_key'        => '',
@@ -38,7 +38,7 @@ final class Options {
 			'daily_limit'            => 100,
 			'minute_limit'           => 10,
 			'live_interval'          => 60,
-			'allow_logos'            => 0,
+			'allow_logos'            => 1,
 			'cache_logos'            => 1,
 			'time_display'           => 'gmt',
 			'big_clubs'              => '',

@@ -170,13 +170,41 @@ final class Importer {
 	 * @return void
 	 */
 	public function save_tables( $external_id, $season, array $standings, array $scorers ) {
+		$info    = (array) ( $standings[0]['competition'] ?? array() );
+		$sport   = (string) ( $info['sport'] ?? 'football' );
 		$post_id = $this->find( Post_Types::COMPETITION, $external_id );
+		if ( ! $post_id && ! empty( $info['name'] ) ) {
+			// A tracked league with no synced match yet: create it from the table.
+			$post_id = $this->ensure_competition( $info, $sport );
+		} elseif ( $post_id && ! empty( $info['logo'] ) ) {
+			$this->refresh_logo( $post_id, (string) $info['logo'] );
+		}
 		if ( ! $post_id ) {
 			return;
 		}
-		// Resolve local team links so the table can link to team pages.
+		$country = (string) ( $info['country'] ?? '' );
+		// Every club of the table gets a page with its crest, not only the
+		// clubs that already played a synced match.
 		foreach ( $standings as &$row ) {
-			$row['team']['post_id'] = $this->find( Post_Types::TEAM, $row['team']['external_id'] );
+			unset( $row['competition'] );
+			$team = (array) ( $row['team'] ?? array() );
+			if ( ! empty( $team['name'] ) && '' !== (string) ( $team['external_id'] ?? '' ) ) {
+				$team_id = $this->ensure_team(
+					array(
+						'external_id' => (string) $team['external_id'],
+						'name'        => (string) $team['name'],
+						'logo'        => (string) ( $team['logo'] ?? '' ),
+						'country'     => 'World' === $country ? '' : $country,
+					),
+					$sport
+				);
+				if ( $team_id && ! empty( $team['logo'] ) ) {
+					$this->refresh_logo( $team_id, (string) $team['logo'] );
+				}
+				$row['team']['post_id'] = $team_id;
+			} else {
+				$row['team']['post_id'] = $this->find( Post_Types::TEAM, (string) ( $team['external_id'] ?? '' ) );
+			}
 		}
 		unset( $row );
 		if ( $standings ) {
@@ -187,6 +215,23 @@ final class Importer {
 		}
 		update_post_meta( $post_id, '_sa_season', sanitize_text_field( $season ) );
 		Repository::bump_version();
+	}
+
+	/**
+	 * Store a new provider logo URL when it changed (rebrands, new crests),
+	 * dropping the cached local copy so it is downloaded again.
+	 *
+	 * @param int    $post_id Team or competition ID.
+	 * @param string $url     Provider logo URL.
+	 * @return void
+	 */
+	private function refresh_logo( $post_id, $url ) {
+		$url = esc_url_raw( $url );
+		if ( '' === $url || get_post_meta( $post_id, '_sa_logo_url', true ) === $url ) {
+			return;
+		}
+		update_post_meta( $post_id, '_sa_logo_url', $url );
+		delete_post_meta( $post_id, '_sa_logo_local' );
 	}
 
 	/**

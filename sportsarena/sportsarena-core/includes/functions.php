@@ -200,11 +200,13 @@ function sportsarena_team_logo( $team_id, $size = 32 ) {
 	}
 	$logo = sportsarena_provider_logo_url( $team_id );
 	if ( $logo ) {
+		// If the crest cannot be loaded, the theme swaps in the coloured badge.
 		return sprintf(
-			'<img class="sa-logo" src="%1$s" width="%2$d" height="%2$d" alt="%3$s" loading="lazy" decoding="async">',
+			'<img class="sa-logo" src="%1$s" width="%2$d" height="%2$d" alt="%3$s" loading="lazy" decoding="async" data-sa-fallback="%4$s">',
 			esc_url( $logo ),
 			$size,
-			esc_attr( $title )
+			esc_attr( $title ),
+			esc_attr( 'data:image/svg+xml,' . rawurlencode( sportsarena_team_badge_svg( $team_id, $title ) ) )
 		);
 	}
 	if ( $team_id ) {
@@ -216,12 +218,26 @@ function sportsarena_team_logo( $team_id, $size = 32 ) {
 			return str_replace( 'class="sa-flag"', 'class="sa-logo sa-logo--flag"', $flag );
 		}
 	}
-	$initial = $title ? mb_substr( $title, 0, 1 ) : '?';
+	return str_replace(
+		'<svg ',
+		sprintf( '<svg class="sa-logo sa-logo--generic" width="%1$d" height="%1$d" role="img" aria-label="%2$s" ', $size, esc_attr( $title ) ),
+		sportsarena_team_badge_svg( $team_id, $title )
+	);
+}
+
+/**
+ * Coloured shield with the team's initial (stable colour per team), used
+ * when a team has no crest or its crest cannot be loaded.
+ *
+ * @param int    $team_id Team ID.
+ * @param string $title   Team name.
+ * @return string Standalone SVG markup.
+ */
+function sportsarena_team_badge_svg( $team_id, $title ) {
+	$initial = '' !== $title ? mb_substr( $title, 0, 1 ) : '?';
 	$hue     = $team_id ? ( (int) $team_id * 47 ) % 360 : 210;
 	return sprintf(
-		'<svg class="sa-logo sa-logo--generic" width="%1$d" height="%1$d" viewBox="0 0 32 32" role="img" aria-label="%2$s"><path d="M16 1 3 6v9c0 8 5.6 13.6 13 16 7.4-2.4 13-8 13-16V6z" fill="hsl(%3$d 55%% 42%%)"/><text x="16" y="21" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="sans-serif">%4$s</text></svg>',
-		$size,
-		esc_attr( $title ),
+		'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path d="M16 1 3 6v9c0 8 5.6 13.6 13 16 7.4-2.4 13-8 13-16V6z" fill="hsl(%1$d,55%%,42%%)"/><path d="M16 1 3 6v9c0 8 5.6 13.6 13 16V1z" fill="#000" fill-opacity=".12"/><text x="16" y="21" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="Cairo,Tahoma,sans-serif">%2$s</text></svg>',
 		(int) $hue,
 		esc_html( $initial )
 	);

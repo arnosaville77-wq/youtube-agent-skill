@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: SportsArena Core 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sportsarena-core\n"
 "POT-Creation-Date: 2026-11-29T00:04:04+00:00\n"
-"PO-Revision-Date: 2026-11-29T00:43:59+00:00\n"
+"PO-Revision-Date: 2026-11-29T02:25:09+00:00\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: it_IT\n"
 "Language: it_IT\n"
@@ -58,7 +58,7 @@ msgstr "Pagine e contenuti"
 
 #: includes/admin/class-adsense-check.php:75
 #: includes/admin/class-settings.php:46
-#: includes/admin/class-setup-checklist.php:82
+#: includes/admin/class-setup-checklist.php:83
 msgid "الإعلانات"
 msgstr "Pubblicità"
 
@@ -299,7 +299,7 @@ msgstr ""
 
 #: includes/admin/class-adsense-check.php:168
 #: includes/admin/class-settings.php:653
-#: includes/admin/class-setup-checklist.php:79
+#: includes/admin/class-setup-checklist.php:80
 msgid "حذف البيانات التجريبية"
 msgstr "Elimina i dati dimostrativi"
 
@@ -854,6 +854,7 @@ msgstr "L’articolo appare solo nelle pagine di questa lingua."
 #: includes/admin/class-settings.php:45
 #: includes/admin/class-setup-checklist.php:76
 #: includes/admin/class-setup-checklist.php:77
+#: includes/admin/class-setup-checklist.php:78
 msgid "البيانات والمزامنة"
 msgstr "Dati e sincronizzazione"
 
@@ -866,7 +867,7 @@ msgid "السجل"
 msgstr "Registro"
 
 #: includes/admin/class-settings.php:49
-#: includes/admin/class-setup-checklist.php:79
+#: includes/admin/class-setup-checklist.php:80
 msgid "الأدوات"
 msgstr "Strumenti"
 
@@ -895,7 +896,7 @@ msgid "مزوّدو البيانات"
 msgstr "Fornitori di dati"
 
 #: includes/admin/class-settings.php:308
-#: includes/admin/class-setup-checklist.php:77
+#: includes/admin/class-setup-checklist.php:78
 msgid "تفعيل المزامنة"
 msgstr "Attiva la sincronizzazione"
 
@@ -923,12 +924,21 @@ msgstr "ID dei campionati di calcio"
 
 #: includes/admin/class-settings.php:310
 msgid ""
-"مفصولة بفواصل (مثال: 39 الإنجليزي، 140 الإسباني، 2 دوري الأبطال، 307 "
-"السعودي، 233 المصري). اتركه فارغاً لجلب كل الدوريات (غير مستحسن)."
+"مفصولة بفواصل. الافتراضي: الدوريات الخمسة الكبرى، دوري الأبطال والأوروبي "
+"والمؤتمر، هولندا والبرتغال وتركيا وبلجيكا واسكتلندا، كأس العالم وأمم أوروبا "
+"وكوبا أمريكا وأمم أفريقيا، السعودي والمصري والمغربي ودوري أبطال أفريقيا. "
+"أمثلة للإضافة: 40 التشامبيونشيب، 45 كأس إنجلترا، 143 كأس ملك إسبانيا، 137 "
+"كأس إيطاليا، 81 كأس ألمانيا. كل دولة تُضاف بأنديتها وشعاراتها تلقائياً. "
+"اتركه فارغاً لجلب كل الدوريات (غير مستحسن)."
 msgstr ""
-"Separati da virgole (es.: 39 Premier League, 140 Liga, 2 Champions League, "
-"307 Arabia Saudita, 233 Egitto). Lascia vuoto per recuperare tutti i "
-"campionati (sconsigliato)."
+"Separati da virgole. Predefinito: i cinque grandi campionati, Champions, "
+"Europa e Conference League, Paesi Bassi, Portogallo, Turchia, Belgio e "
+"Scozia, Mondiali, Europei, Copa América e Coppa d'Africa, i campionati "
+"saudita, egiziano e marocchino e la CAF Champions League. Esempi da "
+"aggiungere: 40 Championship, 45 FA Cup, 143 Copa del Rey, 137 Coppa Italia, "
+"81 DFB-Pokal. Ogni campionato viene aggiunto automaticamente con i suoi club"
+" e i loro loghi. Lascia vuoto per scaricare tutti i campionati "
+"(sconsigliato)."
 
 #: includes/admin/class-settings.php:311
 msgid "مفتاح API-Basketball (اختياري)"
@@ -1368,7 +1378,7 @@ msgstr "Registro di sincronizzazione ed errori"
 msgid "الكل"
 msgstr "Tutti"
 
-#: includes/admin/class-settings.php:585 includes/functions.php:375
+#: includes/admin/class-settings.php:585 includes/functions.php:391
 msgid "الأخطاء"
 msgstr "Errori"
 
@@ -1549,36 +1559,40 @@ msgstr "Sito in HTTPS"
 msgid "مفتاح API-Football للبيانات الحقيقية"
 msgstr "Chiave API-Football per i dati reali"
 
-#: includes/admin/class-setup-checklist.php:78
+#: includes/admin/class-setup-checklist.php:77
+msgid "عرض شعارات الأندية والبطولات"
+msgstr "Mostra i loghi di club e competizioni"
+
+#: includes/admin/class-setup-checklist.php:79
 msgid "Cron حقيقي على الاستضافة (لتحديث النتائج كل دقيقة)"
 msgstr "Cron reale sull’hosting (risultati ogni minuto)"
 
-#: includes/admin/class-setup-checklist.php:78
+#: includes/admin/class-setup-checklist.php:79
 msgid "الشرح في README"
 msgstr "Spiegazione nel README"
 
 #. translators: %d: number of original posts.
-#: includes/admin/class-setup-checklist.php:81
+#: includes/admin/class-setup-checklist.php:82
 #, php-format
 msgid "25 خبراً أصلياً على الأقل (لديك %d)"
 msgstr "Almeno 25 articoli originali (ne hai %d)"
 
 #. translators: %d: number of original posts.
-#: includes/admin/class-setup-checklist.php:81
+#: includes/admin/class-setup-checklist.php:82
 msgid "خبر جديد"
 msgstr "Nuovo articolo"
 
-#: includes/admin/class-setup-checklist.php:82
+#: includes/admin/class-setup-checklist.php:83
 msgid "معرّف ناشر AdSense"
 msgstr "ID editore AdSense"
 
 #. translators: 1: steps done, 2: total steps.
-#: includes/admin/class-setup-checklist.php:99
+#: includes/admin/class-setup-checklist.php:100
 #, php-format
 msgid "أنجزت %1$d من %2$d خطوات."
 msgstr "%1$d passi su %2$d completati."
 
-#: includes/admin/class-setup-checklist.php:115
+#: includes/admin/class-setup-checklist.php:116
 msgid "فحص جاهزية AdSense الكامل"
 msgstr "Verifica completa AdSense"
 
@@ -2478,7 +2492,7 @@ msgid "كل 6 ساعات (SportsArena)"
 msgstr "Ogni 6 ore (SportsArena)"
 
 #. translators: %d: number of matches.
-#: includes/data/class-sync.php:266
+#: includes/data/class-sync.php:316
 #, php-format
 msgid "تمت مزامنة %d مباراة."
 msgstr "%d partite sincronizzate."
@@ -2524,91 +2538,91 @@ msgstr "Semifinali"
 msgid "النهائي"
 msgstr "Finale"
 
-#: includes/functions.php:348
+#: includes/functions.php:364
 msgid "هدف"
 msgstr "Gol"
 
-#: includes/functions.php:349
+#: includes/functions.php:365
 msgid "هدف عكسي"
 msgstr "Autogol"
 
-#: includes/functions.php:350
+#: includes/functions.php:366
 msgid "ركلة جزاء"
 msgstr "Rigore"
 
-#: includes/functions.php:351
+#: includes/functions.php:367
 msgid "ركلة جزاء ضائعة"
 msgstr "Rigore sbagliato"
 
-#: includes/functions.php:352
+#: includes/functions.php:368
 msgid "بطاقة صفراء"
 msgstr "Cartellino giallo"
 
-#: includes/functions.php:353
+#: includes/functions.php:369
 msgid "بطاقة حمراء"
 msgstr "Cartellino rosso"
 
-#: includes/functions.php:354
+#: includes/functions.php:370
 msgid "تبديل"
 msgstr "Sostituzione"
 
-#: includes/functions.php:355
+#: includes/functions.php:371
 msgid "فار"
 msgstr "VAR"
 
-#: includes/functions.php:368
+#: includes/functions.php:384
 msgid "الاستحواذ"
 msgstr "Possesso palla"
 
-#: includes/functions.php:369
+#: includes/functions.php:385
 msgid "إجمالي التسديدات"
 msgstr "Tiri totali"
 
-#: includes/functions.php:370
+#: includes/functions.php:386
 msgid "تسديدات على المرمى"
 msgstr "Tiri in porta"
 
-#: includes/functions.php:371
+#: includes/functions.php:387
 msgid "تسديدات خارج المرمى"
 msgstr "Tiri fuori"
 
-#: includes/functions.php:372
+#: includes/functions.php:388
 msgid "تسديدات محجوبة"
 msgstr "Tiri respinti"
 
-#: includes/functions.php:373
+#: includes/functions.php:389
 msgid "الركلات الركنية"
 msgstr "Calci d'angolo"
 
-#: includes/functions.php:374
+#: includes/functions.php:390
 msgid "التسلل"
 msgstr "Fuorigioco"
 
-#: includes/functions.php:376
+#: includes/functions.php:392
 msgid "البطاقات الصفراء"
 msgstr "Cartellini gialli"
 
-#: includes/functions.php:377
+#: includes/functions.php:393
 msgid "البطاقات الحمراء"
 msgstr "Cartellini rossi"
 
-#: includes/functions.php:378
+#: includes/functions.php:394
 msgid "تصديات الحارس"
 msgstr "Parate"
 
-#: includes/functions.php:379
+#: includes/functions.php:395
 msgid "إجمالي التمريرات"
 msgstr "Passaggi totali"
 
-#: includes/functions.php:380
+#: includes/functions.php:396
 msgid "تمريرات صحيحة"
 msgstr "Passaggi riusciti"
 
-#: includes/functions.php:381
+#: includes/functions.php:397
 msgid "دقة التمرير"
 msgstr "Precisione passaggi"
 
-#: includes/functions.php:382
+#: includes/functions.php:398
 msgid "الأهداف المتوقعة (xG)"
 msgstr "Gol attesi (xG)"
 
