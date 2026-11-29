@@ -328,3 +328,4 @@ a.sa-teamsum__card:hover{border-color:var(--accent)}
 .sa-lineups-more[open] summary{border-bottom:1px solid var(--border);margin-bottom:12px}
 .sa-lineups-more[open]{padding-bottom:12px}
 .sa-pitch__half--home{padding-top:18px}.sa-pitch__half--away{padding-bottom:18px}
+@media (max-width:480px){.sa-hide-xs{display:none}.sa-standings th,.sa-standings td{padding:9px 5px}.sa-standings .sa-table__team{min-width:0;width:100%}}

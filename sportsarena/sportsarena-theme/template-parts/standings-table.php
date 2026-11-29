@@ -49,9 +49,9 @@ foreach ( $sportsarena_groups as $sportsarena_group => $sportsarena_list ) :
 					<th scope="col">#</th>
 					<th scope="col" class="sa-table__team"><?php esc_html_e( 'الفريق', 'sportsarena-theme' ); ?></th>
 					<th scope="col"><abbr title="<?php esc_attr_e( 'لعب', 'sportsarena-theme' ); ?>"><?php esc_html_e( 'ل', 'sportsarena-theme' ); ?></abbr></th>
-					<th scope="col"><abbr title="<?php esc_attr_e( 'فاز', 'sportsarena-theme' ); ?>"><?php esc_html_e( 'ف', 'sportsarena-theme' ); ?></abbr></th>
-					<th scope="col"><abbr title="<?php esc_attr_e( 'تعادل', 'sportsarena-theme' ); ?>"><?php esc_html_e( 'ت', 'sportsarena-theme' ); ?></abbr></th>
-					<th scope="col"><abbr title="<?php esc_attr_e( 'خسر', 'sportsarena-theme' ); ?>"><?php esc_html_e( 'خ', 'sportsarena-theme' ); ?></abbr></th>
+					<th scope="col" class="sa-hide-xs"><abbr title="<?php esc_attr_e( 'فاز', 'sportsarena-theme' ); ?>"><?php esc_html_e( 'ف', 'sportsarena-theme' ); ?></abbr></th>
+					<th scope="col" class="sa-hide-xs"><abbr title="<?php esc_attr_e( 'تعادل', 'sportsarena-theme' ); ?>"><?php esc_html_e( 'ت', 'sportsarena-theme' ); ?></abbr></th>
+					<th scope="col" class="sa-hide-xs"><abbr title="<?php esc_attr_e( 'خسر', 'sportsarena-theme' ); ?>"><?php esc_html_e( 'خ', 'sportsarena-theme' ); ?></abbr></th>
 					<th scope="col" class="sa-hide-sm"><abbr title="<?php esc_attr_e( 'له / عليه', 'sportsarena-theme' ); ?>">+/-</abbr></th>
 					<th scope="col"><abbr title="<?php esc_attr_e( 'فارق الأهداف', 'sportsarena-theme' ); ?>"><?php esc_html_e( 'فارق', 'sportsarena-theme' ); ?></abbr></th>
 					<th scope="col"><?php esc_html_e( 'النقاط', 'sportsarena-theme' ); ?></th>
@@ -81,9 +81,9 @@ foreach ( $sportsarena_groups as $sportsarena_group => $sportsarena_list ) :
 						<?php endif; ?>
 					</td>
 					<td><?php echo esc_html( (string) $sportsarena_row['played'] ); ?></td>
-					<td><?php echo esc_html( (string) $sportsarena_row['win'] ); ?></td>
-					<td><?php echo esc_html( (string) $sportsarena_row['draw'] ); ?></td>
-					<td><?php echo esc_html( (string) $sportsarena_row['lose'] ); ?></td>
+					<td class="sa-hide-xs"><?php echo esc_html( (string) $sportsarena_row['win'] ); ?></td>
+					<td class="sa-hide-xs"><?php echo esc_html( (string) $sportsarena_row['draw'] ); ?></td>
+					<td class="sa-hide-xs"><?php echo esc_html( (string) $sportsarena_row['lose'] ); ?></td>
 					<td class="sa-hide-sm" dir="ltr"><?php echo esc_html( $sportsarena_row['goals_for'] . ':' . $sportsarena_row['goals_against'] ); ?></td>
 					<td dir="ltr"><?php echo esc_html( (string) $sportsarena_row['goal_diff'] ); ?></td>
 					<td><strong><?php echo esc_html( (string) $sportsarena_row['points'] ); ?></strong></td>
