@@ -31,9 +31,14 @@ final class Rewrites {
 	const LIVE_SLUG = 'live';
 
 	/**
+	 * Slug of the favourites page.
+	 */
+	const FAV_SLUG = 'favorites';
+
+	/**
 	 * Bumped when rules change, so they are flushed once on existing sites.
 	 */
-	const RULES_VERSION = '3';
+	const RULES_VERSION = '4';
 
 	/**
 	 * Hook into WordPress.
@@ -65,6 +70,7 @@ final class Rewrites {
 		);
 		add_rewrite_rule( '^' . self::BIG_MATCHES_SLUG . '/?$', 'index.php?post_type=match&sa_big=1', 'top' );
 		add_rewrite_rule( '^' . self::LIVE_SLUG . '/?$', 'index.php?post_type=match&sa_live=1', 'top' );
+		add_rewrite_rule( '^' . self::FAV_SLUG . '/?$', 'index.php?post_type=match&sa_fav=1', 'top' );
 		if ( get_option( 'sportsarena_rules_version' ) !== self::RULES_VERSION ) {
 			flush_rewrite_rules( false );
 			update_option( 'sportsarena_rules_version', self::RULES_VERSION );
@@ -82,6 +88,7 @@ final class Rewrites {
 		$vars[] = 'sa_tab';
 		$vars[] = 'sa_big';
 		$vars[] = 'sa_live';
+		$vars[] = 'sa_fav';
 		return $vars;
 	}
 
@@ -96,7 +103,7 @@ final class Rewrites {
 		if ( is_admin() || ! $query->is_main_query() ) {
 			return;
 		}
-		if ( $query->get( 'sa_day' ) || $query->get( 'sa_big' ) || $query->get( 'sa_live' ) ) {
+		if ( $query->get( 'sa_day' ) || $query->get( 'sa_big' ) || $query->get( 'sa_live' ) || $query->get( 'sa_fav' ) ) {
 			$query->set( 'posts_per_page', 1 );
 			$query->set( 'no_found_rows', true );
 			$query->set( 'fields', 'ids' );
@@ -114,7 +121,7 @@ final class Rewrites {
 	 */
 	public function template_redirect() {
 		$day = get_query_var( 'sa_day' );
-		if ( ! $day && ! get_query_var( 'sa_big' ) && ! get_query_var( 'sa_live' ) && is_post_type_archive( Post_Types::MATCH ) && ! is_feed() ) {
+		if ( ! $day && ! get_query_var( 'sa_big' ) && ! get_query_var( 'sa_live' ) && ! get_query_var( 'sa_fav' ) && is_post_type_archive( Post_Types::MATCH ) && ! is_feed() ) {
 			wp_safe_redirect( self::day_url( 'today' ), 301 );
 			exit;
 		}
@@ -141,6 +148,17 @@ final class Rewrites {
 	public function template_include( $template ) {
 		if ( get_query_var( 'sa_big' ) && ! is_404() ) {
 			$found = locate_template( array( 'big-matches.php' ) );
+			if ( $found ) {
+				return $found;
+			}
+		}
+		if ( get_query_var( 'sa_fav' ) && ! is_404() ) {
+			// Personal page (built from the visitor's favourites cookie): never cached.
+			if ( ! defined( 'DONOTCACHEPAGE' ) ) {
+				define( 'DONOTCACHEPAGE', true ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- Standard flag read by caching plugins.
+			}
+			nocache_headers();
+			$found = locate_template( array( 'favorites.php' ) );
 			if ( $found ) {
 				return $found;
 			}
@@ -192,6 +210,15 @@ final class Rewrites {
 	 */
 	public static function live_url() {
 		return home_url( user_trailingslashit( self::LIVE_SLUG ) );
+	}
+
+	/**
+	 * URL of the favourites page (/favorites/).
+	 *
+	 * @return string
+	 */
+	public static function favorites_url() {
+		return home_url( user_trailingslashit( self::FAV_SLUG ) );
 	}
 
 	/**

@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: SportsArena Core 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sportsarena-core\n"
 "POT-Creation-Date: 2026-11-29T00:04:04+00:00\n"
-"PO-Revision-Date: 2026-11-29T00:29:58+00:00\n"
+"PO-Revision-Date: 2026-11-29T00:43:59+00:00\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: es_ES\n"
 "Language: es_ES\n"
@@ -157,11 +157,11 @@ msgstr "Contacto"
 msgid "سياسة الخصوصية"
 msgstr "Política de privacidad"
 
-#: includes/admin/class-adsense-check.php:100 includes/class-pages.php:313
+#: includes/admin/class-adsense-check.php:100 includes/class-pages.php:314
 msgid "الشروط والأحكام"
 msgstr "Términos y condiciones"
 
-#: includes/admin/class-adsense-check.php:101 includes/class-pages.php:334
+#: includes/admin/class-adsense-check.php:101 includes/class-pages.php:335
 msgid "إخلاء المسؤولية"
 msgstr "Aviso legal"
 
@@ -301,7 +301,7 @@ msgstr ""
 "resultado se consideran contenido pobre."
 
 #: includes/admin/class-adsense-check.php:168
-#: includes/admin/class-settings.php:624
+#: includes/admin/class-settings.php:653
 #: includes/admin/class-setup-checklist.php:79
 msgid "حذف البيانات التجريبية"
 msgstr "Eliminar datos de demostración"
@@ -509,7 +509,7 @@ msgstr ""
 "Consentimiento de cookies."
 
 #: includes/admin/class-adsense-check.php:260
-#: includes/admin/class-settings.php:529
+#: includes/admin/class-settings.php:558
 msgid "Google Consent Mode v2"
 msgstr "Google Consent Mode v2"
 
@@ -641,7 +641,7 @@ msgstr ""
 
 #: includes/admin/class-adsense-check.php:447
 #: includes/admin/class-meta-boxes.php:100
-#: includes/admin/class-settings.php:400
+#: includes/admin/class-settings.php:429
 msgid "الحالة"
 msgstr "Estado"
 
@@ -882,41 +882,41 @@ msgstr "Herramientas"
 msgid "الإعدادات"
 msgstr "Ajustes"
 
-#: includes/admin/class-settings.php:178
+#: includes/admin/class-settings.php:187
 msgid "معرّف الناشر غير صالح. الصيغة الصحيحة: ca-pub-1234567890123456"
 msgstr "ID de editor no válido. Formato esperado: ca-pub-1234567890123456"
 
-#: includes/admin/class-settings.php:265
+#: includes/admin/class-settings.php:274
 msgid "معرّف عبر ثابت في wp-config.php."
 msgstr "Definido mediante una constante en wp-config.php."
 
-#: includes/admin/class-settings.php:269
+#: includes/admin/class-settings.php:278
 msgid "حذف المفتاح المحفوظ"
 msgstr "Eliminar la clave guardada"
 
-#: includes/admin/class-settings.php:291
+#: includes/admin/class-settings.php:300
 msgid "SportsArena: البيانات والمزامنة"
 msgstr "SportsArena: datos y sincronización"
 
-#: includes/admin/class-settings.php:296
+#: includes/admin/class-settings.php:305
 msgid "مزوّدو البيانات"
 msgstr "Proveedores de datos"
 
-#: includes/admin/class-settings.php:299
+#: includes/admin/class-settings.php:308
 #: includes/admin/class-setup-checklist.php:77
 msgid "تفعيل المزامنة"
 msgstr "Activar sincronización"
 
-#: includes/admin/class-settings.php:299
+#: includes/admin/class-settings.php:308
 msgid "تشغيل مهام WP-Cron لجلب البيانات من المزوّدين."
 msgstr ""
 "Ejecutar las tareas de WP-Cron que obtienen los datos de los proveedores."
 
-#: includes/admin/class-settings.php:300
+#: includes/admin/class-settings.php:309
 msgid "مفتاح API-Football"
 msgstr "Clave de API-Football"
 
-#: includes/admin/class-settings.php:300
+#: includes/admin/class-settings.php:309
 msgid ""
 "من لوحة <a href=\"https://dashboard.api-football.com/\" target=\"_blank\" "
 "rel=\"noopener\">dashboard.api-football.com</a>. نفس المفتاح يعمل لكل رياضات"
@@ -926,11 +926,11 @@ msgstr ""
 "target=\"_blank\" rel=\"noopener\">dashboard.api-football.com</a>. La misma "
 "clave sirve para todos los deportes de api-sports.io."
 
-#: includes/admin/class-settings.php:301
+#: includes/admin/class-settings.php:310
 msgid "معرّفات دوريات كرة القدم"
 msgstr "IDs de ligas de fútbol"
 
-#: includes/admin/class-settings.php:301
+#: includes/admin/class-settings.php:310
 msgid ""
 "مفصولة بفواصل (مثال: 39 الإنجليزي، 140 الإسباني، 2 دوري الأبطال، 307 "
 "السعودي، 233 المصري). اتركه فارغاً لجلب كل الدوريات (غير مستحسن)."
@@ -939,29 +939,29 @@ msgstr ""
 "League, 307 Arabia Saudí, 233 Egipto). Déjalo vacío para obtener todas las "
 "ligas (no recomendado)."
 
-#: includes/admin/class-settings.php:302
+#: includes/admin/class-settings.php:311
 msgid "مفتاح API-Basketball (اختياري)"
 msgstr "Clave de API-Basketball (opcional)"
 
-#: includes/admin/class-settings.php:302
+#: includes/admin/class-settings.php:311
 msgid "إن تُرك فارغاً يُستخدم مفتاح API-Football."
 msgstr "Si está vacía, se usa la clave de API-Football."
 
-#: includes/admin/class-settings.php:303
+#: includes/admin/class-settings.php:312
 msgid "معرّفات دوريات السلة"
 msgstr "IDs de ligas de baloncesto"
 
-#: includes/admin/class-settings.php:303
+#: includes/admin/class-settings.php:312
 msgid "مثال: 12 (NBA)، 120 (Euroleague). اتركه فارغاً لتعطيل السلة."
 msgstr ""
 "P. ej.: 12 (NBA), 120 (Euroliga). Déjalo vacío para desactivar el "
 "baloncesto."
 
-#: includes/admin/class-settings.php:304
+#: includes/admin/class-settings.php:313
 msgid "مفتاح TheSportsDB"
 msgstr "Clave de TheSportsDB"
 
-#: includes/admin/class-settings.php:304
+#: includes/admin/class-settings.php:313
 msgid ""
 "للتنس والفورمولا 1 وكرة اليد والطائرة والفنون القتالية. <a "
 "href=\"https://www.thesportsdb.com/pricing\" target=\"_blank\" "
@@ -971,19 +971,19 @@ msgstr ""
 "href=\"https://www.thesportsdb.com/pricing\" target=\"_blank\" "
 "rel=\"noopener\">thesportsdb.com</a>"
 
-#: includes/admin/class-settings.php:305
+#: includes/admin/class-settings.php:314
 msgid "رياضات TheSportsDB"
 msgstr "Deportes de TheSportsDB"
 
-#: includes/admin/class-settings.php:308
+#: includes/admin/class-settings.php:317
 msgid "حدود الطلبات والتوقيت"
 msgstr "Límites de peticiones y hora"
 
-#: includes/admin/class-settings.php:311
+#: includes/admin/class-settings.php:320
 msgid "الحد اليومي لكل مزوّد"
 msgstr "Límite diario por proveedor"
 
-#: includes/admin/class-settings.php:311
+#: includes/admin/class-settings.php:320
 msgid ""
 "عدد الطلبات المسموح بها يومياً (الخطة المجانية لـ API-Football: 100). 0 = "
 "بلا حد."
@@ -991,35 +991,35 @@ msgstr ""
 "Número de peticiones permitidas al día (plan gratuito de API-Football: 100)."
 " 0 = sin límite."
 
-#: includes/admin/class-settings.php:312
+#: includes/admin/class-settings.php:321
 msgid "الحد في الدقيقة"
 msgstr "Límite por minuto"
 
-#: includes/admin/class-settings.php:312
+#: includes/admin/class-settings.php:321
 msgid "حسب خطتك (المجانية: 10)."
 msgstr "Según tu plan (gratuito: 10)."
 
-#: includes/admin/class-settings.php:313
+#: includes/admin/class-settings.php:322
 msgid "فاصل تحديث المباريات الحية (ثانية)"
 msgstr "Intervalo de actualización de partidos en directo (segundos)"
 
-#: includes/admin/class-settings.php:313
+#: includes/admin/class-settings.php:322
 msgid "لا يقل عن 60. يعمل فقط أثناء وجود مباريات حية."
 msgstr "Mínimo 60. Solo se ejecuta mientras haya partidos en directo."
 
-#: includes/admin/class-settings.php:316
+#: includes/admin/class-settings.php:325
 msgid "عرض المواعيد"
 msgstr "Visualización de horarios"
 
-#: includes/admin/class-settings.php:319
+#: includes/admin/class-settings.php:328
 msgid "بتوقيت جرينتش (GMT) لكل الزوار"
 msgstr "Hora de Greenwich (GMT) para todos los visitantes"
 
-#: includes/admin/class-settings.php:320
+#: includes/admin/class-settings.php:329
 msgid "بتوقيت جهاز كل زائر (يتحوّل تلقائياً)"
 msgstr "Hora del dispositivo de cada visitante (conversión automática)"
 
-#: includes/admin/class-settings.php:322
+#: includes/admin/class-settings.php:331
 msgid ""
 "مع GMT تظهر كل الأوقات بتوقيت جرينتش مع كلمة GMT، وتُحسب صفحات «اليوم» "
 "و«الغد» بتوقيت جرينتش بدل المنطقة الزمنية في الإعدادات > عام."
@@ -1028,11 +1028,11 @@ msgstr ""
 "GMT, y las páginas «Hoy» y «Mañana» usan el día GMT en lugar de la zona "
 "horaria de Ajustes > Generales."
 
-#: includes/admin/class-settings.php:326
+#: includes/admin/class-settings.php:335
 msgid "اسم التوقيت الأصلي"
 msgstr "Nombre de la zona horaria original"
 
-#: includes/admin/class-settings.php:326
+#: includes/admin/class-settings.php:335
 msgid ""
 "يظهر بجانب التوقيت الأصلي، مثال: «بتوقيت مكة». المنطقة الزمنية نفسها من "
 "الإعدادات > عام."
@@ -1040,25 +1040,25 @@ msgstr ""
 "Se muestra junto a la hora original, p. ej.: «hora de Madrid». La zona "
 "horaria se configura en Ajustes > Generales."
 
-#: includes/admin/class-settings.php:329
+#: includes/admin/class-settings.php:338
 msgid "لغات الموقع"
 msgstr "Idiomas del sitio"
 
-#: includes/admin/class-settings.php:331
+#: includes/admin/class-settings.php:340
 msgid "إضافة Polylang أو WPML مفعّلة: هي التي تدير اللغات ومبدّل اللغة."
 msgstr ""
 "Polylang o WPML está activo: es el que gestiona los idiomas y el selector de"
 " idioma."
 
-#: includes/admin/class-settings.php:335
+#: includes/admin/class-settings.php:344
 msgid "لغات إضافية للزوار"
 msgstr "Idiomas adicionales para los visitantes"
 
-#: includes/admin/class-settings.php:340
+#: includes/admin/class-settings.php:349
 msgid "لغة الموقع"
 msgstr "Idioma del sitio"
 
-#: includes/admin/class-settings.php:346
+#: includes/admin/class-settings.php:355
 msgid ""
 "يظهر مبدّل اللغة في رأس الموقع وتذييله. لغة الموقع (الإعدادات > عام) على "
 "الرابط الرئيسي وكل لغة إضافية تحت رمزها، مثل /en/. المباريات والفرق "
@@ -1072,23 +1072,23 @@ msgstr ""
 "automáticamente; las noticias son propias de cada idioma: elige el idioma de"
 " una noticia en su pantalla de edición."
 
-#: includes/admin/class-settings.php:350
+#: includes/admin/class-settings.php:359
 msgid "اسم الموقع بكل لغة"
 msgstr "Nombre del sitio por idioma"
 
-#: includes/admin/class-settings.php:353
+#: includes/admin/class-settings.php:362
 msgid "اختياري. سطر لكل لغة: الرمز=الاسم|الوصف المختصر."
 msgstr "Opcional. Una línea por idioma: código=Nombre|Descripción corta."
 
-#: includes/admin/class-settings.php:358
+#: includes/admin/class-settings.php:367
 msgid "خيارات أخرى"
 msgstr "Otras opciones"
 
-#: includes/admin/class-settings.php:361
+#: includes/admin/class-settings.php:370
 msgid "عرض شعارات المزوّد"
 msgstr "Mostrar logos del proveedor"
 
-#: includes/admin/class-settings.php:361
+#: includes/admin/class-settings.php:370
 msgid ""
 "شعارات الأندية والبطولات من المزوّد في كل أماكنها (المباريات، الترتيب، "
 "الفرق، البطولات). الشعارات علامات تجارية لأصحابها: فعّلها إذا كانت خطة "
@@ -1099,11 +1099,11 @@ msgstr ""
 "de sus propietarios: actívalo si tu plan del proveedor permite mostrarlos. "
 "Las banderas se muestran siempre."
 
-#: includes/admin/class-settings.php:362
+#: includes/admin/class-settings.php:371
 msgid "حفظ الشعارات على موقعك"
 msgstr "Guardar los logos en tu sitio"
 
-#: includes/admin/class-settings.php:362
+#: includes/admin/class-settings.php:371
 msgid ""
 "تنزيل شعارات المزوّد إلى مجلد الرفع (128px، WebP) بدفعات كل ساعة بدلاً من "
 "تحميلها من خادم المزوّد. أسرع وأكثر استقراراً."
@@ -1112,19 +1112,19 @@ msgstr ""
 "lotes cada hora en lugar de cargarlos desde el servidor del proveedor. Más "
 "rápido y fiable."
 
-#: includes/admin/class-settings.php:363
+#: includes/admin/class-settings.php:372
 msgid "Google News Sitemap"
 msgstr "Google News Sitemap"
 
-#: includes/admin/class-settings.php:363
+#: includes/admin/class-settings.php:372
 msgid "إنشاء /news-sitemap.xml لأخبار آخر 48 ساعة."
 msgstr "Crear /news-sitemap.xml con las noticias de las últimas 48 horas."
 
-#: includes/admin/class-settings.php:366
+#: includes/admin/class-settings.php:375
 msgid "مواقع اللغات الأخرى (hreflang)"
 msgstr "Sitios en otros idiomas (hreflang)"
 
-#: includes/admin/class-settings.php:369
+#: includes/admin/class-settings.php:378
 msgid ""
 "سطر لكل لغة: رمز اللغة=رابط الموقع. يضيف وسوم hreflang لصفحات المباريات "
 "والفرق والبطولات والأيام بين نسخ الموقع بلغات مختلفة."
@@ -1133,11 +1133,11 @@ msgstr ""
 "hreflang a las páginas de partidos, equipos, competiciones y días entre las "
 "versiones del sitio en distintos idiomas."
 
-#: includes/admin/class-settings.php:373
+#: includes/admin/class-settings.php:382
 msgid "الأندية الكبرى"
 msgstr "Grandes clubes"
 
-#: includes/admin/class-settings.php:376
+#: includes/admin/class-settings.php:385
 msgid ""
 "اسم نادٍ في كل سطر، بالإنجليزية كما يرسله المزوّد. أي مباراة بين ناديين من "
 "هذه القائمة تظهر في صفحة «المباريات الكبرى» وعلى الرئيسية. اتركها فارغة "
@@ -1150,43 +1150,85 @@ msgstr ""
 "(los mayores clubes europeos y árabes). También puedes marcar un partido a "
 "mano desde su pantalla de edición."
 
-#: includes/admin/class-settings.php:380
+#: includes/admin/class-settings.php:389
+msgid "تطبيق أندرويد (Google Play)"
+msgstr "Aplicación Android (Google Play)"
+
+#: includes/admin/class-settings.php:390
+msgid ""
+"الموقع يعمل كتطبيق قابل للتثبيت من المتصفح. لنشره على Google Play كتطبيق "
+"(TWA) أنشئ الحزمة من pwabuilder.com ثم ضع هنا اسم الحزمة وبصمة شهادة "
+"التوقيع، فيُنشأ الملف /.well-known/assetlinks.json تلقائياً ويظهر التطبيق "
+"بلا شريط المتصفح. الخطوات كاملة في README."
+msgstr ""
+"El sitio ya funciona como una aplicación instalable desde el navegador. Para"
+" publicarla en Google Play (TWA), crea el paquete en pwabuilder.com e "
+"introduce aquí el nombre del paquete y la huella del certificado de firma: "
+"/.well-known/assetlinks.json se crea automáticamente y la aplicación se abre"
+" sin la barra del navegador. Pasos completos en el README."
+
+#: includes/admin/class-settings.php:393
+msgid "اسم حزمة التطبيق"
+msgstr "Nombre del paquete de la aplicación"
+
+#: includes/admin/class-settings.php:393
+msgid "مثال: com.example.sports"
+msgstr "Ejemplo: com.example.sports"
+
+#: includes/admin/class-settings.php:396
+msgid "بصمات SHA-256 لشهادة التوقيع"
+msgstr "Huellas SHA-256 del certificado de firma"
+
+#: includes/admin/class-settings.php:399
+msgid ""
+"بصمة في كل سطر (من Google Play Console > إعداد > سلامة التطبيق، ومن ملف "
+"التوقيع الذي أعطاك إياه PWABuilder). هذه بيانات عامة وليست سراً."
+msgstr ""
+"Una huella por línea (de Google Play Console > Configuración > Integridad de"
+" la aplicación, y del archivo de firma que te dio PWABuilder). Son datos "
+"públicos, no un secreto."
+
+#: includes/admin/class-settings.php:406
+msgid "الحذف"
+msgstr "Desinstalación"
+
+#: includes/admin/class-settings.php:409
 msgid "حذف الإعدادات عند الحذف"
 msgstr "Eliminar ajustes al desinstalar"
 
-#: includes/admin/class-settings.php:380
+#: includes/admin/class-settings.php:409
 msgid "حذف الإعدادات والجداول عند حذف الإضافة (المحتوى نفسه لا يُحذف)."
 msgstr ""
 "Eliminar los ajustes y las tablas al borrar el plugin (el contenido nunca se"
 " elimina)."
 
-#: includes/admin/class-settings.php:399
+#: includes/admin/class-settings.php:428
 msgid "المزوّد"
 msgstr "Proveedor"
 
-#: includes/admin/class-settings.php:401
+#: includes/admin/class-settings.php:430
 msgid "طلبات اليوم"
 msgstr "Peticiones hoy"
 
-#: includes/admin/class-settings.php:402
+#: includes/admin/class-settings.php:431
 msgid "المتبقي لدى المزوّد"
 msgstr "Restantes en el proveedor"
 
-#: includes/admin/class-settings.php:410
+#: includes/admin/class-settings.php:439
 msgid "مُعد"
 msgstr "Configurado"
 
-#: includes/admin/class-settings.php:410
+#: includes/admin/class-settings.php:439
 msgid "بدون مفتاح"
 msgstr "Sin clave"
 
 #. translators: 1: cron hook, 2: date.
-#: includes/admin/class-settings.php:422
+#: includes/admin/class-settings.php:451
 #, php-format
 msgid "%1$s: التشغيل التالي %2$s"
 msgstr "%1$s: próxima ejecución %2$s"
 
-#: includes/admin/class-settings.php:425
+#: includes/admin/class-settings.php:454
 msgid ""
 "تنبيه: WP-Cron يعمل بزيارات الموقع. للحصول على تحديث حي منتظم فعّل cron "
 "حقيقياً على الخادم (راجع README)."
@@ -1194,15 +1236,15 @@ msgstr ""
 "Aviso: WP-Cron depende de las visitas al sitio. Para actualizaciones en "
 "directo regulares, configura un cron real en el servidor (ver README)."
 
-#: includes/admin/class-settings.php:445
+#: includes/admin/class-settings.php:474
 msgid "الإعلانات (Google AdSense)"
 msgstr "Anuncios (Google AdSense)"
 
-#: includes/admin/class-settings.php:451
+#: includes/admin/class-settings.php:480
 msgid "معرّف الناشر (Publisher ID)"
 msgstr "ID de editor (Publisher ID)"
 
-#: includes/admin/class-settings.php:451
+#: includes/admin/class-settings.php:480
 msgid ""
 "مثال: ca-pub-1234567890123456. يُحقن سكربت AdSense مرة واحدة في "
 "&lt;head&gt;."
@@ -1210,11 +1252,11 @@ msgstr ""
 "P. ej.: ca-pub-1234567890123456. El script de AdSense se añade una sola vez "
 "en &lt;head&gt;."
 
-#: includes/admin/class-settings.php:452
+#: includes/admin/class-settings.php:481
 msgid "Auto Ads"
 msgstr "Auto Ads"
 
-#: includes/admin/class-settings.php:452
+#: includes/admin/class-settings.php:481
 msgid ""
 "استخدم الإعلانات التلقائية بدلاً من الخانات اليدوية (فعّلها أيضاً من لوحة "
 "AdSense)."
@@ -1222,23 +1264,23 @@ msgstr ""
 "Usar anuncios automáticos en lugar de los espacios manuales (actívalos "
 "también en el panel de AdSense)."
 
-#: includes/admin/class-settings.php:453
+#: includes/admin/class-settings.php:482
 msgid "ads.txt"
 msgstr "ads.txt"
 
-#: includes/admin/class-settings.php:453
+#: includes/admin/class-settings.php:482
 msgid "إنشاء ملف ads.txt تلقائياً في جذر الموقع."
 msgstr "Crear automáticamente un archivo ads.txt en la raíz del sitio."
 
-#: includes/admin/class-settings.php:457
+#: includes/admin/class-settings.php:486
 msgid "محتوى ads.txt:"
 msgstr "Contenido de ads.txt:"
 
-#: includes/admin/class-settings.php:460
+#: includes/admin/class-settings.php:489
 msgid "الخانات اليدوية"
 msgstr "Espacios manuales"
 
-#: includes/admin/class-settings.php:461
+#: includes/admin/class-settings.php:490
 msgid ""
 "أدخل رقم الوحدة الإعلانية (data-ad-slot) من AdSense. لكل خانة ارتفاع محجوز "
 "لمنع اهتزاز التخطيط (CLS) وعنوان «إعلان»."
@@ -1247,31 +1289,31 @@ msgstr ""
 "espacio reserva su altura para evitar saltos de diseño (CLS) y lleva la "
 "etiqueta «Anuncio»."
 
-#: includes/admin/class-settings.php:465
+#: includes/admin/class-settings.php:494
 msgid "الخانة"
 msgstr "Espacio"
 
-#: includes/admin/class-settings.php:466 includes/admin/class-settings.php:477
+#: includes/admin/class-settings.php:495 includes/admin/class-settings.php:506
 msgid "تفعيل"
 msgstr "Activar"
 
-#: includes/admin/class-settings.php:467
+#: includes/admin/class-settings.php:496
 msgid "رقم الوحدة (data-ad-slot)"
 msgstr "Número del bloque (data-ad-slot)"
 
-#: includes/admin/class-settings.php:468
+#: includes/admin/class-settings.php:497
 msgid "كود مخصص (اختياري)"
 msgstr "Código personalizado (opcional)"
 
-#: includes/admin/class-settings.php:469
+#: includes/admin/class-settings.php:498
 msgid "الارتفاع المحجوز"
 msgstr "Altura reservada"
 
-#: includes/admin/class-settings.php:483
+#: includes/admin/class-settings.php:512
 msgid "يتطلب صلاحية unfiltered_html"
 msgstr "Requiere la capacidad unfiltered_html"
 
-#: includes/admin/class-settings.php:491
+#: includes/admin/class-settings.php:520
 msgid ""
 "لا تظهر الإعلانات في: صفحة 404، نتائج البحث الفارغة، صفحات الخصوصية والتواصل"
 " والشروط وإخلاء المسؤولية."
@@ -1279,11 +1321,11 @@ msgstr ""
 "No se muestran anuncios en: la página 404, búsquedas sin resultados, las "
 "páginas de privacidad, contacto, términos y aviso legal."
 
-#: includes/admin/class-settings.php:511 includes/ads/class-consent.php:99
+#: includes/admin/class-settings.php:540 includes/ads/class-consent.php:99
 msgid "الموافقة على ملفات تعريف الارتباط"
 msgstr "Consentimiento de cookies"
 
-#: includes/admin/class-settings.php:513
+#: includes/admin/class-settings.php:542
 msgid ""
 "تشترط Google استخدام منصة إدارة موافقة (CMP) معتمدة من Google لزوار المنطقة "
 "الاقتصادية الأوروبية والمملكة المتحدة وسويسرا. الأسهل: فعّل رسالة GDPR من "
@@ -1294,23 +1336,23 @@ msgstr ""
 "activa el mensaje RGPD en AdSense > Privacidad y mensajes y elige aquí el "
 "modo «CMP externa»."
 
-#: includes/admin/class-settings.php:519
+#: includes/admin/class-settings.php:548
 msgid "الوضع"
 msgstr "Modo"
 
-#: includes/admin/class-settings.php:522
+#: includes/admin/class-settings.php:551
 msgid "CMP خارجية معتمدة من Google (موصى به)"
 msgstr "CMP externa certificada por Google (recomendado)"
 
-#: includes/admin/class-settings.php:523
+#: includes/admin/class-settings.php:552
 msgid "لافتة الموافقة المدمجة (احتياطية)"
 msgstr "Banner de consentimiento integrado (alternativa)"
 
-#: includes/admin/class-settings.php:524
+#: includes/admin/class-settings.php:553
 msgid "تعطيل"
 msgstr "Desactivado"
 
-#: includes/admin/class-settings.php:529
+#: includes/admin/class-settings.php:558
 msgid ""
 "إرسال القيم الافتراضية (ad_storage, ad_user_data, ad_personalization, "
 "analytics_storage) قبل أي وسم من Google."
@@ -1319,124 +1361,124 @@ msgstr ""
 "ad_personalization, analytics_storage) antes de cualquier etiqueta de "
 "Google."
 
-#: includes/admin/class-settings.php:530
+#: includes/admin/class-settings.php:559
 msgid "أوروبا فقط"
 msgstr "Solo Europa"
 
-#: includes/admin/class-settings.php:530
+#: includes/admin/class-settings.php:559
 msgid "الرفض الافتراضي لزوار أوروبا/بريطانيا/سويسرا فقط، والسماح لباقي الدول."
 msgstr ""
 "Rechazo por defecto solo para visitantes de Europa / Reino Unido / Suiza; "
 "permitido para los demás países."
 
-#: includes/admin/class-settings.php:553
+#: includes/admin/class-settings.php:582
 msgid "سجل المزامنة والأخطاء"
 msgstr "Registro de sincronización y errores"
 
-#: includes/admin/class-settings.php:555
+#: includes/admin/class-settings.php:584
 msgid "الكل"
 msgstr "Todo"
 
-#: includes/admin/class-settings.php:556 includes/functions.php:375
+#: includes/admin/class-settings.php:585 includes/functions.php:375
 msgid "الأخطاء"
 msgstr "Errores"
 
-#: includes/admin/class-settings.php:557
+#: includes/admin/class-settings.php:586
 msgid "التحذيرات"
 msgstr "Avisos"
 
-#: includes/admin/class-settings.php:562
+#: includes/admin/class-settings.php:591
 msgid "مسح السجل"
 msgstr "Vaciar registro"
 
-#: includes/admin/class-settings.php:566
+#: includes/admin/class-settings.php:595
 msgid "الوقت (UTC)"
 msgstr "Hora (UTC)"
 
-#: includes/admin/class-settings.php:567
+#: includes/admin/class-settings.php:596
 msgid "المستوى"
 msgstr "Nivel"
 
-#: includes/admin/class-settings.php:568
+#: includes/admin/class-settings.php:597
 msgid "المصدر"
 msgstr "Origen"
 
-#: includes/admin/class-settings.php:569 includes/class-contact-form.php:74
+#: includes/admin/class-settings.php:598 includes/class-contact-form.php:74
 msgid "الرسالة"
 msgstr "Mensaje"
 
-#: includes/admin/class-settings.php:570
+#: includes/admin/class-settings.php:599
 msgid "التفاصيل"
 msgstr "Detalles"
 
-#: includes/admin/class-settings.php:574
+#: includes/admin/class-settings.php:603
 msgid "لا توجد سجلات."
 msgstr "No hay registros."
 
-#: includes/admin/class-settings.php:617
+#: includes/admin/class-settings.php:646
 msgid "أدوات SportsArena"
 msgstr "Herramientas de SportsArena"
 
-#: includes/admin/class-settings.php:619
+#: includes/admin/class-settings.php:648
 msgid "تم تنفيذ العملية. راجع السجل للتفاصيل."
 msgstr "Operación realizada. Consulta el registro para más detalles."
 
-#: includes/admin/class-settings.php:621
+#: includes/admin/class-settings.php:650
 msgid "البيانات التجريبية"
 msgstr "Datos de demostración"
 
-#: includes/admin/class-settings.php:623
+#: includes/admin/class-settings.php:652
 msgid "إنشاء بيانات تجريبية"
 msgstr "Crear datos de demostración"
 
-#: includes/admin/class-settings.php:623
+#: includes/admin/class-settings.php:652
 msgid ""
 "بطولات وفرق ومباريات (أمس/اليوم/غداً) وأخبار لعرض الموقع قبل ربط الـ API."
 msgstr ""
 "Competiciones, equipos, partidos (ayer / hoy / mañana) y noticias para "
 "previsualizar el sitio antes de conectar la API."
 
-#: includes/admin/class-settings.php:624
+#: includes/admin/class-settings.php:653
 msgid "يحذف فقط العناصر المعلَّمة كتجريبية."
 msgstr "Elimina solo los elementos marcados como demostración."
 
-#: includes/admin/class-settings.php:626
+#: includes/admin/class-settings.php:655
 msgid "المزامنة اليدوية"
 msgstr "Sincronización manual"
 
-#: includes/admin/class-settings.php:628
+#: includes/admin/class-settings.php:657
 msgid "مزامنة مباريات اليوم والغد"
 msgstr "Sincronizar los partidos de hoy y mañana"
 
-#: includes/admin/class-settings.php:628
+#: includes/admin/class-settings.php:657
 msgid "تستهلك طلبات من رصيدك."
 msgstr "Consume peticiones de tu cuota."
 
-#: includes/admin/class-settings.php:629
+#: includes/admin/class-settings.php:658
 msgid "مزامنة الترتيب والهدافين"
 msgstr "Sincronizar clasificación y goleadores"
 
-#: includes/admin/class-settings.php:629
+#: includes/admin/class-settings.php:658
 msgid "طلبان لكل بطولة متابعة."
 msgstr "Dos peticiones por competición seguida."
 
-#: includes/admin/class-settings.php:630
+#: includes/admin/class-settings.php:659
 msgid "تحديث المباريات الحية"
 msgstr "Actualizar partidos en directo"
 
-#: includes/admin/class-settings.php:630
+#: includes/admin/class-settings.php:659
 msgid "يعمل فقط عند وجود مباريات حية."
 msgstr "Solo se ejecuta cuando hay partidos en directo."
 
-#: includes/admin/class-settings.php:632
+#: includes/admin/class-settings.php:661
 msgid "الصفحات والملفات"
 msgstr "Páginas y archivos"
 
-#: includes/admin/class-settings.php:634
+#: includes/admin/class-settings.php:663
 msgid "إنشاء الصفحات الإلزامية وأقسام الأخبار"
 msgstr "Crear las páginas obligatorias y las secciones de noticias"
 
-#: includes/admin/class-settings.php:634
+#: includes/admin/class-settings.php:663
 msgid ""
 "صفحة الأخبار، أقسام الأخبار لكل رياضة، من نحن، اتصل بنا، الخصوصية، الشروط، "
 "إخلاء المسؤولية (لا يستبدل الموجود)."
@@ -1444,11 +1486,11 @@ msgstr ""
 "Página de noticias, secciones por deporte, Quiénes somos, Contacto, "
 "Privacidad, Términos, Aviso legal (las existentes nunca se reemplazan)."
 
-#: includes/admin/class-settings.php:635
+#: includes/admin/class-settings.php:664
 msgid "تحويل المحتوى إلى لغة الموقع"
 msgstr "Convertir el contenido al idioma del sitio"
 
-#: includes/admin/class-settings.php:635
+#: includes/admin/class-settings.php:664
 msgid ""
 "يعيد كتابة الصفحات الإلزامية وأقسام الأخبار والبيانات التجريبية بلغة الموقع "
 "الحالية، حتى لا تختلط لغتان في صفحة. يحدث تلقائياً عند تغيير اللغة من "
@@ -1459,29 +1501,29 @@ msgstr ""
 "dos idiomas. Ocurre automáticamente al cambiar el idioma en Ajustes > "
 "Generales y nunca toca lo que hayas editado tú."
 
-#: includes/admin/class-settings.php:636
+#: includes/admin/class-settings.php:665
 msgid "تنزيل الشعارات الآن"
 msgstr "Descargar los logos ahora"
 
-#: includes/admin/class-settings.php:636
+#: includes/admin/class-settings.php:665
 msgid "يحفظ شعارات المزوّد على موقعك (يتطلب تفعيل عرض الشعارات)."
 msgstr ""
 "Guarda los logos del proveedor en tu sitio (requiere activar la "
 "visualización de logos)."
 
-#: includes/admin/class-settings.php:637
+#: includes/admin/class-settings.php:666
 msgid "إعادة إنشاء ads.txt"
 msgstr "Regenerar ads.txt"
 
-#: includes/admin/class-settings.php:637
+#: includes/admin/class-settings.php:666
 msgid "يكتب الملف في جذر الموقع إن أمكن."
 msgstr "Escribe el archivo en la raíz del sitio si es posible."
 
-#: includes/admin/class-settings.php:638
+#: includes/admin/class-settings.php:667
 msgid "تحديث الروابط الدائمة والكاش"
 msgstr "Actualizar enlaces permanentes y caché"
 
-#: includes/admin/class-settings.php:638
+#: includes/admin/class-settings.php:667
 msgid "استخدمه إذا ظهرت صفحة 404 لروابط المباريات."
 msgstr "Úsalo si los enlaces de los partidos devuelven una página 404."
 
@@ -1563,7 +1605,7 @@ msgstr "Datos del partido actualizados desde el proveedor."
 msgid "تعذّر التحديث: تحقق من المفتاح والسجل."
 msgstr "No se pudo actualizar: revisa la clave y el registro."
 
-#: includes/ads/class-ads.php:173
+#: includes/ads/class-ads.php:180
 msgid "إعلان"
 msgstr "Anuncio"
 
@@ -1643,7 +1685,7 @@ msgstr ""
 
 #. translators: 1: home team, 2: away team.
 #: includes/class-localized-names.php:94 includes/data/class-importer.php:87
-#: includes/seo/class-seo.php:172 includes/seo/class-seo.php:237
+#: includes/seo/class-seo.php:175 includes/seo/class-seo.php:240
 #, php-format
 msgid "%1$s ضد %2$s"
 msgstr "%1$s vs %2$s"
@@ -1727,39 +1769,47 @@ msgstr ""
 "Análisis tácticos, artículos de opinión y previas a fondo de nuestra "
 "redacción."
 
-#: includes/class-options.php:97
+#: includes/class-options.php:99
 msgid "أسفل الهيدر"
 msgstr "Debajo de la cabecera"
 
-#: includes/class-options.php:103
+#: includes/class-options.php:105
 msgid "داخل المقال (بعد الفقرة الثانية)"
 msgstr "Dentro de la noticia (tras el segundo párrafo)"
 
-#: includes/class-options.php:109
+#: includes/class-options.php:111
 msgid "داخل المقال الطويل (بعد الفقرة السادسة)"
 msgstr "En artículos largos (tras el sexto párrafo)"
 
-#: includes/class-options.php:115
+#: includes/class-options.php:117
 msgid "أسفل المقال"
 msgstr "Debajo del artículo"
 
-#: includes/class-options.php:121
+#: includes/class-options.php:123
 msgid "بين بطاقات الأخبار (كل 6 أخبار)"
 msgstr "Entre tarjetas de noticias (cada 6)"
 
-#: includes/class-options.php:127
+#: includes/class-options.php:129
 msgid "الشريط الجانبي (ثابت على الديسكتوب)"
 msgstr "Barra lateral (fija en escritorio)"
 
-#: includes/class-options.php:133
+#: includes/class-options.php:135
 msgid "بين مجموعات البطولات (كل 3 بطولات)"
 msgstr "Entre grupos de competiciones (cada 3 competiciones)"
 
-#: includes/class-options.php:139
+#: includes/class-options.php:141
+msgid "وسط صفحة المباراة (بعد الإحصائيات)"
+msgstr "Mitad de la página del partido (tras las estadísticas)"
+
+#: includes/class-options.php:147
+msgid "أسفل جدول الترتيب"
+msgstr "Debajo de la clasificación"
+
+#: includes/class-options.php:153
 msgid "أسفل صفحة المباراة"
 msgstr "Al final de la página del partido"
 
-#: includes/class-pages.php:242 includes/seo/class-breadcrumbs.php:180
+#: includes/class-pages.php:242 includes/seo/class-breadcrumbs.php:187
 msgid "الأخبار"
 msgstr "Noticias"
 
@@ -1894,10 +1944,24 @@ msgstr ""
 "(por ejemplo, en el Espacio Económico Europeo, el Reino Unido y Suiza)."
 
 #: includes/class-pages.php:286
+msgid ""
+"قائمة «مفضلتي» (الفرق والمباريات والبطولات التي تضع عليها نجمة) وتوقعك في "
+"تصويت «من سيفوز؟» تُحفظ في متصفحك فقط، ولا نربطها بهويتك. عند التصويت نحتفظ "
+"ليوم واحد برمز مشفّر لا يمكن عكسه مشتق من عنوان IP لمنع تكرار التصويت، ثم "
+"يُحذف تلقائياً؛ ولا نحفظ عنوان IP نفسه."
+msgstr ""
+"Tu lista «Mis favoritos» (los equipos, partidos y competiciones que marcas "
+"con estrella) y tu elección en la encuesta «¿Quién ganará?» se guardan solo "
+"en tu navegador y no se vinculan a tu identidad. Al votar, conservamos "
+"durante un día un código cifrado irreversible derivado de tu dirección IP "
+"para evitar votos repetidos; después se elimina automáticamente. Nunca "
+"guardamos la dirección IP en sí."
+
+#: includes/class-pages.php:287
 msgid "إعلانات Google AdSense"
 msgstr "Publicidad de Google AdSense"
 
-#: includes/class-pages.php:287
+#: includes/class-pages.php:288
 msgid ""
 "نستخدم خدمة Google AdSense لعرض الإعلانات. تستخدم Google وشركاؤها ملفات "
 "تعريف الارتباط (ومنها ملف DoubleClick) لعرض إعلانات استناداً إلى زياراتك "
@@ -1907,7 +1971,7 @@ msgstr ""
 "cookies (incluida la cookie de DoubleClick) para mostrar anuncios basados en"
 " tus visitas anteriores a este u otros sitios web."
 
-#: includes/class-pages.php:290
+#: includes/class-pages.php:291
 msgid ""
 "يتيح استخدام Google لملفات تعريف الارتباط الإعلانية لها ولشركائها عرض "
 "الإعلانات لك استناداً إلى زيارتك لمواقعنا و/أو مواقع أخرى."
@@ -1916,7 +1980,7 @@ msgstr ""
 "anuncios basados en tus visitas a nuestros sitios y/o a otros sitios de "
 "Internet."
 
-#: includes/class-pages.php:291
+#: includes/class-pages.php:292
 msgid ""
 "يمكنك إيقاف الإعلانات المخصّصة من خلال <a "
 "href=\"https://adssettings.google.com\" rel=\"nofollow noopener\" "
@@ -1932,7 +1996,7 @@ msgstr ""
 "target=\"_blank\">aboutads.info</a> para desactivar las cookies de "
 "proveedores externos."
 
-#: includes/class-pages.php:292
+#: includes/class-pages.php:293
 msgid ""
 "لمعرفة المزيد عن كيفية استخدام Google للبيانات: <a "
 "href=\"https://policies.google.com/technologies/partner-sites\" "
@@ -1944,11 +2008,11 @@ msgstr ""
 "rel=\"nofollow noopener\" target=\"_blank\">cómo utiliza Google la "
 "información de sitios o aplicaciones que usan sus servicios</a>."
 
-#: includes/class-pages.php:295
+#: includes/class-pages.php:296
 msgid "أطراف ثالثة"
 msgstr "Terceros"
 
-#: includes/class-pages.php:296
+#: includes/class-pages.php:297
 msgid ""
 "قد يحتوي الموقع على خدمات لأطراف ثالثة مثل Google (الإعلانات والإحصاءات "
 "والخطوط) ومزوّدي البيانات الرياضية. لهذه الجهات سياسات خصوصية مستقلة، ولا "
@@ -1959,27 +2023,27 @@ msgstr ""
 "tienen sus propias políticas de privacidad y no controlamos sus prácticas. "
 "Te recomendamos consultarlas."
 
-#: includes/class-pages.php:297
+#: includes/class-pages.php:298
 msgid "كيف نستخدم المعلومات"
 msgstr "Cómo usamos la información"
 
-#: includes/class-pages.php:300
+#: includes/class-pages.php:301
 msgid "تشغيل الموقع وتحسينه وتحليل استخدامه."
 msgstr "Para hacer funcionar, mejorar y analizar el uso del sitio."
 
-#: includes/class-pages.php:301
+#: includes/class-pages.php:302
 msgid "الرد على رسائلك واستفساراتك."
 msgstr "Para responder a tus mensajes y consultas."
 
-#: includes/class-pages.php:302
+#: includes/class-pages.php:303
 msgid "عرض الإعلانات وقياس أدائها وفق موافقتك."
 msgstr "Para mostrar anuncios y medir su rendimiento según tu consentimiento."
 
-#: includes/class-pages.php:305
+#: includes/class-pages.php:306
 msgid "حقوقك"
 msgstr "Tus derechos"
 
-#: includes/class-pages.php:306
+#: includes/class-pages.php:307
 msgid ""
 "يحق لك طلب الاطلاع على بياناتك أو تصحيحها أو حذفها، وسحب موافقتك على ملفات "
 "تعريف الارتباط في أي وقت عبر رابط «إعدادات الخصوصية» أسفل الصفحة. للتواصل: "
@@ -1989,21 +2053,21 @@ msgstr ""
 "y retirar tu consentimiento de cookies en cualquier momento mediante el "
 "enlace «Ajustes de privacidad» al pie de la página. Contacto: {email}"
 
-#: includes/class-pages.php:307
+#: includes/class-pages.php:308
 msgid "خصوصية الأطفال"
 msgstr "Privacidad de los menores"
 
-#: includes/class-pages.php:308
+#: includes/class-pages.php:309
 msgid "لا يستهدف الموقع الأطفال دون 13 عاماً، ولا نجمع بياناتهم عن قصد."
 msgstr ""
 "El sitio no está dirigido a menores de 13 años y no recopilamos sus datos de"
 " forma intencionada."
 
-#: includes/class-pages.php:309
+#: includes/class-pages.php:310
 msgid "التعديلات"
 msgstr "Cambios"
 
-#: includes/class-pages.php:310
+#: includes/class-pages.php:311
 msgid ""
 "قد نحدّث هذه السياسة من وقت لآخر، وسيُنشر أي تعديل في هذه الصفحة مع تاريخ "
 "التحديث."
@@ -2011,15 +2075,15 @@ msgstr ""
 "Podemos actualizar esta política de vez en cuando. Cualquier cambio se "
 "publicará en esta página con la fecha de actualización."
 
-#: includes/class-pages.php:315
+#: includes/class-pages.php:316
 msgid "باستخدامك موقع {site} فإنك توافق على الشروط التالية:"
 msgstr "Al usar {site} aceptas las siguientes condiciones:"
 
-#: includes/class-pages.php:316
+#: includes/class-pages.php:317
 msgid "استخدام المحتوى"
 msgstr "Uso del contenido"
 
-#: includes/class-pages.php:317
+#: includes/class-pages.php:318
 msgid ""
 "المحتوى التحريري في الموقع (الأخبار والتحليلات) محمي بحقوق النشر، ولا يجوز "
 "نسخه أو إعادة نشره دون إذن كتابي مسبق مع ذكر المصدر."
@@ -2028,11 +2092,11 @@ msgstr ""
 "derechos de autor y no puede copiarse ni republicarse sin permiso previo por"
 " escrito y mención de la fuente."
 
-#: includes/class-pages.php:318
+#: includes/class-pages.php:319
 msgid "دقة المعلومات"
 msgstr "Exactitud de la información"
 
-#: includes/class-pages.php:319
+#: includes/class-pages.php:320
 msgid ""
 "نبذل جهدنا لعرض النتائج والمواعيد بدقة، لكنها تُقدَّم «كما هي» وقد تتأخر أو "
 "تتغير. لا يتحمل الموقع مسؤولية أي قرار يُتخذ بناءً عليها."
@@ -2041,28 +2105,28 @@ msgstr ""
 "ofrecen «tal cual» y pueden retrasarse o cambiar. El sitio no se "
 "responsabiliza de las decisiones tomadas en base a ellos."
 
-#: includes/class-pages.php:320
+#: includes/class-pages.php:321
 msgid "السلوك المقبول"
 msgstr "Uso aceptable"
 
-#: includes/class-pages.php:323
+#: includes/class-pages.php:324
 msgid "عدم إساءة استخدام الموقع أو محاولة اختراقه أو تعطيله."
 msgstr ""
 "No hacer un uso indebido del sitio ni intentar piratearlo o interrumpirlo."
 
-#: includes/class-pages.php:324
+#: includes/class-pages.php:325
 msgid "عدم استخدام أدوات آلية لسحب البيانات بشكل مكثف."
 msgstr "No usar herramientas automáticas para extraer datos de forma masiva."
 
-#: includes/class-pages.php:325
+#: includes/class-pages.php:326
 msgid "الالتزام بالقوانين السارية عند استخدام الموقع."
 msgstr "Cumplir las leyes aplicables al usar el sitio."
 
-#: includes/class-pages.php:328
+#: includes/class-pages.php:329
 msgid "الروابط الخارجية"
 msgstr "Enlaces externos"
 
-#: includes/class-pages.php:329
+#: includes/class-pages.php:330
 msgid ""
 "قد يحتوي الموقع على روابط لمواقع أخرى لا نتحكم في محتواها ولا نتحمل "
 "مسؤوليته."
@@ -2070,11 +2134,11 @@ msgstr ""
 "El sitio puede contener enlaces a otros sitios cuyo contenido no controlamos"
 " y del que no nos hacemos responsables."
 
-#: includes/class-pages.php:330
+#: includes/class-pages.php:331
 msgid "التعديل"
 msgstr "Modificaciones"
 
-#: includes/class-pages.php:331
+#: includes/class-pages.php:332
 msgid ""
 "يحق لإدارة الموقع تعديل هذه الشروط في أي وقت، ويُعد استمرار استخدامك للموقع "
 "قبولاً بها."
@@ -2082,13 +2146,13 @@ msgstr ""
 "La administración del sitio puede modificar estas condiciones en cualquier "
 "momento; seguir usando el sitio implica su aceptación."
 
-#: includes/class-pages.php:336
+#: includes/class-pages.php:337
 msgid "المعلومات المنشورة على {site} لأغراض إعلامية عامة فقط."
 msgstr ""
 "La información publicada en {site} tiene únicamente fines informativos "
 "generales."
 
-#: includes/class-pages.php:339
+#: includes/class-pages.php:340
 msgid ""
 "لا يقدّم الموقع أي بث مباشر للمباريات ولا يستضيف أو يوفّر روابط بث، ويعرض "
 "النتائج والإحصائيات نصياً فقط."
@@ -2097,7 +2161,7 @@ msgstr ""
 "facilita enlaces de streaming; muestra los resultados y estadísticas solo "
 "como texto."
 
-#: includes/class-pages.php:340
+#: includes/class-pages.php:341
 msgid ""
 "أسماء الأندية والبطولات والعلامات التجارية مملوكة لأصحابها، واستخدامها "
 "للتعريف فقط."
@@ -2105,31 +2169,31 @@ msgstr ""
 "Los nombres de clubes, competiciones y marcas pertenecen a sus propietarios "
 "y se usan solo con fines identificativos."
 
-#: includes/class-pages.php:341
+#: includes/class-pages.php:342
 msgid "البيانات الرياضية مصدرها مزوّدون خارجيون وقد تحتوي على أخطاء أو تأخير."
 msgstr ""
 "Los datos deportivos proceden de proveedores externos y pueden contener "
 "errores o retrasos."
 
-#: includes/class-pages.php:342
+#: includes/class-pages.php:343
 msgid "الموقع غير مرتبط رسمياً بأي اتحاد أو نادٍ أو بطولة."
 msgstr ""
 "El sitio no está afiliado oficialmente a ninguna federación, club o "
 "competición."
 
-#: includes/class-pages.php:343
+#: includes/class-pages.php:344
 msgid "لا يروّج الموقع للمراهنات أو القمار بأي شكل."
 msgstr ""
 "El sitio no promociona las apuestas ni los juegos de azar de ninguna forma."
 
-#: includes/class-pages.php:346
+#: includes/class-pages.php:347
 msgid "للإبلاغ عن خطأ أو انتهاك لحقوق الملكية، راسلنا عبر صفحة «اتصل بنا»."
 msgstr ""
 "Para informar de un error o de una infracción de derechos de autor, "
 "escríbenos desde la página «Contacto»."
 
-#: includes/class-post-types.php:64 includes/seo/class-breadcrumbs.php:53
-#: includes/seo/class-breadcrumbs.php:99
+#: includes/class-post-types.php:64 includes/seo/class-breadcrumbs.php:60
+#: includes/seo/class-breadcrumbs.php:106
 msgid "المباريات"
 msgstr "Partidos"
 
@@ -2207,7 +2271,7 @@ msgstr "Buscar en: %s"
 msgid "لا توجد عناصر."
 msgstr "No se han encontrado elementos."
 
-#: includes/class-seeder.php:663
+#: includes/class-seeder.php:703
 msgid ""
 "معاينة تجريبية: يستضيف ريال مدريد غريمه التقليدي برشلونة في قمة الجولة "
 "العاشرة من الدوري الإسباني، في مواجهة تحمل أهمية كبيرة في صراع الصدارة."
@@ -2216,7 +2280,7 @@ msgstr ""
 "Barcelona, en el partido estrella de la jornada 10 de LaLiga, un duelo clave"
 " en la lucha por el título."
 
-#: includes/class-seeder.php:664
+#: includes/class-seeder.php:704
 msgid ""
 "يدخل الفريقان المباراة بمعنويات مرتفعة بعد نتائج إيجابية في الجولات الأخيرة،"
 " ويُتوقع أن يعتمد كل مدرب على تشكيلته الأساسية. هذا النص مثال على قسم "
@@ -2228,7 +2292,7 @@ msgstr ""
 "desde el panel."
 
 #. translators: %s: competition.
-#: includes/class-seeder.php:668
+#: includes/class-seeder.php:708
 #, php-format
 msgid ""
 "صفحة %s: تابع جدول الترتيب ومواعيد المباريات ونتائجها وقائمة الهدافين. "
@@ -2237,53 +2301,53 @@ msgstr ""
 "Página de %s: sigue la clasificación, el calendario, los resultados y los "
 "máximos goleadores. (Contenido de demostración editable desde el panel.)"
 
-#: includes/class-seeder.php:740
+#: includes/class-seeder.php:780
 msgid "ريال مدريد يستعد لقمة الكلاسيكو أمام برشلونة"
 msgstr "El Real Madrid prepara el Clásico ante el Barcelona"
 
-#: includes/class-seeder.php:741
+#: includes/class-seeder.php:781
 msgid "ليفربول يواصل انتصاراته ويعزز موقعه في صدارة الدوري الإنجليزي"
 msgstr ""
 "El Liverpool sigue ganando y refuerza su liderato en la Premier League"
 
-#: includes/class-seeder.php:742
+#: includes/class-seeder.php:782
 msgid "الهلال يكتسح الاتحاد بثلاثية نظيفة في دوري روشن"
 msgstr "El Al-Hilal golea 3-0 al Al-Ittihad en la Saudi Pro League"
 
-#: includes/class-seeder.php:743
+#: includes/class-seeder.php:783
 msgid "تعادل مثير بين الأهلي وبيراميدز في الدوري المصري"
 msgstr "Empate emocionante entre Al Ahly y Pyramids en la liga egipcia"
 
-#: includes/class-seeder.php:744
+#: includes/class-seeder.php:784
 msgid "بايرن ميونخ وباريس سان جيرمان في مواجهة نارية بدوري الأبطال"
 msgstr ""
 "Bayern de Múnich y Paris Saint-Germain, duelo de alto voltaje en la "
 "Champions League"
 
-#: includes/class-seeder.php:745
+#: includes/class-seeder.php:785
 msgid "ديربي الدار البيضاء: الوداد والرجاء في قمة البطولة المغربية"
 msgstr ""
 "Derbi de Casablanca: Wydad y Raja se enfrentan en la cima de la Botola"
 
-#: includes/class-seeder.php:746
+#: includes/class-seeder.php:786
 msgid "ليكرز يتفوق على سلتيكس في قمة مثيرة بالدوري الأمريكي"
 msgstr "Los Lakers superan a los Celtics en un duelo vibrante de la NBA"
 
-#: includes/class-seeder.php:747
+#: includes/class-seeder.php:787
 msgid "ألكاراز وسينر في مواجهة جديدة بالبطولة الختامية"
 msgstr "Alcaraz y Sinner, de nuevo frente a frente en las ATP Finals"
 
-#: includes/class-seeder.php:748
+#: includes/class-seeder.php:788
 msgid "الهلال يقترب من حسم صفقة جديدة في الميركاتو الشتوي"
 msgstr ""
 "El Al-Hilal, cerca de cerrar un nuevo fichaje en el mercado de invierno"
 
-#: includes/class-seeder.php:749
+#: includes/class-seeder.php:789
 msgid "تحليل: كيف يحسم خط الوسط مباريات الكلاسيكو؟"
 msgstr "Análisis: cómo el centro del campo decide el Clásico"
 
 #. translators: 1: first team, 2: second team.
-#: includes/class-seeder.php:771
+#: includes/class-seeder.php:811
 #, php-format
 msgid ""
 "خبر تجريبي: تتجه الأنظار إلى مواجهة %1$s و%2$s، حيث يسعى كل فريق إلى تحقيق "
@@ -2294,7 +2358,7 @@ msgstr ""
 " opciones esta temporada."
 
 #. translators: %s: team.
-#: includes/class-seeder.php:773
+#: includes/class-seeder.php:813
 #, php-format
 msgid ""
 "وأكد الجهاز الفني لفريق %s جاهزية اللاعبين بعد سلسلة من الحصص التدريبية "
@@ -2304,7 +2368,7 @@ msgstr ""
 " de entrenamientos intensos, con el regreso de varios titulares lesionados."
 
 #. translators: %s: team.
-#: includes/class-seeder.php:775
+#: includes/class-seeder.php:815
 #, php-format
 msgid ""
 "في المقابل، يدخل %s اللقاء بطموح كبير، معتمداً على الانضباط الدفاعي والهجمات"
@@ -2313,7 +2377,7 @@ msgstr ""
 "Por su parte, el %s afronta el partido con grandes ambiciones, apoyado en la"
 " disciplina defensiva y los contraataques rápidos."
 
-#: includes/class-seeder.php:776
+#: includes/class-seeder.php:816
 msgid ""
 "ويرى المحللون أن خط الوسط سيكون مفتاح المباراة، وأن الفريق الأكثر استحواذاً "
 "على الكرة سيملك الأفضلية في الشوط الثاني."
@@ -2321,7 +2385,7 @@ msgstr ""
 "Los analistas creen que el centro del campo decidirá el partido y que el "
 "equipo con más posesión tendrá ventaja en la segunda parte."
 
-#: includes/class-seeder.php:777
+#: includes/class-seeder.php:817
 msgid ""
 "هذا المحتوى تجريبي لعرض شكل صفحة الخبر، ويمكن حذفه من لوحة التحكم > "
 "SportsArena > الأدوات."
@@ -2329,7 +2393,7 @@ msgstr ""
 "Este contenido de demostración muestra el diseño de una noticia; puedes "
 "eliminarlo en Panel > SportsArena > Herramientas."
 
-#: includes/class-seeder.php:784
+#: includes/class-seeder.php:824
 msgid ""
 "تكتيكياً، يميل الفريقان إلى الضغط العالي في الدقائق الأولى، ما يجعل الكرات "
 "الثانية والتحولات السريعة عاملاً حاسماً."
@@ -2337,7 +2401,7 @@ msgstr ""
 "Tácticamente, ambos equipos suelen presionar arriba al principio, lo que "
 "hace decisivas las segundas jugadas y las transiciones rápidas."
 
-#: includes/class-seeder.php:785
+#: includes/class-seeder.php:825
 msgid ""
 "وتشير الأرقام إلى أن الفريق الذي يسجل أولاً في هذه المواجهة فاز في أغلب "
 "المباريات الأخيرة بينهما."
@@ -2345,13 +2409,13 @@ msgstr ""
 "Los números indican que el equipo que marca primero en este duelo ha ganado "
 "la mayoría de los últimos enfrentamientos."
 
-#: includes/class-seeder.php:786
+#: includes/class-seeder.php:826
 msgid "أما بدنياً، فقد يكون عمق دكة البدلاء هو الفارق في آخر عشرين دقيقة."
 msgstr ""
 "Físicamente, la profundidad del banquillo puede marcar la diferencia en los "
 "últimos veinte minutos."
 
-#: includes/class-seeder.php:787
+#: includes/class-seeder.php:827
 msgid ""
 "في المحصلة، تبقى التفاصيل الصغيرة وتركيز اللاعبين في الكرات الثابتة مفتاح "
 "الحسم."
@@ -2360,7 +2424,7 @@ msgstr ""
 "parado serán la clave."
 
 #. translators: 1: first team, 2: second team.
-#: includes/class-seeder.php:799
+#: includes/class-seeder.php:839
 #, php-format
 msgid "آخر أخبار %1$s و%2$s قبل المواجهة المرتقبة."
 msgstr "Últimas noticias de %1$s y %2$s antes del gran partido."
@@ -2444,7 +2508,7 @@ msgid "مباشر %d'"
 msgstr "En directo %d'"
 
 #. translators: %d: elapsed minutes.
-#: includes/functions.php:35 includes/seo/class-breadcrumbs.php:36
+#: includes/functions.php:35 includes/seo/class-breadcrumbs.php:43
 msgid "مباشر"
 msgstr "En directo"
 
@@ -2570,29 +2634,33 @@ msgstr "Goles esperados (xG)"
 msgid "الرئيسية"
 msgstr "Inicio"
 
-#: includes/seo/class-breadcrumbs.php:43
+#: includes/seo/class-breadcrumbs.php:36
+msgid "مفضلتي"
+msgstr "Mis favoritos"
+
+#: includes/seo/class-breadcrumbs.php:50
 msgid "المباريات الكبرى"
 msgstr "Grandes partidos"
 
-#: includes/seo/class-breadcrumbs.php:100
+#: includes/seo/class-breadcrumbs.php:107
 msgid "الترتيب"
 msgstr "Clasificación"
 
-#: includes/seo/class-breadcrumbs.php:101
+#: includes/seo/class-breadcrumbs.php:108
 msgid "الهدافون"
 msgstr "Goleadores"
 
 #. translators: %s: search term.
-#: includes/seo/class-breadcrumbs.php:164
+#: includes/seo/class-breadcrumbs.php:171
 #, php-format
 msgid "نتائج البحث عن: %s"
 msgstr "Resultados de búsqueda de: %s"
 
-#: includes/seo/class-breadcrumbs.php:172
+#: includes/seo/class-breadcrumbs.php:179
 msgid "الصفحة غير موجودة"
 msgstr "Página no encontrada"
 
-#: includes/seo/class-breadcrumbs.php:226
+#: includes/seo/class-breadcrumbs.php:233
 msgid "مسار التنقل"
 msgstr "Ruta de navegación"
 
@@ -2606,98 +2674,102 @@ msgid "يُحدد لاحقاً"
 msgstr "Por confirmar"
 
 #: includes/seo/class-seo.php:103
+msgid "مفضلتي: مباريات فرقي وبطولاتي"
+msgstr "Mis favoritos: partidos de mis equipos y competiciones"
+
+#: includes/seo/class-seo.php:106
 msgid "نتائج المباريات المباشرة الآن: كرة القدم والسلة والتنس"
 msgstr "Resultados en directo: fútbol, baloncesto y tenis"
 
-#: includes/seo/class-seo.php:106
+#: includes/seo/class-seo.php:109
 msgid "المباريات الكبرى ودوري أبطال أوروبا: المواعيد والنتائج"
 msgstr "Grandes partidos y Liga de Campeones: horarios y resultados"
 
-#: includes/seo/class-seo.php:116
+#: includes/seo/class-seo.php:119
 msgid "مباريات اليوم"
 msgstr "Partidos de hoy"
 
-#: includes/seo/class-seo.php:117
+#: includes/seo/class-seo.php:120
 msgid "مباريات الغد"
 msgstr "Partidos de mañana"
 
-#: includes/seo/class-seo.php:118
+#: includes/seo/class-seo.php:121
 msgid "مباريات الأمس"
 msgstr "Partidos de ayer"
 
 #. translators: %s: date.
-#: includes/seo/class-seo.php:121
+#: includes/seo/class-seo.php:124
 #, php-format
 msgid "مباريات يوم %s"
 msgstr "Partidos del %s"
 
 #. translators: %s: label with date.
-#: includes/seo/class-seo.php:124
+#: includes/seo/class-seo.php:127
 #, php-format
 msgid "%s: المواعيد والنتائج المباشرة"
 msgstr "%s: horarios y resultados en directo"
 
 #. translators: %s: team name.
-#: includes/seo/class-seo.php:132
+#: includes/seo/class-seo.php:135
 #, php-format
 msgid "%s: مواعيد المباريات والنتائج وآخر الأخبار"
 msgstr "%s: calendario, resultados y últimas noticias"
 
 #. translators: %s: competition.
-#: includes/seo/class-seo.php:142
+#: includes/seo/class-seo.php:145
 #, php-format
 msgid "جدول ترتيب %s"
 msgstr "Clasificación de %s"
 
 #. translators: %s: competition.
-#: includes/seo/class-seo.php:145
+#: includes/seo/class-seo.php:148
 #, php-format
 msgid "ترتيب هدافي %s"
 msgstr "Máximos goleadores de %s"
 
 #. translators: %s: competition.
-#: includes/seo/class-seo.php:148
+#: includes/seo/class-seo.php:151
 #, php-format
 msgid "مباريات %s: المواعيد والنتائج"
 msgstr "Partidos de %s: calendario y resultados"
 
 #. translators: %s: competition.
-#: includes/seo/class-seo.php:151
+#: includes/seo/class-seo.php:154
 #, php-format
 msgid "%s: جدول الترتيب والمباريات والهدافين"
 msgstr "%s: clasificación, partidos y goleadores"
 
 #. translators: %s: sport.
-#: includes/seo/class-seo.php:155
+#: includes/seo/class-seo.php:158
 #, php-format
 msgid "%s: نتائج المباريات والمواعيد والأخبار"
 msgstr "%s: resultados, calendario y noticias"
 
 #. translators: 1: teams and score, 2: competition.
-#: includes/seo/class-seo.php:177
+#: includes/seo/class-seo.php:180
 #, php-format
 msgid "%1$s: نتيجة المباراة والأهداف والتشكيلة%2$s"
 msgstr "%1$s: resultado, goles y alineaciones%2$s"
 
 #. translators: 1: teams, 2: relative day or date, 3: competition.
-#: includes/seo/class-seo.php:181
+#: includes/seo/class-seo.php:184
 #, php-format
 msgid "%1$s %2$s: موعد المباراة والتشكيلة والنتيجة المباشرة%3$s"
 msgstr "%1$s %2$s: horario, alineaciones y resultado en directo%3$s"
 
-#: includes/seo/class-seo.php:196
+#: includes/seo/class-seo.php:199
 msgid "اليوم"
 msgstr "hoy"
 
-#: includes/seo/class-seo.php:199
+#: includes/seo/class-seo.php:202
 msgid "غداً"
 msgstr "mañana"
 
-#: includes/seo/class-seo.php:202
+#: includes/seo/class-seo.php:205
 msgid "أمس"
 msgstr "ayer"
 
-#: includes/seo/class-seo.php:214
+#: includes/seo/class-seo.php:217
 msgid ""
 "كل المباريات الجارية الآن مع النتيجة والدقيقة وأصحاب الأهداف، تتحدّث "
 "تلقائياً لحظة بلحظة."
@@ -2705,7 +2777,7 @@ msgstr ""
 "Todos los partidos en juego con el marcador, el minuto y los goleadores, "
 "actualizados en directo."
 
-#: includes/seo/class-seo.php:217
+#: includes/seo/class-seo.php:220
 msgid ""
 "مواعيد ونتائج المباريات الكبرى بين أشهر الأندية العربية والأوروبية، ومباريات"
 " دوري أبطال أوروبا، مع النتائج المباشرة والتشكيلات."
@@ -2715,7 +2787,7 @@ msgstr ""
 " alineaciones."
 
 #. translators: %s: date.
-#: includes/seo/class-seo.php:226
+#: includes/seo/class-seo.php:229
 #, php-format
 msgid ""
 "جدول مواعيد ونتائج مباريات يوم %s في جميع البطولات: الدوريات الأوروبية "
@@ -2726,16 +2798,16 @@ msgstr ""
 "ligas europeas y árabes y la Champions League, con resultados en directo, "
 "alineaciones y cada partido en tu hora local."
 
-#: includes/seo/class-seo.php:239
+#: includes/seo/class-seo.php:242
 msgid "الساعة"
 msgstr "a las"
 
-#: includes/seo/class-seo.php:240
+#: includes/seo/class-seo.php:243
 msgid "على ملعب"
 msgstr "en el estadio"
 
 #. translators: 1: teams, 2: score, 3: competition, 4: date.
-#: includes/seo/class-seo.php:243
+#: includes/seo/class-seo.php:246
 #, php-format
 msgid ""
 "نتيجة مباراة %1$s (%2$s) في %3$s يوم %4$s: الأهداف والبطاقات والتشكيلة "
@@ -2745,7 +2817,7 @@ msgstr ""
 "estadísticas completas."
 
 #. translators: 1: teams, 2: competition, 3: date/time, 4: venue.
-#: includes/seo/class-seo.php:246
+#: includes/seo/class-seo.php:249
 #, php-format
 msgid ""
 "موعد مباراة %1$s في %2$s يوم %3$s%4$s. تابع التشكيلة الرسمية والإحصائيات "
@@ -2755,7 +2827,7 @@ msgstr ""
 " y el resultado en directo minuto a minuto."
 
 #. translators: %s: team.
-#: includes/seo/class-seo.php:255
+#: includes/seo/class-seo.php:258
 #, php-format
 msgid ""
 "كل ما يخص %s: المباريات القادمة ونتائج المباريات السابقة ومواعيدها، وآخر "
@@ -2765,7 +2837,7 @@ msgstr ""
 " de las últimas noticias y análisis."
 
 #. translators: %s: competition.
-#: includes/seo/class-seo.php:264
+#: includes/seo/class-seo.php:267
 #, php-format
 msgid ""
 "جدول ترتيب %s محدّث، ومواعيد ونتائج المباريات حسب الجولات، وقائمة الهدافين."
@@ -2774,13 +2846,13 @@ msgstr ""
 "lista de máximos goleadores."
 
 #. translators: %s: sport.
-#: includes/seo/class-seo.php:272
+#: includes/seo/class-seo.php:275
 #, php-format
 msgid "نتائج ومواعيد مباريات %s اليوم، وآخر الأخبار والتغطيات."
 msgstr "Resultados y horarios de hoy en %s, y las últimas noticias."
 
 #. translators: %s: site name.
-#: includes/seo/class-seo.php:282
+#: includes/seo/class-seo.php:285
 #, php-format
 msgid ""
 "%s: نتائج المباريات المباشرة ومواعيد مباريات اليوم والغد، جداول الترتيب "

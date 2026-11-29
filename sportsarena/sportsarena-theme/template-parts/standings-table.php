@@ -1,8 +1,8 @@
 <?php
 /**
  * Standings table. Args: competition (int), limit (int, 0 = all),
- * highlight (team ID, its row is marked), around (int: only this many rows
- * above and below the highlighted team).
+ * highlight (team ID or list of IDs, their rows are marked), around (int:
+ * only this many rows above and below the first highlighted team).
  *
  * @package SportsArena\Theme
  */
@@ -11,15 +11,19 @@ defined( 'ABSPATH' ) || exit;
 
 $sportsarena_rows  = \SportsArena\Core\Repository::standings( (int) ( $args['competition'] ?? 0 ) );
 $sportsarena_limit = (int) ( $args['limit'] ?? 0 );
-$sportsarena_mark  = (int) ( $args['highlight'] ?? 0 );
+$sportsarena_marks = array_filter( array_map( 'intval', (array) ( $args['highlight'] ?? array() ) ) );
+$sportsarena_mark  = $sportsarena_marks ? (int) reset( $sportsarena_marks ) : 0;
 $sportsarena_round = (int) ( $args['around'] ?? 0 );
 if ( ! $sportsarena_rows ) {
 	echo '<p class="sa-empty">' . esc_html__( 'جدول الترتيب غير متوفر حالياً.', 'sportsarena-theme' ) . '</p>';
 	return;
 }
 $sportsarena_groups = array();
+$sportsarena_zones  = array();
+$sportsarena_form   = false;
 foreach ( $sportsarena_rows as $sportsarena_row ) {
 	$sportsarena_groups[ (string) ( $sportsarena_row['group'] ?? '' ) ][] = $sportsarena_row;
+	$sportsarena_form = $sportsarena_form || '' !== (string) ( $sportsarena_row['form'] ?? '' );
 }
 foreach ( $sportsarena_groups as $sportsarena_group => $sportsarena_list ) :
 	if ( $sportsarena_mark && $sportsarena_round ) {
@@ -51,13 +55,24 @@ foreach ( $sportsarena_groups as $sportsarena_group => $sportsarena_list ) :
 					<th scope="col" class="sa-hide-sm"><abbr title="<?php esc_attr_e( 'له / عليه', 'sportsarena-theme' ); ?>">+/-</abbr></th>
 					<th scope="col"><abbr title="<?php esc_attr_e( 'فارق الأهداف', 'sportsarena-theme' ); ?>"><?php esc_html_e( 'فارق', 'sportsarena-theme' ); ?></abbr></th>
 					<th scope="col"><?php esc_html_e( 'النقاط', 'sportsarena-theme' ); ?></th>
+					<?php if ( $sportsarena_form ) : ?>
+						<th scope="col" class="sa-standings__form"><?php esc_html_e( 'آخر 5', 'sportsarena-theme' ); ?></th>
+					<?php endif; ?>
 				</tr>
 			</thead>
 			<tbody>
 			<?php foreach ( $sportsarena_list as $sportsarena_row ) : ?>
-				<?php $sportsarena_team = (int) ( $sportsarena_row['team']['post_id'] ?? 0 ); ?>
-				<tr<?php echo $sportsarena_mark && $sportsarena_team === $sportsarena_mark ? ' class="is-current" aria-current="true"' : ''; ?>>
-					<td><?php echo esc_html( (string) $sportsarena_row['rank'] ); ?></td>
+				<?php
+				$sportsarena_team = (int) ( $sportsarena_row['team']['post_id'] ?? 0 );
+				$sportsarena_zone = sportsarena_theme_zone( (string) ( $sportsarena_row['description'] ?? '' ) );
+				$sportsarena_cur  = $sportsarena_team && in_array( $sportsarena_team, $sportsarena_marks, true );
+				if ( $sportsarena_zone ) {
+					$sportsarena_zones[ $sportsarena_zone ] = true;
+				}
+				$sportsarena_class = trim( ( $sportsarena_cur ? 'is-current' : '' ) . ( $sportsarena_zone ? ' sa-zone--' . $sportsarena_zone : '' ) );
+				?>
+				<tr<?php echo $sportsarena_class ? ' class="' . esc_attr( $sportsarena_class ) . '"' : ''; ?><?php echo $sportsarena_cur ? ' aria-current="true"' : ''; ?>>
+					<td class="sa-standings__rank"><?php echo esc_html( (string) $sportsarena_row['rank'] ); ?></td>
 					<td class="sa-table__team">
 						<?php if ( $sportsarena_team ) : ?>
 							<a href="<?php echo esc_url( get_permalink( $sportsarena_team ) ); ?>"><?php echo sportsarena_team_logo( $sportsarena_team, 20 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in helper. ?> <?php echo esc_html( get_the_title( $sportsarena_team ) ); ?></a>
@@ -72,6 +87,9 @@ foreach ( $sportsarena_groups as $sportsarena_group => $sportsarena_list ) :
 					<td class="sa-hide-sm" dir="ltr"><?php echo esc_html( $sportsarena_row['goals_for'] . ':' . $sportsarena_row['goals_against'] ); ?></td>
 					<td dir="ltr"><?php echo esc_html( (string) $sportsarena_row['goal_diff'] ); ?></td>
 					<td><strong><?php echo esc_html( (string) $sportsarena_row['points'] ); ?></strong></td>
+					<?php if ( $sportsarena_form ) : ?>
+						<td class="sa-standings__form"><?php echo sportsarena_theme_form_html( (string) ( $sportsarena_row['form'] ?? '' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in helper. ?></td>
+					<?php endif; ?>
 				</tr>
 			<?php endforeach; ?>
 			</tbody>
@@ -79,3 +97,12 @@ foreach ( $sportsarena_groups as $sportsarena_group => $sportsarena_list ) :
 	</div>
 	<?php
 endforeach;
+if ( $sportsarena_zones ) :
+	?>
+	<ul class="sa-zones" role="list">
+		<?php foreach ( array_intersect_key( sportsarena_theme_zone_labels(), $sportsarena_zones ) as $sportsarena_zone => $sportsarena_label ) : ?>
+			<li><span class="sa-zones__dot sa-zone--<?php echo esc_attr( $sportsarena_zone ); ?>" aria-hidden="true"></span><?php echo esc_html( $sportsarena_label ); ?></li>
+		<?php endforeach; ?>
+	</ul>
+	<?php
+endif;

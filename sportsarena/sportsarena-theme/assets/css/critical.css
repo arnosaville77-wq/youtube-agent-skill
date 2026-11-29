@@ -262,6 +262,18 @@ html:not([dir="rtl"]) .sa-datenav__step .sa-i{transform:scaleX(-1)}
 .sa-cards--compact .sa-auto__logo{width:48px;height:48px}
 .sa-cards--compact .sa-auto__logo img{width:34px;height:34px}
 .sa-cards--compact .sa-auto__tag{display:none}
+/* Phone bottom bar (app-like); hidden from 900px */
+.sa-tabbar{position:fixed;z-index:45;inset-inline:0;bottom:0;display:flex;justify-content:space-around;height:calc(62px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);background:var(--surface);border-top:1px solid var(--border);box-shadow:0 -4px 18px rgba(0,0,0,.08)}
+.sa-tabbar__item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;text-decoration:none;color:var(--muted);font-size:.7rem;font-weight:700}
+.sa-tabbar__item[aria-current]{color:var(--accent)}
+.sa-tabbar__item[aria-current] .sa-i--star{--sa-star-fill:currentColor}
+.sa-tabbar__icon{position:relative;display:flex;align-items:center;justify-content:center;width:28px;height:26px}
+.sa-tabbar__dot{width:12px;height:12px;border-radius:50%;background:var(--live);box-shadow:0 0 0 4px color-mix(in srgb,var(--live) 25%,transparent);animation:sa-pulse 1.6s infinite}
+.sa-tabbar__count{position:absolute;top:-4px;inset-inline-end:-8px;min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:var(--live);color:#fff;font-size:.62rem;line-height:17px;text-align:center}
+.sa-tabbar__label{white-space:nowrap}
+body:has(.sa-tabbar){padding-bottom:calc(62px + env(safe-area-inset-bottom,0px))}
+body:has(.sa-tabbar) .sa-consent{bottom:calc(74px + env(safe-area-inset-bottom,0px))}
+@media (min-width:900px){.sa-tabbar{display:none}body:has(.sa-tabbar){padding-bottom:0}body:has(.sa-tabbar) .sa-consent{bottom:12px}}
 /* Home page: competitions | match centre | big matches, news, ad */
 .sa-home{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
 .sa-home__main{min-width:0}

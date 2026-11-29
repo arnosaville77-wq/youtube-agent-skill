@@ -115,6 +115,11 @@
 		try {
 			localStorage.setItem( FAV_KEY, JSON.stringify( favs ) );
 		} catch ( e ) {}
+		// IDs only, so the /favorites/ page can list them (functional cookie, one year).
+		var cookie = [ [ 'm', 'match' ], [ 't', 'team' ], [ 'c', 'competition' ] ].map( function ( pair ) {
+			return pair[ 0 ] + Object.keys( favs[ pair[ 1 ] ] ).slice( 0, 60 ).join( '.' );
+		} ).join( '~' );
+		document.cookie = 'sa_favs=' + cookie + ';path=/;max-age=31536000;SameSite=Lax' + ( location.protocol === 'https:' ? ';Secure' : '' );
 	}
 
 	function syncStars() {
@@ -195,6 +200,9 @@
 		syncStars();
 		renderFavs();
 		document.querySelectorAll( '[data-sa-mc]' ).forEach( filterMc );
+		if ( document.querySelector( '[data-sa-favpage]' ) ) {
+			window.location.reload();
+		}
 	} );
 
 	/* ---------- Match centre: status tabs + sport chips ---------- */
@@ -293,6 +301,12 @@
 
 	syncStars();
 	renderFavs();
+	if ( document.cookie.indexOf( 'sa_favs=' ) === -1 && Object.keys( favs.match ).length + Object.keys( favs.team ).length + Object.keys( favs.competition ).length ) {
+		saveFavs();
+		if ( document.querySelector( '[data-sa-favpage]' ) ) {
+			window.location.reload();
+		}
+	}
 
 	/* ---------- Date picker ---------- */
 	document.querySelectorAll( 'input[data-sa-date]' ).forEach( function ( input ) {
@@ -503,6 +517,15 @@
 			} catch ( e ) {}
 		} );
 	}
+	/* Match page: compact score bar once the score board scrolls away. */
+	var minibar = document.querySelector( '[data-sa-minibar]' );
+	var board = document.querySelector( '.sa-scoreboard' );
+	if ( minibar && board && window.IntersectionObserver ) {
+		new IntersectionObserver( function ( entries ) {
+			minibar.classList.toggle( 'is-visible', ! entries[ 0 ].isIntersecting && entries[ 0 ].boundingClientRect.top < 0 );
+		} ).observe( board );
+	}
+
 	/* Share: native share sheet on phones, otherwise copy the link. */
 	document.querySelectorAll( '[data-sa-copy]' ).forEach( function ( btn ) {
 		btn.addEventListener( 'click', function () {
@@ -662,5 +685,80 @@
 		if ( ! document.hidden ) {
 			schedule();
 		}
+	} );
+
+	/* ---------- "Who will win?" poll ---------- */
+	document.querySelectorAll( '[data-sa-vote]' ).forEach( function ( box ) {
+		var id = box.getAttribute( 'data-sa-vote' );
+		var note = box.querySelector( '[data-sa-vote-note]' );
+		var key = 'sa_vote_' + id;
+		var mine = null;
+		try {
+			mine = localStorage.getItem( key );
+		} catch ( e ) {}
+
+		function show( data, counted ) {
+			if ( ! data || ! data.counts ) {
+				return;
+			}
+			var total = data.total || 0;
+			box.querySelectorAll( '[data-sa-choice]' ).forEach( function ( btn ) {
+				var choice = btn.getAttribute( 'data-sa-choice' );
+				var pct = total ? Math.round( 100 * ( data.counts[ choice ] || 0 ) / total ) : 0;
+				btn.style.setProperty( '--sa-pct', pct + '%' );
+				btn.querySelector( '[data-sa-pct]' ).textContent = total ? pct + '%' : '';
+				btn.classList.toggle( 'is-mine', choice === mine );
+				if ( mine || ! data.open ) {
+					btn.disabled = true;
+				}
+			} );
+			box.classList.toggle( 'is-voted', !! mine || ! data.open );
+			if ( note && ( mine || ! data.open ) ) {
+				note.textContent = ( counted ? ( i18n.voted || '' ) + ' ' : '' ) + ( i18n.votes || '%s' ).replace( '%s', total.toLocaleString( document.documentElement.lang || undefined ) );
+			}
+		}
+
+		function load() {
+			if ( ! cfg.vote || ! window.fetch ) {
+				return;
+			}
+			fetch( cfg.vote + ( cfg.vote.indexOf( '?' ) > -1 ? '&' : '?' ) + 'match=' + id, { credentials: 'omit' } )
+				.then( function ( r ) {
+					return r.ok ? r.json() : null;
+				} )
+				.then( function ( data ) {
+					show( data, false );
+				} )
+				.catch( function () {} );
+		}
+
+		box.addEventListener( 'click', function ( e ) {
+			var btn = e.target.closest( '[data-sa-choice]' );
+			if ( ! btn || btn.disabled || mine || ! cfg.vote || ! window.fetch ) {
+				return;
+			}
+			mine = btn.getAttribute( 'data-sa-choice' );
+			try {
+				localStorage.setItem( key, mine );
+			} catch ( err ) {}
+			box.querySelectorAll( '[data-sa-choice]' ).forEach( function ( b ) {
+				b.disabled = true;
+			} );
+			fetch( cfg.vote, {
+				method: 'POST',
+				credentials: 'omit',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify( { match: parseInt( id, 10 ), choice: mine } )
+			} )
+				.then( function ( r ) {
+					return r.ok ? r.json() : null;
+				} )
+				.then( function ( data ) {
+					show( data, true );
+				} )
+				.catch( function () {} );
+		} );
+
+		load();
 	} );
 }() );

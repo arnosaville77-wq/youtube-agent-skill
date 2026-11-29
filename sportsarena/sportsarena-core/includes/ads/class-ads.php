@@ -164,6 +164,13 @@ final class Ads {
 		if ( '' === $inner ) {
 			return '';
 		}
+		// Density cap: never more than this many manual units on one page, so
+		// content always outweighs ads (AdSense "valuable inventory" policy).
+		static $shown = 0;
+		if ( $shown >= (int) apply_filters( 'sportsarena_ads_per_page', 6 ) ) {
+			return '';
+		}
+		++$shown;
 
 		return sprintf(
 			'<aside class="sa-ad sa-ad--%1$s" style="--sa-ad-h:%2$dpx;--sa-ad-h-lg:%3$dpx" aria-label="%4$s"><span class="sa-ad__label">%4$s</span><div class="sa-ad__slot">%5$s</div></aside>',

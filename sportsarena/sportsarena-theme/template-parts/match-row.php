@@ -47,6 +47,9 @@ $sportsarena_short = $sportsarena_live && 'live' === $sportsarena_m['status'] &&
 					<?php echo sportsarena_theme_red_cards_html( $sportsarena_m, 'away' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in helper. ?>
 				</span>
 			<?php endif; ?>
+			<?php if ( ! empty( $sportsarena_m['tv'] ) && 'finished' !== $sportsarena_m['status'] ) : ?>
+				<span class="sa-row__tv"><span class="screen-reader-text"><?php esc_html_e( 'القناة الناقلة', 'sportsarena-theme' ); ?>: </span><?php echo esc_html( (string) $sportsarena_m['tv'] ); ?></span>
+			<?php endif; ?>
 		</span>
 		<span class="sa-row__score" data-sa-score>
 			<span class="sa-score sa-score--stack">

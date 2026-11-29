@@ -128,6 +128,7 @@ while ( have_posts() ) :
 			<?php endforeach; ?>
 		<?php elseif ( 'standings' === $sportsarena_tab ) : ?>
 			<?php get_template_part( 'template-parts/standings-table', null, array( 'competition' => $sportsarena_id ) ); ?>
+			<?php sportsarena_theme_ad( 'standings' ); ?>
 		<?php elseif ( 'scorers' === $sportsarena_tab ) : ?>
 			<?php get_template_part( 'template-parts/scorers-table', null, array( 'competition' => $sportsarena_id ) ); ?>
 		<?php endif; ?>

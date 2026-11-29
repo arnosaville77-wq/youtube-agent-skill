@@ -88,6 +88,18 @@ while ( have_posts() ) :
 
 		<?php get_template_part( 'template-parts/share' ); ?>
 
+		<?php
+		get_template_part(
+			'template-parts/poll',
+			null,
+			array(
+				'id'   => $sportsarena_id,
+				'home' => $sportsarena_home,
+				'away' => $sportsarena_away,
+			)
+		);
+		?>
+
 		<nav class="sa-jump" aria-label="<?php esc_attr_e( 'أقسام الصفحة', 'sportsarena-theme' ); ?>">
 			<?php
 			if ( $sportsarena_m['events'] ) :
@@ -102,6 +114,10 @@ while ( have_posts() ) :
 				?>
 				<a href="#sa-stats"><?php esc_html_e( 'الإحصائيات', 'sportsarena-theme' ); ?></a><?php endif; ?>
 			<a href="#sa-h2h"><?php esc_html_e( 'المواجهات السابقة', 'sportsarena-theme' ); ?></a>
+			<?php
+			if ( $sportsarena_comp && \SportsArena\Core\Repository::standings( $sportsarena_comp ) ) :
+				?>
+				<a href="#sa-table"><?php esc_html_e( 'الترتيب', 'sportsarena-theme' ); ?></a><?php endif; ?>
 			<?php
 			if ( get_the_content() ) :
 				?>
@@ -142,6 +158,24 @@ while ( have_posts() ) :
 		<?php if ( $sportsarena_m['lineups'] ) : ?>
 			<section id="sa-lineups" class="sa-box">
 				<h2 class="sa-box__title"><?php esc_html_e( 'التشكيلة', 'sportsarena-theme' ); ?></h2>
+				<?php
+				ob_start();
+				get_template_part(
+					'template-parts/pitch',
+					null,
+					array(
+						'lineups' => $sportsarena_m['lineups'],
+						'home'    => $sportsarena_home,
+						'away'    => $sportsarena_away,
+					)
+				);
+				$sportsarena_pitch = trim( (string) ob_get_clean() );
+				echo $sportsarena_pitch; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in the template part.
+				?>
+				<?php if ( $sportsarena_pitch ) : ?>
+					<details class="sa-lineups-more">
+					<summary><?php esc_html_e( 'قائمة اللاعبين والبدلاء والمدربين', 'sportsarena-theme' ); ?></summary>
+				<?php endif; ?>
 				<div class="sa-lineups">
 					<?php foreach ( $sportsarena_m['lineups'] as $sportsarena_lineup ) : ?>
 						<?php $sportsarena_team_id = 'away' === ( $sportsarena_lineup['team'] ?? '' ) ? $sportsarena_away : $sportsarena_home; ?>
@@ -166,6 +200,9 @@ while ( have_posts() ) :
 						</div>
 					<?php endforeach; ?>
 				</div>
+				<?php if ( $sportsarena_pitch ) : ?>
+					</details>
+				<?php endif; ?>
 			</section>
 		<?php endif; ?>
 
@@ -204,9 +241,9 @@ while ( have_posts() ) :
 				);
 				$sportsarena_games     = array();
 				foreach ( $sportsarena_m['h2h'] as $sportsarena_game ) {
-					$sportsarena_parts = array_map( 'intval', explode( '-', str_replace( ' ', '', (string) $sportsarena_game['score'] ) ) ) + array( 0, 0 );
-					$sportsarena_gh    = sportsarena_text( (string) $sportsarena_game['home'] );
-					$sportsarena_ga    = sportsarena_text( (string) $sportsarena_game['away'] );
+					$sportsarena_parts  = array_map( 'intval', explode( '-', str_replace( ' ', '', (string) $sportsarena_game['score'] ) ) ) + array( 0, 0 );
+					$sportsarena_gh     = sportsarena_text( (string) $sportsarena_game['home'] );
+					$sportsarena_ga     = sportsarena_text( (string) $sportsarena_game['away'] );
 					$sportsarena_winner = $sportsarena_parts[0] === $sportsarena_parts[1] ? '' : ( $sportsarena_parts[0] > $sportsarena_parts[1] ? $sportsarena_gh : $sportsarena_ga );
 					if ( '' === $sportsarena_winner ) {
 						++$sportsarena_tally['draw'];
@@ -254,6 +291,27 @@ while ( have_posts() ) :
 				?>
 			<?php endif; ?>
 		</section>
+
+		<?php sportsarena_theme_ad( 'match_middle' ); ?>
+
+		<?php
+		$sportsarena_has_table = $sportsarena_comp && $sportsarena_home && \SportsArena\Core\Repository::standings( $sportsarena_comp );
+		if ( $sportsarena_has_table ) :
+			?>
+			<section id="sa-table" class="sa-box">
+				<h2 class="sa-box__title"><?php esc_html_e( 'جدول الترتيب', 'sportsarena-theme' ); ?></h2>
+				<?php
+				get_template_part(
+					'template-parts/standings-table',
+					null,
+					array(
+						'competition' => $sportsarena_comp,
+						'highlight'   => array( $sportsarena_home, $sportsarena_away ),
+					)
+				);
+				?>
+			</section>
+		<?php endif; ?>
 
 		<?php if ( get_the_content() ) : ?>
 			<section id="sa-preview" class="sa-box sa-prose">
@@ -303,6 +361,14 @@ while ( have_posts() ) :
 			endif;
 		endif;
 		?>
+		<div class="sa-minibar sa-minibar--<?php echo esc_attr( $sportsarena_m['status'] ); ?>" data-sa-match="<?php echo esc_attr( (string) $sportsarena_id ); ?>" data-sa-minibar aria-hidden="true">
+			<span class="sa-minibar__team"><?php echo sportsarena_team_logo( $sportsarena_home, 22 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in helper. ?><span><?php echo esc_html( $sportsarena_home ? get_the_title( $sportsarena_home ) : '' ); ?></span></span>
+			<span class="sa-minibar__center">
+				<span class="sa-minibar__score" data-sa-score><?php echo sportsarena_theme_score_html( $sportsarena_m ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in helper. ?></span>
+				<span class="sa-minibar__status<?php echo $sportsarena_live ? ' is-live' : ''; ?>" data-sa-status><?php echo esc_html( sportsarena_status_label( $sportsarena_m ) ); ?></span>
+			</span>
+			<span class="sa-minibar__team sa-minibar__team--away"><span><?php echo esc_html( $sportsarena_away ? get_the_title( $sportsarena_away ) : '' ); ?></span><?php echo $sportsarena_away ? sportsarena_team_logo( $sportsarena_away, 22 ) : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in helper. ?></span>
+		</div>
 	</article>
 	<?php get_sidebar(); ?>
 </div>

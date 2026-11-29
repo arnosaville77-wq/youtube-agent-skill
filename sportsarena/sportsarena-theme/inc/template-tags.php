@@ -331,7 +331,7 @@ function sportsarena_theme_news_page() {
 /**
  * Inline SVG interface icon (decorative, inherits the text colour).
  *
- * @param string $name Icon: search|user|star|chevron-prev|chevron-next|calendar|moon|sun|trophy|list|news|download|ball|fire.
+ * @param string $name Icon: search|user|star|chevron-prev|chevron-next|calendar|moon|sun|trophy|list|news|home|download|ball|fire.
  * @param int    $size Pixel size.
  * @return string
  */
@@ -348,6 +348,7 @@ function sportsarena_theme_icon( $name, $size = 20 ) {
 		'trophy'       => '<path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1.5A3.5 3.5 0 0 0 7.5 11M17 6h3v1.5a3.5 3.5 0 0 1-3.5 3.5M12 14v4M8 20.5h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
 		'list'         => '<path d="M8 6h12M8 12h12M8 18h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="4" cy="6" r="1.3" fill="currentColor"/><circle cx="4" cy="12" r="1.3" fill="currentColor"/><circle cx="4" cy="18" r="1.3" fill="currentColor"/>',
 		'news'         => '<rect x="3.5" y="4.5" width="13" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 8.5h3a1 1 0 0 1 1 1V17a2.5 2.5 0 0 1-5 0M7 9h6M7 12.5h6M7 16h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+		'home'         => '<path d="M3.5 11 12 4l8.5 7M6 9.5V20h4.5v-5.5h3V20H18V9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
 		'download'     => '<rect x="6.5" y="2.5" width="11" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v7m-3-3 3 3 3-3M10 18.5h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
 		'ball'         => '<defs><clipPath id="sa-ball-clip"><circle cx="12" cy="12" r="9.6"/></clipPath></defs><circle cx="12" cy="12" r="9.6" fill="#fff"/><g clip-path="url(#sa-ball-clip)" fill="#071a2b"><path d="M12.00 8.60 L15.23 10.95 L14.00 14.75 L10.00 14.75 L8.77 10.95Z"/><path d="M15.23 7.55 L14.07 3.97 L17.11 1.76 L20.16 3.97 L18.99 7.55ZM17.23 13.70 L20.27 11.49 L23.32 13.70 L22.16 17.28 L18.39 17.28ZM12.00 17.50 L15.04 19.71 L13.88 23.29 L10.12 23.29 L8.96 19.71ZM6.77 13.70 L5.61 17.28 L1.84 17.28 L0.68 13.70 L3.73 11.49ZM8.77 7.55 L5.01 7.55 L3.84 3.97 L6.89 1.76 L9.93 3.97Z"/></g><path d="M12.00 8.60L12.00 5.40M15.23 10.95L18.28 9.96M14.00 14.75L15.88 17.34M10.00 14.75L8.12 17.34M8.77 10.95L5.72 9.96" stroke="#071a2b" stroke-width="1.1"/>',
 		'fire'         => '<path d="M12 21c-4 0-7-2.7-7-6.6 0-3.1 2-5.3 3.6-7 .4 1.8 1.4 3 2.6 3.6C11 7.4 12.6 4.6 15 3c-.3 2.6.6 4.4 2 6 1.3 1.5 2 3.2 2 5.3C19 18.3 16 21 12 21z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
@@ -488,7 +489,7 @@ function sportsarena_theme_scorers_html( array $m, $team ) {
 		if ( $event['team'] !== $team ) {
 			continue;
 		}
-		$note = array(
+		$note   = array(
 			'penalty'  => ' (' . __( 'ج', 'sportsarena-theme' ) . ')',
 			'own_goal' => ' (' . __( 'عكسي', 'sportsarena-theme' ) . ')',
 		);
@@ -523,4 +524,103 @@ function sportsarena_theme_red_cards_html( array $m, $team ) {
 		$count ? '' : ' hidden',
 		$count > 1 ? (int) $count : ''
 	);
+}
+
+/**
+ * Favourites saved by the visitor's browser (mirrored from localStorage to
+ * the "sa_favs" cookie by the theme JS): IDs only, nothing personal.
+ *
+ * @return array{match:int[],team:int[],competition:int[]}
+ */
+function sportsarena_theme_cookie_favs() {
+	$out = array(
+		'match'       => array(),
+		'team'        => array(),
+		'competition' => array(),
+	);
+	if ( empty( $_COOKIE['sa_favs'] ) ) {
+		return $out;
+	}
+	$raw  = sanitize_text_field( wp_unslash( $_COOKIE['sa_favs'] ) );
+	$keys = array(
+		'm' => 'match',
+		't' => 'team',
+		'c' => 'competition',
+	);
+	foreach ( explode( '~', $raw ) as $part ) {
+		$type = $keys[ substr( $part, 0, 1 ) ] ?? '';
+		if ( '' !== $type ) {
+			$out[ $type ] = array_slice( array_values( array_unique( array_filter( array_map( 'absint', explode( '.', substr( $part, 1 ) ) ) ) ) ), 0, 60 );
+		}
+	}
+	return $out;
+}
+
+/**
+ * Table zone of a standings row from the provider's note
+ * ("Promotion - Champions League (Group Stage)", "Relegation", ...).
+ *
+ * @param string $description Provider note.
+ * @return string Zone key (cl|el|ecl|promo|playoff|rel) or ''.
+ */
+function sportsarena_theme_zone( $description ) {
+	$d = strtolower( (string) $description );
+	if ( '' === $d ) {
+		return '';
+	}
+	if ( str_contains( $d, 'relegation' ) ) {
+		return str_contains( $d, 'play' ) ? 'playoff' : 'rel';
+	}
+	if ( str_contains( $d, 'champions league' ) || str_contains( $d, 'libertadores' ) ) {
+		return 'cl';
+	}
+	if ( str_contains( $d, 'conference league' ) ) {
+		return 'ecl';
+	}
+	if ( str_contains( $d, 'europa league' ) || str_contains( $d, 'confederation' ) || str_contains( $d, 'sudamericana' ) ) {
+		return 'el';
+	}
+	if ( str_contains( $d, 'play' ) ) {
+		return 'playoff';
+	}
+	return 'promo';
+}
+
+/**
+ * Translated legend labels of the table zones.
+ *
+ * @return array<string,string>
+ */
+function sportsarena_theme_zone_labels() {
+	return array(
+		'cl'      => __( 'دوري الأبطال', 'sportsarena-theme' ),
+		'el'      => __( 'الدوري الأوروبي', 'sportsarena-theme' ),
+		'ecl'     => __( 'دوري المؤتمر', 'sportsarena-theme' ),
+		'promo'   => __( 'تأهل / صعود', 'sportsarena-theme' ),
+		'playoff' => __( 'ملحق', 'sportsarena-theme' ),
+		'rel'     => __( 'هبوط', 'sportsarena-theme' ),
+	);
+}
+
+/**
+ * Last-five form badges (W/D/L), most recent last.
+ *
+ * @param string $form Provider form string, e.g. "WWDLW".
+ * @return string HTML.
+ */
+function sportsarena_theme_form_html( $form ) {
+	$form = substr( preg_replace( '/[^WDL]/', '', strtoupper( (string) $form ) ), -5 );
+	if ( '' === $form ) {
+		return '';
+	}
+	$labels = array(
+		'W' => array( __( 'ف', 'sportsarena-theme' ), __( 'فوز', 'sportsarena-theme' ) ),
+		'D' => array( __( 'ت', 'sportsarena-theme' ), __( 'تعادل', 'sportsarena-theme' ) ),
+		'L' => array( __( 'خ', 'sportsarena-theme' ), __( 'خسارة', 'sportsarena-theme' ) ),
+	);
+	$out    = '';
+	foreach ( str_split( $form ) as $result ) {
+		$out .= sprintf( '<span class="sa-form__item sa-form__item--%1$s" title="%2$s">%3$s</span>', esc_attr( strtolower( $result ) ), esc_attr( $labels[ $result ][1] ), esc_html( $labels[ $result ][0] ) );
+	}
+	return '<span class="sa-form" dir="ltr">' . $out . '</span>';
 }

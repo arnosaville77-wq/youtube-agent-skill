@@ -50,6 +50,7 @@ defined( 'ABSPATH' ) || exit;
 				<div class="sa-pop__panel sa-profile__panel">
 					<p class="sa-profile__title"><?php echo sportsarena_theme_icon( 'star', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static SVG. ?> <?php esc_html_e( 'مفضلتي', 'sportsarena-theme' ); ?></p>
 					<div class="sa-profile__list" data-sa-fav-list></div>
+					<a class="sa-profile__row sa-profile__row--link" href="<?php echo esc_url( function_exists( 'sportsarena_favorites_url' ) ? sportsarena_favorites_url() : home_url( '/' ) ); ?>"><span><?php esc_html_e( 'صفحة مفضلتي', 'sportsarena-theme' ); ?></span><?php echo sportsarena_theme_icon( 'chevron-next', 16 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static SVG. ?></a>
 					<p class="sa-profile__empty" data-sa-fav-empty><?php esc_html_e( 'اضغط النجمة بجانب أي مباراة أو بطولة لتجدها هنا بسرعة.', 'sportsarena-theme' ); ?></p>
 					<button class="sa-profile__row sa-profile__row--app" type="button" data-sa-install hidden>
 						<span><?php esc_html_e( 'تثبيت التطبيق', 'sportsarena-theme' ); ?></span>

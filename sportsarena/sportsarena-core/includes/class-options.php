@@ -47,6 +47,8 @@ final class Options {
 			'timezone_label'         => '',
 			'news_sitemap'           => 1,
 			'alternate_sites'        => '',
+			'android_package'        => '',
+			'android_sha256'         => '',
 			'delete_on_uninstall'    => 0,
 		);
 	}
@@ -131,6 +133,18 @@ final class Options {
 			),
 			'between_lists'  => array(
 				'label'   => __( 'بين مجموعات البطولات (كل 3 بطولات)', 'sportsarena-core' ),
+				'mobile'  => 280,
+				'desktop' => 250,
+				'format'  => 'rectangle',
+			),
+			'match_middle'   => array(
+				'label'   => __( 'وسط صفحة المباراة (بعد الإحصائيات)', 'sportsarena-core' ),
+				'mobile'  => 280,
+				'desktop' => 250,
+				'format'  => 'rectangle',
+			),
+			'standings'      => array(
+				'label'   => __( 'أسفل جدول الترتيب', 'sportsarena-core' ),
 				'mobile'  => 280,
 				'desktop' => 250,
 				'format'  => 'rectangle',

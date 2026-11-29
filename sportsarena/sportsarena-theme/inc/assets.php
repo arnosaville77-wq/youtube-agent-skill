@@ -73,6 +73,7 @@ function sportsarena_theme_assets() {
 			array(
 				'live'     => esc_url_raw( rest_url( 'sportsarena/v1/live' ) ),
 				'search'   => esc_url_raw( rest_url( 'sportsarena/v1/search' ) ),
+				'vote'     => esc_url_raw( rest_url( 'sportsarena/v1/vote' ) ),
 				'dayUrl'   => function_exists( 'sportsarena_day_url' ) ? esc_url_raw( home_url( user_trailingslashit( 'matches/__DATE__' ) ) ) : '',
 				'interval' => 60,
 				'sw'       => sportsarena_theme_pwa_enabled() && ! is_user_logged_in() ? esc_url_raw( sportsarena_theme_pwa_sw_url() ) : '',
@@ -87,6 +88,9 @@ function sportsarena_theme_assets() {
 					'favRemove'       => __( 'إزالة من المفضلة', 'sportsarena-theme' ),
 					'penalty'         => __( 'ج', 'sportsarena-theme' ),
 					'ownGoal'         => __( 'عكسي', 'sportsarena-theme' ),
+					/* translators: %s: number of votes. */
+					'votes'           => __( 'عدد الأصوات: %s', 'sportsarena-theme' ),
+					'voted'           => __( 'شكراً، تم احتساب توقعك.', 'sportsarena-theme' ),
 				),
 			)
 		) . ';',

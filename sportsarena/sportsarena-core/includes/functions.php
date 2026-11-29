@@ -461,3 +461,12 @@ function sportsarena_language_links() {
 function sportsarena_live_url() {
 	return Rewrites::live_url();
 }
+
+/**
+ * URL of the favourites page (/favorites/).
+ *
+ * @return string
+ */
+function sportsarena_favorites_url() {
+	return Rewrites::favorites_url();
+}

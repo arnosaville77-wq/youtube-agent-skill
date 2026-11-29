@@ -52,6 +52,8 @@ final class Plugin {
 		( new Rewrites() )->register_hooks();
 		( new Data\Sync() )->register_hooks();
 		( new Rest() )->register_hooks();
+		( new Poll() )->register_hooks();
+		( new App_Links() )->register_hooks();
 		( new Pages() )->register_hooks();
 		( new Contact_Form() )->register_hooks();
 		( new Seo\Seo() )->register_hooks();

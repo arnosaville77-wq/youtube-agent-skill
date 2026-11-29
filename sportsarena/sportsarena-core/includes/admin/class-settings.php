@@ -141,6 +141,15 @@ final class Settings {
 			}
 		}
 		$out['alternate_sites'] = implode( "\n", $alternates );
+		$package                = trim( (string) ( $input['android_package'] ?? '' ) );
+		$out['android_package'] = preg_match( '/^[a-zA-Z][a-zA-Z0-9_]*(\.[a-zA-Z][a-zA-Z0-9_]*)+$/', $package ) ? $package : '';
+		$prints                 = array();
+		foreach ( preg_split( '/[\s,]+/', strtoupper( (string) ( $input['android_sha256'] ?? '' ) ) ) as $print ) {
+			if ( preg_match( '/^([0-9A-F]{2}:){31}[0-9A-F]{2}$/', $print ) ) {
+				$prints[] = $print;
+			}
+		}
+		$out['android_sha256'] = implode( "\n", array_unique( $prints ) );
 		$clubs                  = array_filter( array_map( 'sanitize_text_field', preg_split( '/\r\n|\r|\n/', (string) ( $input['big_clubs'] ?? '' ) ) ) );
 		$out['big_clubs']       = implode( "\n", array_unique( $clubs ) );
 		$languages              = array_map( 'sanitize_key', (array) ( $input['languages'] ?? array() ) );
@@ -376,6 +385,26 @@ final class Settings {
 							<p class="description"><?php esc_html_e( 'اسم نادٍ في كل سطر، بالإنجليزية كما يرسله المزوّد. أي مباراة بين ناديين من هذه القائمة تظهر في صفحة «المباريات الكبرى» وعلى الرئيسية. اتركها فارغة لاستخدام القائمة الافتراضية (أكبر أندية أوروبا والعرب). ويمكن تحديد أي مباراة يدوياً من صفحة تعديلها.', 'sportsarena-core' ); ?></p>
 						</td>
 					</tr>
+				</table>
+				<h2><?php esc_html_e( 'تطبيق أندرويد (Google Play)', 'sportsarena-core' ); ?></h2>
+				<p><?php esc_html_e( 'الموقع يعمل كتطبيق قابل للتثبيت من المتصفح. لنشره على Google Play كتطبيق (TWA) أنشئ الحزمة من pwabuilder.com ثم ضع هنا اسم الحزمة وبصمة شهادة التوقيع، فيُنشأ الملف /.well-known/assetlinks.json تلقائياً ويظهر التطبيق بلا شريط المتصفح. الخطوات كاملة في README.', 'sportsarena-core' ); ?></p>
+				<table class="form-table" role="presentation">
+					<?php
+					$this->row( $n, 'android_package', __( 'اسم حزمة التطبيق', 'sportsarena-core' ), $o['android_package'], __( 'مثال: com.example.sports', 'sportsarena-core' ) );
+					?>
+					<tr>
+						<th scope="row"><label for="sa-android-sha256"><?php esc_html_e( 'بصمات SHA-256 لشهادة التوقيع', 'sportsarena-core' ); ?></label></th>
+						<td>
+							<textarea id="sa-android-sha256" class="large-text code" rows="3" dir="ltr" name="<?php echo esc_attr( $n . '[android_sha256]' ); ?>" placeholder="AB:CD:EF:..."><?php echo esc_textarea( (string) $o['android_sha256'] ); ?></textarea>
+							<p class="description"><?php esc_html_e( 'بصمة في كل سطر (من Google Play Console > إعداد > سلامة التطبيق، ومن ملف التوقيع الذي أعطاك إياه PWABuilder). هذه بيانات عامة وليست سراً.', 'sportsarena-core' ); ?></p>
+							<?php if ( $o['android_package'] && $o['android_sha256'] ) : ?>
+								<p><a href="<?php echo esc_url( home_url( '/.well-known/assetlinks.json' ) ); ?>" target="_blank" rel="noopener" dir="ltr">/.well-known/assetlinks.json</a></p>
+							<?php endif; ?>
+						</td>
+					</tr>
+				</table>
+				<h2><?php esc_html_e( 'الحذف', 'sportsarena-core' ); ?></h2>
+				<table class="form-table" role="presentation">
 					<?php
 					$this->row( $n, 'delete_on_uninstall', __( 'حذف الإعدادات عند الحذف', 'sportsarena-core' ), $o['delete_on_uninstall'], __( 'حذف الإعدادات والجداول عند حذف الإضافة (المحتوى نفسه لا يُحذف).', 'sportsarena-core' ), 'checkbox' );
 					?>

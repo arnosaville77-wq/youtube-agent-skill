@@ -99,6 +99,9 @@ final class Seo {
 	 * @return string
 	 */
 	public static function title() {
+		if ( get_query_var( 'sa_fav' ) ) {
+			return __( 'مفضلتي: مباريات فرقي وبطولاتي', 'sportsarena-core' );
+		}
 		if ( get_query_var( 'sa_live' ) ) {
 			return __( 'نتائج المباريات المباشرة الآن: كرة القدم والسلة والتنس', 'sportsarena-core' );
 		}
@@ -290,6 +293,9 @@ final class Seo {
 	 * @return string
 	 */
 	public static function canonical() {
+		if ( get_query_var( 'sa_fav' ) ) {
+			return Rewrites::favorites_url();
+		}
 		if ( get_query_var( 'sa_live' ) ) {
 			return Rewrites::live_url();
 		}
@@ -336,7 +342,7 @@ final class Seo {
 	 * @return bool
 	 */
 	public static function is_noindex() {
-		if ( is_search() || is_404() ) {
+		if ( is_search() || is_404() || get_query_var( 'sa_fav' ) ) {
 			return true;
 		}
 		if ( get_query_var( 'sa_big' ) ) {

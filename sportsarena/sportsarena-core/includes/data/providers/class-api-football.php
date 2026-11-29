@@ -243,6 +243,7 @@ class Api_Football implements Provider {
 					'goal_diff'     => (int) ( $row['goalsDiff'] ?? 0 ),
 					'points'        => (int) ( $row['points'] ?? 0 ),
 					'form'          => (string) ( $row['form'] ?? '' ),
+					'description'   => (string) ( $row['description'] ?? '' ),
 				);
 			}
 		}

@@ -47,6 +47,30 @@ $sportsarena_consent = get_option( 'sportsarena_consent', array() );
 	</div>
 </footer>
 
+<?php if ( sportsarena_theme_core() ) : ?>
+	<?php
+	$sportsarena_tab_live  = count( \SportsArena\Core\Repository::live_matches( 100 ) );
+	$sportsarena_tab_news  = sportsarena_theme_news_page();
+	$sportsarena_tab_items = array(
+		array( home_url( '/' ), __( 'الرئيسية', 'sportsarena-theme' ), sportsarena_theme_icon( 'home', 22 ), is_front_page() ),
+		array( sportsarena_live_url(), __( 'مباشر', 'sportsarena-theme' ), '<span class="sa-tabbar__dot" aria-hidden="true"></span>', (bool) get_query_var( 'sa_live' ), $sportsarena_tab_live ),
+		array( sportsarena_favorites_url(), __( 'مفضلتي', 'sportsarena-theme' ), sportsarena_theme_icon( 'star', 22 ), (bool) get_query_var( 'sa_fav' ) ),
+		array( (string) get_post_type_archive_link( 'competition' ), __( 'البطولات', 'sportsarena-theme' ), sportsarena_theme_icon( 'trophy', 22 ), is_post_type_archive( 'competition' ) || is_singular( 'competition' ) ),
+	);
+	if ( $sportsarena_tab_news ) {
+		$sportsarena_tab_items[] = array( get_permalink( $sportsarena_tab_news ), __( 'الأخبار', 'sportsarena-theme' ), sportsarena_theme_icon( 'news', 22 ), is_page( $sportsarena_tab_news ) || is_singular( 'post' ) || is_category() );
+	}
+	?>
+	<nav class="sa-tabbar" aria-label="<?php esc_attr_e( 'التنقل السريع', 'sportsarena-theme' ); ?>">
+		<?php foreach ( $sportsarena_tab_items as $sportsarena_tab ) : ?>
+			<a class="sa-tabbar__item" href="<?php echo esc_url( $sportsarena_tab[0] ); ?>"<?php echo $sportsarena_tab[3] ? ' aria-current="page"' : ''; ?>>
+				<span class="sa-tabbar__icon"><?php echo $sportsarena_tab[2]; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static SVG. ?><?php echo ! empty( $sportsarena_tab[4] ) ? '<span class="sa-tabbar__count">' . esc_html( (string) $sportsarena_tab[4] ) . '</span>' : ''; ?></span>
+				<span class="sa-tabbar__label"><?php echo esc_html( $sportsarena_tab[1] ); ?></span>
+			</a>
+		<?php endforeach; ?>
+	</nav>
+<?php endif; ?>
+
 <?php wp_footer(); ?>
 </body>
 </html>

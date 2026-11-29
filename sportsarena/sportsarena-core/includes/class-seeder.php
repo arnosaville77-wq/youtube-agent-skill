@@ -271,6 +271,45 @@ final class Seeder {
 	}
 
 	/**
+	 * Last-five form of a demo table row, in line with its record (W/D/L).
+	 *
+	 * @param int $i    Table position (0-based).
+	 * @param int $win  Wins out of 10.
+	 * @param int $draw Draws out of 10.
+	 * @return string
+	 */
+	private static function demo_form( $i, $win, $draw ) {
+		$form = '';
+		for ( $k = 0; $k < 5; $k++ ) {
+			$r     = ( $i * 7 + $k * 3 ) % 10;
+			$form .= $r < $win ? 'W' : ( $r < $win + $draw ? 'D' : 'L' );
+		}
+		return $form;
+	}
+
+	/**
+	 * Qualification / relegation note of a demo table row, worded like the
+	 * provider's ("Promotion - Champions League", "Relegation").
+	 *
+	 * @param int $i     Table position (0-based).
+	 * @param int $count Teams in the table.
+	 * @return string
+	 */
+	private static function demo_zone( $i, $count ) {
+		$top = max( 1, (int) round( $count / 5 ) );
+		if ( $i < $top ) {
+			return 'Promotion - Champions League (Group Stage)';
+		}
+		if ( $i === $top ) {
+			return 'Promotion - Europa League (Group Stage)';
+		}
+		if ( $count >= 6 && $i >= $count - 2 ) {
+			return 'Relegation';
+		}
+		return '';
+	}
+
+	/**
 	 * Fictional player names for demo lineups and scorers.
 	 *
 	 * @return string[]
@@ -562,7 +601,8 @@ final class Seeder {
 					'goals_against' => $ga,
 					'goal_diff'     => $gf - $ga,
 					'points'        => $win * 3 + $draw,
-					'form'          => substr( 'WWDLW', $i % 3, 5 ),
+					'form'          => self::demo_form( $i, $win, $draw ),
+					'description'   => self::demo_zone( $i, count( $teams ) ),
 				);
 				// Make sure every team in the table has a page: one past match per pair of clubs.
 				if ( 1 === $i % 2 ) {
