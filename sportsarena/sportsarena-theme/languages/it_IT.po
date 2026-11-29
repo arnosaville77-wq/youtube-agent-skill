@@ -3,7 +3,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SportsArena 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/sportsarena-theme\n"
-"PO-Revision-Date: 2026-10-20 00:00+0000\n"
+"POT-Creation-Date: 2026-11-29T00:04:04+00:00\n"
+"PO-Revision-Date: 2026-11-29T00:04:04+00:00\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: it_IT\n"
 "Language: it_IT\n"
@@ -45,13 +46,55 @@ msgstr ""
 "La pagina potrebbe essere stata spostata o eliminata. Puoi cercare o tornare"
 " alle partite di oggi."
 
-#: 404.php:18 front-page.php:28 inc/pwa.php:146 matches-day.php:17
-#: taxonomy-sport.php:25
+#: 404.php:18 front-page.php:28 inc/pwa.php:146 live.php:65 matches-day.php:17
+#: taxonomy-sport.php:34
 msgid "مباريات اليوم"
 msgstr "Partite di oggi"
 
+#: archive-competition.php:44 header.php:100 inc/assets.php:85 sidebar.php:18
+#: taxonomy-sport.php:43
+msgid "البطولات"
+msgstr "Competizioni"
+
+#: archive-competition.php:45
+msgid "كل البطولات والدوريات: المباريات والنتائج وجداول الترتيب والهدافون."
+msgstr ""
+"Tutte le competizioni e i campionati: partite, risultati, classifiche e "
+"marcatori."
+
+#: archive-competition.php:49
+msgid "لا توجد بطولات بعد."
+msgstr "Ancora nessuna competizione."
+
+#: archive-competition.php:53 template-parts/match-center.php:79
+msgid "تصفية حسب الرياضة"
+msgstr "Filtra per sport"
+
+#: archive-competition.php:54 template-parts/match-center.php:80
+msgid "كل الرياضات"
+msgstr "Tutti gli sport"
+
+#: archive-competition.php:72 front-page.php:81
+msgid "بطولات دولية"
+msgstr "Competizioni internazionali"
+
+#. translators: 1: team, 2: points.
+#: archive-competition.php:90
+#, php-format
+msgid "المتصدر: %1$s (%2$d نقطة)"
+msgstr "In testa: %1$s (%2$d pt)"
+
+#: archive-competition.php:97 inc/assets.php:84 single-competition.php:19
+msgid "المباريات"
+msgstr "Partite"
+
+#: archive-competition.php:99 big-matches.php:47 single-competition.php:20
+#: template-parts/match-list.php:45
+msgid "الترتيب"
+msgstr "Classifica"
+
 #: archive.php:22 front-page.php:139 index.php:22 sidebar.php:39
-#: single-competition.php:130 taxonomy-sport.php:58 template-news.php:46
+#: single-competition.php:140 taxonomy-sport.php:70 template-news.php:46
 msgid "آخر الأخبار"
 msgstr "Ultime notizie"
 
@@ -59,7 +102,7 @@ msgstr "Ultime notizie"
 msgid "لا توجد مقالات بعد."
 msgstr "Ancora nessun articolo."
 
-#: big-matches.php:20 front-page.php:116 header.php:87 inc/pwa.php:150
+#: big-matches.php:20 front-page.php:116 header.php:95 inc/pwa.php:150
 msgid "المباريات الكبرى"
 msgstr "Big match"
 
@@ -78,20 +121,15 @@ msgstr "In arrivo e in diretta"
 msgid "لا توجد مباريات كبرى في الأيام القادمة."
 msgstr "Nessun big match nei prossimi giorni."
 
-#: big-matches.php:47 single-competition.php:20
-#: template-parts/match-list.php:45
-msgid "الترتيب"
-msgstr "Classifica"
-
-#: big-matches.php:49 single-competition.php:62 single-team.php:44
+#: big-matches.php:49 single-competition.php:62 single-team.php:114
 msgid "المباريات القادمة"
 msgstr "Prossime partite"
 
-#: big-matches.php:50 single-team.php:45
+#: big-matches.php:50
 msgid "لا توجد مباريات قادمة مسجلة."
 msgstr "Nessuna partita in programma registrata."
 
-#: big-matches.php:51
+#: big-matches.php:51 single-competition.php:69
 msgid "آخر النتائج"
 msgstr "Ultimi risultati"
 
@@ -109,6 +147,7 @@ msgstr "Ultimi risultati dei big match"
 
 #. translators: %s: number of comments.
 #: comments.php:19
+#, php-format
 msgid "%s تعليق"
 msgid_plural "%s تعليقات"
 msgstr[0] "%s commento"
@@ -148,6 +187,7 @@ msgstr "Lascia un commento"
 
 #. translators: %s: comment author.
 #: comments.php:55
+#, php-format
 msgid "الرد على %s"
 msgstr "Rispondi a %s"
 
@@ -177,6 +217,7 @@ msgstr "Impostazioni privacy"
 
 #. translators: 1: year, 2: site name.
 #: footer.php:45
+#, php-format
 msgid "© %1$s %2$s. جميع الحقوق محفوظة."
 msgstr "© %1$s %2$s. Tutti i diritti riservati."
 
@@ -199,10 +240,6 @@ msgstr "Competizioni e paesi"
 #: front-page.php:70
 msgid "أهم البطولات"
 msgstr "Competizioni principali"
-
-#: front-page.php:81
-msgid "بطولات دولية"
-msgstr "Competizioni internazionali"
 
 #: front-page.php:92
 msgid "الدول"
@@ -258,65 +295,62 @@ msgstr "Senza registrazione: i preferiti sono salvati solo nel tuo browser."
 msgid "القائمة الرئيسية"
 msgstr "Menu principale"
 
-#: header.php:90
+#: header.php:92 template-parts/live-ticker.php:17
+#: template-parts/match-center.php:33
+msgid "مباشر"
+msgstr "In diretta"
+
+#: header.php:98
 msgid "دوري الأبطال"
 msgstr "Champions League"
 
-#: header.php:92 inc/assets.php:84 sidebar.php:18 taxonomy-sport.php:31
-msgid "البطولات"
-msgstr "Competizioni"
-
-#: header.php:96 inc/pwa.php:157
+#: header.php:104 inc/pwa.php:157
 msgid "الأخبار"
 msgstr "Notizie"
 
-#: header.php:117
+#: header.php:125
 msgid "ثبّت التطبيق"
 msgstr "Installa l’app"
 
-#: header.php:118
+#: header.php:126
 msgid "النتائج المباشرة بلمسة من شاشة هاتفك، وتعمل حتى بدون إنترنت."
 msgstr ""
 "I risultati in diretta a portata di tocco dalla schermata Home, anche "
 "offline."
 
-#: header.php:120
+#: header.php:128
 msgid "تثبيت"
 msgstr "Installa"
 
-#: header.php:121
+#: header.php:129
 msgid "إغلاق"
 msgstr "Chiudi"
 
-#: inc/assets.php:80
+#: inc/assets.php:81
 msgid "بتوقيتك"
 msgstr "tuo orario"
 
-#: inc/assets.php:81
+#: inc/assets.php:82
 msgid "لا توجد نتائج"
 msgstr "Nessun risultato"
 
-#: inc/assets.php:82
+#: inc/assets.php:83
 msgid "فريق"
 msgstr "Squadra"
 
-#: inc/assets.php:83 single-competition.php:19
-msgid "المباريات"
-msgstr "Partite"
-
-#: inc/assets.php:85
+#: inc/assets.php:86
 msgid "الفرق"
 msgstr "Squadre"
 
-#: inc/assets.php:86
+#: inc/assets.php:87
 msgid "إزالة من المفضلة"
 msgstr "Rimuovi dai preferiti"
 
-#: inc/assets.php:87 inc/template-tags.php:492
+#: inc/assets.php:88 inc/template-tags.php:492
 msgid "ج"
 msgstr "rig."
 
-#: inc/assets.php:88 inc/template-tags.php:493
+#: inc/assets.php:89 inc/template-tags.php:493
 msgid "عكسي"
 msgstr "aut."
 
@@ -364,6 +398,7 @@ msgstr "Mostrata accanto al contenuto sugli schermi grandi."
 
 #. translators: %s: search query.
 #: inc/setup.php:126 search.php:18
+#, php-format
 msgid "نتائج البحث عن: %s"
 msgstr "Risultati della ricerca per: %s"
 
@@ -394,12 +429,29 @@ msgstr "Lingua"
 
 #. translators: %s: match, team or competition name.
 #: inc/template-tags.php:395
+#, php-format
 msgid "إضافة %s إلى المفضلة"
 msgstr "Aggiungi %s ai preferiti"
 
 #: inc/template-tags.php:522
 msgid "بطاقة حمراء"
 msgstr "Cartellino rosso"
+
+#: live.php:44 live.php:52
+msgid "المباريات المباشرة الآن"
+msgstr "Partite in diretta"
+
+#: live.php:49
+msgid ""
+"النتائج والدقائق وأصحاب الأهداف تتحدّث تلقائياً بدون إعادة تحميل الصفحة. أعد"
+" فتح الصفحة لرؤية المباريات التي بدأت للتو."
+msgstr ""
+"Risultati, minuti e marcatori si aggiornano senza ricaricare. Riapri la "
+"pagina per vedere le partite appena iniziate."
+
+#: live.php:54
+msgid "لا توجد مباريات جارية في هذه اللحظة."
+msgstr "Nessuna partita in corso in questo momento."
 
 #: matches-day.php:18
 msgid "مباريات الغد"
@@ -411,6 +463,7 @@ msgstr "Partite di ieri"
 
 #. translators: %s: date.
 #: matches-day.php:23
+#, php-format
 msgid "مباريات يوم %s"
 msgstr "Partite del %s"
 
@@ -420,6 +473,7 @@ msgstr "Nessuna partita in questo giorno."
 
 #. translators: %s: date.
 #: matches-day.php:43
+#, php-format
 msgid ""
 "مواعيد ونتائج مباريات %s في كل البطولات. كل الأوقات بتوقيت جرينتش (GMT)."
 msgstr ""
@@ -428,6 +482,7 @@ msgstr ""
 
 #. translators: %s: date.
 #: matches-day.php:46
+#, php-format
 msgid ""
 "مواعيد ونتائج مباريات %s في كل البطولات. التوقيت يظهر بتوقيت جهازك تلقائياً."
 msgstr ""
@@ -461,7 +516,7 @@ msgstr "Cerca nel sito…"
 msgid "نظرة عامة"
 msgstr "Panoramica"
 
-#: single-competition.php:21 single-competition.php:83
+#: single-competition.php:21 single-competition.php:93
 msgid "الهدافون"
 msgstr "Marcatori"
 
@@ -477,23 +532,27 @@ msgstr "Sezioni della competizione"
 msgid "لا توجد مباريات قادمة."
 msgstr "Nessuna partita in programma."
 
-#: single-competition.php:67 single-match.php:298
+#: single-competition.php:70
+msgid "كل المباريات"
+msgstr "Tutte le partite"
+
+#: single-competition.php:77 single-match.php:298
 msgid "جدول الترتيب"
 msgstr "Classifica"
 
-#: single-competition.php:68
+#: single-competition.php:78 single-team.php:128
 msgid "الجدول كاملاً"
 msgstr "Classifica completa"
 
-#: single-competition.php:84
+#: single-competition.php:94
 msgid "القائمة كاملة"
 msgstr "Elenco completo"
 
-#: single-competition.php:110
+#: single-competition.php:120
 msgid "لا توجد مباريات مسجلة."
 msgstr "Nessuna partita registrata."
 
-#: single-competition.php:115
+#: single-competition.php:125
 msgid "مباريات"
 msgstr "Partite"
 
@@ -503,6 +562,7 @@ msgstr "Calcio d'inizio"
 
 #. translators: 1: time, 2: timezone label.
 #: single-match.php:71
+#, php-format
 msgid "التوقيت الأصلي: %1$s %2$s"
 msgstr "Orario originale: %1$s %2$s"
 
@@ -548,6 +608,7 @@ msgstr "Gol e cartellini"
 
 #. translators: %s: player.
 #: single-match.php:129
+#, php-format
 msgid "صناعة: %s"
 msgstr "Assist: %s"
 
@@ -565,11 +626,12 @@ msgstr "Statistiche della partita"
 
 #. translators: %s: team.
 #: single-match.php:223 single-match.php:225
+#, php-format
 msgid "فوز %s"
 msgstr "Vittorie %s"
 
 #. translators: %s: team.
-#: single-match.php:224 template-parts/standings-table.php:36
+#: single-match.php:224 template-parts/standings-table.php:49
 msgid "تعادل"
 msgstr "Pareggiate"
 
@@ -587,27 +649,71 @@ msgstr "Notizie collegate"
 
 #. translators: %s: competition.
 #: single-match.php:294
+#, php-format
 msgid "مباريات قادمة في %s"
 msgstr "Prossime partite in %s"
 
-#: single-team.php:30
+#: single-team.php:31
 msgid "الملعب:"
 msgstr "Stadio:"
 
-#: single-team.php:33
+#: single-team.php:34
 msgid "التأسيس:"
 msgstr "Fondazione:"
 
-#: single-team.php:49
+#: single-team.php:60 template-parts/standings-table.php:48
+msgid "ف"
+msgstr "V"
+
+#: single-team.php:61 template-parts/standings-table.php:49
+msgid "ت"
+msgstr "N"
+
+#: single-team.php:62 template-parts/standings-table.php:50
+msgid "خ"
+msgstr "P"
+
+#: single-team.php:69
+msgid "المركز"
+msgstr "Posizione"
+
+#: single-team.php:74 template-parts/standings-table.php:53
+msgid "النقاط"
+msgstr "Punti"
+
+#. translators: 1: played, 2: wins, 3: draws, 4: losses.
+#: single-team.php:79
+#, php-format
+msgid "لعب %1$d · فاز %2$d · تعادل %3$d · خسر %4$d"
+msgstr "G %1$d · V %2$d · N %3$d · P %4$d"
+
+#: single-team.php:86
+msgid "آخر المباريات"
+msgstr "Forma recente"
+
+#: single-team.php:92
+msgid "الأحدث على اليمين"
+msgstr "Il più recente a sinistra"
+
+#: single-team.php:101
+msgid "مباشر الآن"
+msgstr "In diretta ora"
+
+#: single-team.php:101
+msgid "المباراة القادمة"
+msgstr "Prossima partita"
+
+#: single-team.php:120
 msgid "نتائج المباريات السابقة"
 msgstr "Risultati precedenti"
 
-#: single-team.php:50
+#: single-team.php:121
 msgid "لا توجد نتائج سابقة مسجلة."
 msgstr "Nessun risultato precedente registrato."
 
 #. translators: %s: team.
-#: single-team.php:61
+#: single-team.php:152
+#, php-format
 msgid "آخر أخبار %s"
 msgstr "Ultime notizie su %s"
 
@@ -619,7 +725,7 @@ msgstr "Collegato a questa notizia"
 msgid "أخبار ذات صلة"
 msgstr "Notizie correlate"
 
-#: taxonomy-sport.php:26
+#: taxonomy-sport.php:36
 msgid "لا توجد مباريات اليوم في هذه الرياضة."
 msgstr "Nessuna partita oggi in questo sport."
 
@@ -632,59 +738,47 @@ msgstr "Notizie (per sport)"
 msgid "المباريات الجارية الآن"
 msgstr "Partite in corso"
 
-#: template-parts/live-ticker.php:17 template-parts/match-center.php:32
-msgid "مباشر"
-msgstr "In diretta"
-
-#: template-parts/match-center.php:31
+#: template-parts/match-center.php:32
 msgid "الكل"
 msgstr "Tutti"
 
-#: template-parts/match-center.php:33
+#: template-parts/match-center.php:34
 msgid "النتائج"
 msgstr "Risultati"
 
-#: template-parts/match-center.php:34
+#: template-parts/match-center.php:35
 msgid "القادمة"
 msgstr "In programma"
 
-#: template-parts/match-center.php:35
+#: template-parts/match-center.php:36
 msgid "المفضلة"
 msgstr "Preferiti"
 
-#: template-parts/match-center.php:42
+#: template-parts/match-center.php:43
 msgid "اختيار اليوم"
 msgstr "Scegli il giorno"
 
-#: template-parts/match-center.php:45
+#: template-parts/match-center.php:46
 msgid "اليوم السابق"
 msgstr "Giorno precedente"
 
-#: template-parts/match-center.php:50
+#: template-parts/match-center.php:51
 msgid "اختر تاريخاً"
 msgstr "Scegli una data"
 
-#: template-parts/match-center.php:55
+#: template-parts/match-center.php:56
 msgid "اليوم التالي"
 msgstr "Giorno successivo"
 
-#: template-parts/match-center.php:61
+#: template-parts/match-center.php:63
 msgid "تصفية المباريات"
 msgstr "Filtra le partite"
 
-#: template-parts/match-center.php:76
-msgid "تصفية حسب الرياضة"
-msgstr "Filtra per sport"
-
-#: template-parts/match-center.php:77
-msgid "كل الرياضات"
-msgstr "Tutti gli sport"
-
-#: template-parts/match-center.php:86
+#: template-parts/match-center.php:89
 msgid "لا توجد مباريات في هذا التصنيف."
 msgstr "Nessuna partita in questa vista."
 
-#: template-parts/match-center.php:87
+#: template-parts/match-center.php:90
 msgid ""
 "لم تضف مباريات أو بطولات إلى المفضلة بعد. اضغط النجمة بجانب أي مباراة أو "
 "بطولة."
@@ -716,7 +810,7 @@ msgstr "La classifica marcatori non è ancora disponibile."
 msgid "اللاعب"
 msgstr "Giocatore"
 
-#: template-parts/scorers-table.php:25 template-parts/standings-table.php:33
+#: template-parts/scorers-table.php:25 template-parts/standings-table.php:46
 msgid "الفريق"
 msgstr "Squadra"
 
@@ -728,50 +822,34 @@ msgstr "Gol"
 msgid "صناعة"
 msgstr "Assist"
 
-#: template-parts/standings-table.php:13
+#: template-parts/standings-table.php:17
 msgid "جدول الترتيب غير متوفر حالياً."
 msgstr "La classifica non è ancora disponibile."
 
-#: template-parts/standings-table.php:34
+#: template-parts/standings-table.php:47
 msgid "لعب"
 msgstr "Giocate"
 
-#: template-parts/standings-table.php:34
+#: template-parts/standings-table.php:47
 msgid "ل"
 msgstr "G"
 
-#: template-parts/standings-table.php:35
+#: template-parts/standings-table.php:48
 msgid "فاز"
 msgstr "Vinte"
 
-#: template-parts/standings-table.php:35
-msgid "ف"
-msgstr "V"
-
-#: template-parts/standings-table.php:36
-msgid "ت"
-msgstr "N"
-
-#: template-parts/standings-table.php:37
+#: template-parts/standings-table.php:50
 msgid "خسر"
 msgstr "Perse"
 
-#: template-parts/standings-table.php:37
-msgid "خ"
-msgstr "P"
-
-#: template-parts/standings-table.php:38
+#: template-parts/standings-table.php:51
 msgid "له / عليه"
 msgstr "Fatti / subiti"
 
-#: template-parts/standings-table.php:39
+#: template-parts/standings-table.php:52
 msgid "فارق الأهداف"
 msgstr "Differenza reti"
 
-#: template-parts/standings-table.php:39
+#: template-parts/standings-table.php:52
 msgid "فارق"
 msgstr "DR"
-
-#: template-parts/standings-table.php:40
-msgid "النقاط"
-msgstr "Punti"

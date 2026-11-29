@@ -224,6 +224,15 @@
 	function filterMc( mc ) {
 		var status = mc.getAttribute( 'data-status' ) || '';
 		var sport = mc.getAttribute( 'data-sport' ) || '';
+		// Competitions directory: hide other sports, then countries left empty.
+		mc.querySelectorAll( '.sa-dir__country' ).forEach( function ( country ) {
+			var any = false;
+			country.querySelectorAll( '.sa-dir__item' ).forEach( function ( item ) {
+				item.hidden = !! sport && item.getAttribute( 'data-sa-sport' ) !== sport;
+				any = any || ! item.hidden;
+			} );
+			country.hidden = ! any;
+		} );
 		var groups = mc.querySelectorAll( '.sa-group' );
 		var shown = 0;
 		var live = 0;

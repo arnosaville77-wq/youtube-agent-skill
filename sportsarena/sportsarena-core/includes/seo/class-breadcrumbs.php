@@ -31,6 +31,13 @@ final class Breadcrumbs {
 			),
 		);
 
+		if ( get_query_var( 'sa_live' ) ) {
+			$trail[] = array(
+				'name' => __( 'مباشر', 'sportsarena-core' ),
+				'url'  => Rewrites::live_url(),
+			);
+			return $trail;
+		}
 		if ( get_query_var( 'sa_big' ) ) {
 			$trail[] = array(
 				'name' => __( 'المباريات الكبرى', 'sportsarena-core' ),

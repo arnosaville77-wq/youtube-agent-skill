@@ -84,6 +84,14 @@ defined( 'ABSPATH' ) || exit;
 			} else {
 				$sportsarena_links = array();
 				if ( sportsarena_theme_core() ) {
+					$sportsarena_live_count = count( \SportsArena\Core\Repository::live_matches( 100 ) );
+					printf(
+						'<li><a class="sa-menu__live" href="%1$s"%2$s><span class="sa-menu__dot" aria-hidden="true"></span><span>%3$s</span>%4$s</a></li>',
+						esc_url( sportsarena_live_url() ),
+						get_query_var( 'sa_live' ) ? ' aria-current="page"' : '',
+						esc_html__( 'مباشر', 'sportsarena-theme' ),
+						$sportsarena_live_count ? '<span class="sa-menu__count">' . esc_html( (string) $sportsarena_live_count ) . '</span>' : ''
+					);
 					$sportsarena_links[] = array( sportsarena_big_matches_url(), __( 'المباريات الكبرى', 'sportsarena-theme' ), 'fire', (bool) get_query_var( 'sa_big' ) );
 					$sportsarena_ucl     = sportsarena_champions_league_id();
 					if ( $sportsarena_ucl ) {

@@ -3,7 +3,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SportsArena Core 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sportsarena-core\n"
-"PO-Revision-Date: 2026-10-20 00:00+0000\n"
+"POT-Creation-Date: 2026-11-29T00:04:04+00:00\n"
+"PO-Revision-Date: 2026-11-29T00:04:04+00:00\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: fr_FR\n"
 "Language: fr_FR\n"
@@ -168,6 +169,7 @@ msgstr "Pages obligatoires"
 
 #. translators: %s: list of pages.
 #: includes/admin/class-adsense-check.php:114
+#, php-format
 msgid "صفحات ناقصة: %s"
 msgstr "Pages manquantes : %s"
 
@@ -248,6 +250,7 @@ msgstr "Volume de contenu original"
 
 #. translators: %d: number of articles.
 #: includes/admin/class-adsense-check.php:140
+#, php-format
 msgid "%d مقالاً/خبراً منشوراً (بدون التجريبي)."
 msgstr "%d articles publiés (hors démonstration)."
 
@@ -266,6 +269,7 @@ msgstr "Longueur des articles"
 
 #. translators: %d: average words.
 #: includes/admin/class-adsense-check.php:151
+#, php-format
 msgid "متوسط طول آخر 20 مقالاً: %d كلمة."
 msgstr "Longueur moyenne des 20 derniers articles : %d mots."
 
@@ -283,6 +287,7 @@ msgstr "Contenu original sur les pages de matchs"
 
 #. translators: %d: number of matches.
 #: includes/admin/class-adsense-check.php:161
+#, php-format
 msgid "%d مباراة تحتوي «معاينة/تحليل» مكتوبة."
 msgstr "%d matchs ont un avant-match / une analyse rédigés."
 
@@ -301,6 +306,7 @@ msgstr "Supprimer les données de démonstration"
 
 #. translators: %d: number of items.
 #: includes/admin/class-adsense-check.php:171
+#, php-format
 msgid "%d عنصراً تجريبياً ما زال منشوراً."
 msgstr "%d éléments de démonstration sont encore publiés."
 
@@ -319,6 +325,7 @@ msgstr "Contenu par défaut de WordPress"
 
 #. translators: %s: list of items.
 #: includes/admin/class-adsense-check.php:189
+#, php-format
 msgid "ما زال منشوراً: %s"
 msgstr "Encore publié : %s"
 
@@ -337,6 +344,7 @@ msgstr "Aucun streaming ni lien de diffusion"
 
 #. translators: %s: list of titles.
 #: includes/admin/class-adsense-check.php:200
+#, php-format
 msgid "عبارات أو روابط بث في: %s"
 msgstr "Mots ou liens de streaming trouvés dans : %s"
 
@@ -358,6 +366,7 @@ msgstr "Aucune promotion des paris ou jeux d’argent"
 
 #. translators: %s: list of titles.
 #: includes/admin/class-adsense-check.php:210
+#, php-format
 msgid "محتوى مراهنات في: %s"
 msgstr "Contenu de paris trouvé dans : %s"
 
@@ -423,6 +432,7 @@ msgstr "Les annonces automatiques sont activées."
 
 #. translators: %d: number of slots.
 #: includes/admin/class-adsense-check.php:243
+#, php-format
 msgid "%d خانة يدوية مفعّلة، لكل منها ارتفاع محجوز وعنوان «إعلان»."
 msgstr ""
 "%d emplacements manuels activés, chacun avec une hauteur réservée et la "
@@ -591,6 +601,7 @@ msgstr ""
 
 #. translators: %s: URL.
 #: includes/admin/class-adsense-check.php:310
+#, php-format
 msgid "%s يحتوي سطر Google الصحيح."
 msgstr "%s contient la bonne ligne Google."
 
@@ -613,6 +624,7 @@ msgstr "Vérification de la préparation du site à Google AdSense"
 
 #. translators: 1: passed, 2: warnings, 3: failures.
 #: includes/admin/class-adsense-check.php:441
+#, php-format
 msgid "ناجح: %1$d · تحذيرات: %2$d · يجب إصلاحه: %3$d"
 msgstr "Réussis : %1$d · Avertissements : %2$d · À corriger : %3$d"
 
@@ -1164,6 +1176,7 @@ msgstr "Sans clé"
 
 #. translators: 1: cron hook, 2: date.
 #: includes/admin/class-settings.php:422
+#, php-format
 msgid "%1$s: التشغيل التالي %2$s"
 msgstr "%1$s : prochaine exécution %2$s"
 
@@ -1533,6 +1546,7 @@ msgstr "Envoyer"
 
 #. translators: 1: site name, 2: subject.
 #: includes/class-contact-form.php:123
+#, php-format
 msgid "[%1$s] رسالة تواصل: %2$s"
 msgstr "[%1$s] Message de contact : %2$s"
 
@@ -1543,6 +1557,7 @@ msgstr "Sans objet"
 
 #. translators: 1: name, 2: email, 3: message.
 #: includes/class-contact-form.php:125
+#, php-format
 msgid ""
 "الاسم: %1$s\n"
 "البريد: %2$s\n"
@@ -1556,7 +1571,8 @@ msgstr ""
 
 #. translators: 1: home team, 2: away team.
 #: includes/class-localized-names.php:94 includes/data/class-importer.php:87
-#: includes/seo/class-seo.php:169 includes/seo/class-seo.php:231
+#: includes/seo/class-seo.php:172 includes/seo/class-seo.php:237
+#, php-format
 msgid "%1$s ضد %2$s"
 msgstr "%1$s – %2$s"
 
@@ -1669,7 +1685,7 @@ msgstr "Entre les groupes de compétitions (toutes les 3 compétitions)"
 msgid "أسفل صفحة المباراة"
 msgstr "Bas de la page du match"
 
-#: includes/class-pages.php:242 includes/seo/class-breadcrumbs.php:173
+#: includes/class-pages.php:242 includes/seo/class-breadcrumbs.php:180
 msgid "الأخبار"
 msgstr "Actualités"
 
@@ -2044,8 +2060,8 @@ msgstr ""
 "Pour signaler une erreur ou une atteinte au droit d’auteur, écrivez-nous via"
 " la page « Contact »."
 
-#: includes/class-post-types.php:64 includes/seo/class-breadcrumbs.php:46
-#: includes/seo/class-breadcrumbs.php:92
+#: includes/class-post-types.php:64 includes/seo/class-breadcrumbs.php:53
+#: includes/seo/class-breadcrumbs.php:99
 msgid "المباريات"
 msgstr "Matchs"
 
@@ -2096,22 +2112,26 @@ msgstr "Pays"
 #. translators: %s: singular item name.
 #. translators: %s: singular term name.
 #: includes/class-post-types.php:282 includes/class-post-types.php:307
+#, php-format
 msgid "إضافة %s"
 msgstr "Ajouter : %s"
 
 #. translators: %s: singular item name.
 #. translators: %s: singular term name.
 #: includes/class-post-types.php:284 includes/class-post-types.php:309
+#, php-format
 msgid "تحرير %s"
 msgstr "Modifier : %s"
 
 #. translators: %s: singular item name.
 #: includes/class-post-types.php:286
+#, php-format
 msgid "عرض %s"
 msgstr "Voir : %s"
 
 #. translators: %s: plural item name.
 #: includes/class-post-types.php:289
+#, php-format
 msgid "بحث في %s"
 msgstr "Rechercher dans : %s"
 
@@ -2141,6 +2161,7 @@ msgstr ""
 
 #. translators: %s: competition.
 #: includes/class-seeder.php:668
+#, php-format
 msgid ""
 "صفحة %s: تابع جدول الترتيب ومواعيد المباريات ونتائجها وقائمة الهدافين. "
 "(محتوى تجريبي يمكن تعديله من لوحة التحكم.)"
@@ -2195,6 +2216,7 @@ msgstr "Analyse : comment le milieu de terrain décide du Clásico"
 
 #. translators: 1: first team, 2: second team.
 #: includes/class-seeder.php:771
+#, php-format
 msgid ""
 "خبر تجريبي: تتجه الأنظار إلى مواجهة %1$s و%2$s، حيث يسعى كل فريق إلى تحقيق "
 "نتيجة إيجابية تعزز حظوظه هذا الموسم."
@@ -2205,6 +2227,7 @@ msgstr ""
 
 #. translators: %s: team.
 #: includes/class-seeder.php:773
+#, php-format
 msgid ""
 "وأكد الجهاز الفني لفريق %s جاهزية اللاعبين بعد سلسلة من الحصص التدريبية "
 "المكثفة، مع عودة بعض العناصر الأساسية من الإصابة."
@@ -2214,6 +2237,7 @@ msgstr ""
 
 #. translators: %s: team.
 #: includes/class-seeder.php:775
+#, php-format
 msgid ""
 "في المقابل، يدخل %s اللقاء بطموح كبير، معتمداً على الانضباط الدفاعي والهجمات"
 " المرتدة السريعة."
@@ -2270,6 +2294,7 @@ msgstr ""
 
 #. translators: 1: first team, 2: second team.
 #: includes/class-seeder.php:799
+#, php-format
 msgid "آخر أخبار %1$s و%2$s قبل المواجهة المرتقبة."
 msgstr "Les dernières nouvelles de %1$s et %2$s avant le grand rendez-vous."
 
@@ -2279,6 +2304,7 @@ msgstr "La limite de requêtes du fournisseur a été dépassée (429)."
 
 #. translators: %d: HTTP status code.
 #: includes/data/class-http-client.php:94
+#, php-format
 msgid "استجابة غير صالحة من المزوّد (HTTP %d)."
 msgstr "Réponse invalide du fournisseur (HTTP %d)."
 
@@ -2340,21 +2366,24 @@ msgstr "Toutes les 6 heures (SportsArena)"
 
 #. translators: %d: number of matches.
 #: includes/data/class-sync.php:266
+#, php-format
 msgid "تمت مزامنة %d مباراة."
 msgstr "%d matchs synchronisés."
 
 #. translators: %d: elapsed minutes.
 #: includes/functions.php:35
+#, php-format
 msgid "مباشر %d'"
 msgstr "En direct %d'"
 
 #. translators: %d: elapsed minutes.
-#: includes/functions.php:35
+#: includes/functions.php:35 includes/seo/class-breadcrumbs.php:36
 msgid "مباشر"
 msgstr "En direct"
 
 #. translators: %d: round number.
 #: includes/functions.php:69
+#, php-format
 msgid "الجولة %d"
 msgstr "Journée %d"
 
@@ -2474,28 +2503,29 @@ msgstr "Buts attendus (xG)"
 msgid "الرئيسية"
 msgstr "Accueil"
 
-#: includes/seo/class-breadcrumbs.php:36
+#: includes/seo/class-breadcrumbs.php:43
 msgid "المباريات الكبرى"
 msgstr "Grands matchs"
 
-#: includes/seo/class-breadcrumbs.php:93
+#: includes/seo/class-breadcrumbs.php:100
 msgid "الترتيب"
 msgstr "Classement"
 
-#: includes/seo/class-breadcrumbs.php:94
+#: includes/seo/class-breadcrumbs.php:101
 msgid "الهدافون"
 msgstr "Buteurs"
 
 #. translators: %s: search term.
-#: includes/seo/class-breadcrumbs.php:157
+#: includes/seo/class-breadcrumbs.php:164
+#, php-format
 msgid "نتائج البحث عن: %s"
 msgstr "Résultats de recherche pour : %s"
 
-#: includes/seo/class-breadcrumbs.php:165
+#: includes/seo/class-breadcrumbs.php:172
 msgid "الصفحة غير موجودة"
 msgstr "Page introuvable"
 
-#: includes/seo/class-breadcrumbs.php:219
+#: includes/seo/class-breadcrumbs.php:226
 msgid "مسار التنقل"
 msgstr "Fil d’Ariane"
 
@@ -2509,84 +2539,106 @@ msgid "يُحدد لاحقاً"
 msgstr "À confirmer"
 
 #: includes/seo/class-seo.php:103
+msgid "نتائج المباريات المباشرة الآن: كرة القدم والسلة والتنس"
+msgstr "Scores en direct : football, basket et tennis"
+
+#: includes/seo/class-seo.php:106
 msgid "المباريات الكبرى ودوري أبطال أوروبا: المواعيد والنتائج"
 msgstr "Grands matchs et Ligue des champions : programme et résultats"
 
-#: includes/seo/class-seo.php:113
+#: includes/seo/class-seo.php:116
 msgid "مباريات اليوم"
 msgstr "Matchs du jour"
 
-#: includes/seo/class-seo.php:114
+#: includes/seo/class-seo.php:117
 msgid "مباريات الغد"
 msgstr "Matchs de demain"
 
-#: includes/seo/class-seo.php:115
+#: includes/seo/class-seo.php:118
 msgid "مباريات الأمس"
 msgstr "Matchs d’hier"
 
 #. translators: %s: date.
-#: includes/seo/class-seo.php:118
+#: includes/seo/class-seo.php:121
+#, php-format
 msgid "مباريات يوم %s"
 msgstr "Matchs du %s"
 
 #. translators: %s: label with date.
-#: includes/seo/class-seo.php:121
+#: includes/seo/class-seo.php:124
+#, php-format
 msgid "%s: المواعيد والنتائج المباشرة"
 msgstr "%s : programme et résultats en direct"
 
 #. translators: %s: team name.
-#: includes/seo/class-seo.php:129
+#: includes/seo/class-seo.php:132
+#, php-format
 msgid "%s: مواعيد المباريات والنتائج وآخر الأخبار"
 msgstr "%s : calendrier, résultats et dernières actualités"
 
 #. translators: %s: competition.
-#: includes/seo/class-seo.php:139
+#: includes/seo/class-seo.php:142
+#, php-format
 msgid "جدول ترتيب %s"
 msgstr "Classement %s"
 
 #. translators: %s: competition.
-#: includes/seo/class-seo.php:142
+#: includes/seo/class-seo.php:145
+#, php-format
 msgid "ترتيب هدافي %s"
 msgstr "Meilleurs buteurs %s"
 
 #. translators: %s: competition.
-#: includes/seo/class-seo.php:145
+#: includes/seo/class-seo.php:148
+#, php-format
 msgid "مباريات %s: المواعيد والنتائج"
 msgstr "Matchs %s : calendrier et résultats"
 
 #. translators: %s: competition.
-#: includes/seo/class-seo.php:148
+#: includes/seo/class-seo.php:151
+#, php-format
 msgid "%s: جدول الترتيب والمباريات والهدافين"
 msgstr "%s : classement, matchs et buteurs"
 
 #. translators: %s: sport.
-#: includes/seo/class-seo.php:152
+#: includes/seo/class-seo.php:155
+#, php-format
 msgid "%s: نتائج المباريات والمواعيد والأخبار"
 msgstr "%s : résultats, calendrier et actualités"
 
 #. translators: 1: teams and score, 2: competition.
-#: includes/seo/class-seo.php:174
+#: includes/seo/class-seo.php:177
+#, php-format
 msgid "%1$s: نتيجة المباراة والأهداف والتشكيلة%2$s"
 msgstr "%1$s : résultat, buts et compositions%2$s"
 
 #. translators: 1: teams, 2: relative day or date, 3: competition.
-#: includes/seo/class-seo.php:178
+#: includes/seo/class-seo.php:181
+#, php-format
 msgid "%1$s %2$s: موعد المباراة والتشكيلة والنتيجة المباشرة%3$s"
 msgstr "%1$s %2$s : horaire, compositions et score en direct%3$s"
 
-#: includes/seo/class-seo.php:193
+#: includes/seo/class-seo.php:196
 msgid "اليوم"
 msgstr "aujourd’hui"
 
-#: includes/seo/class-seo.php:196
+#: includes/seo/class-seo.php:199
 msgid "غداً"
 msgstr "demain"
 
-#: includes/seo/class-seo.php:199
+#: includes/seo/class-seo.php:202
 msgid "أمس"
 msgstr "hier"
 
-#: includes/seo/class-seo.php:211
+#: includes/seo/class-seo.php:214
+msgid ""
+"كل المباريات الجارية الآن مع النتيجة والدقيقة وأصحاب الأهداف، تتحدّث "
+"تلقائياً لحظة بلحظة."
+msgstr ""
+"Tous les matchs en cours avec le score, la minute et les buteurs, mis à jour"
+" en direct."
+
+#: includes/seo/class-seo.php:217
 msgid ""
 "مواعيد ونتائج المباريات الكبرى بين أشهر الأندية العربية والأوروبية، ومباريات"
 " دوري أبطال أوروبا، مع النتائج المباشرة والتشكيلات."
@@ -2596,7 +2648,8 @@ msgstr ""
 "direct et compositions."
 
 #. translators: %s: date.
-#: includes/seo/class-seo.php:220
+#: includes/seo/class-seo.php:226
+#, php-format
 msgid ""
 "جدول مواعيد ونتائج مباريات يوم %s في جميع البطولات: الدوريات الأوروبية "
 "والعربية ودوري الأبطال، مع النتائج المباشرة والتشكيلات وتوقيت كل مباراة "
@@ -2606,16 +2659,17 @@ msgstr ""
 "championnats européens et arabes et Ligue des champions, avec scores en "
 "direct, compositions et horaires à votre heure locale."
 
-#: includes/seo/class-seo.php:233
+#: includes/seo/class-seo.php:239
 msgid "الساعة"
 msgstr "à"
 
-#: includes/seo/class-seo.php:234
+#: includes/seo/class-seo.php:240
 msgid "على ملعب"
 msgstr "au stade"
 
 #. translators: 1: teams, 2: score, 3: competition, 4: date.
-#: includes/seo/class-seo.php:237
+#: includes/seo/class-seo.php:243
+#, php-format
 msgid ""
 "نتيجة مباراة %1$s (%2$s) في %3$s يوم %4$s: الأهداف والبطاقات والتشكيلة "
 "والإحصائيات الكاملة."
@@ -2624,7 +2678,8 @@ msgstr ""
 "statistiques complètes."
 
 #. translators: 1: teams, 2: competition, 3: date/time, 4: venue.
-#: includes/seo/class-seo.php:240
+#: includes/seo/class-seo.php:246
+#, php-format
 msgid ""
 "موعد مباراة %1$s في %2$s يوم %3$s%4$s. تابع التشكيلة الرسمية والإحصائيات "
 "والنتيجة المباشرة لحظة بلحظة."
@@ -2633,7 +2688,8 @@ msgstr ""
 "statistiques et le score en direct minute par minute."
 
 #. translators: %s: team.
-#: includes/seo/class-seo.php:249
+#: includes/seo/class-seo.php:255
+#, php-format
 msgid ""
 "كل ما يخص %s: المباريات القادمة ونتائج المباريات السابقة ومواعيدها، وآخر "
 "الأخبار والتحليلات."
@@ -2642,7 +2698,8 @@ msgstr ""
 "que les dernières actualités et analyses."
 
 #. translators: %s: competition.
-#: includes/seo/class-seo.php:258
+#: includes/seo/class-seo.php:264
+#, php-format
 msgid ""
 "جدول ترتيب %s محدّث، ومواعيد ونتائج المباريات حسب الجولات، وقائمة الهدافين."
 msgstr ""
@@ -2650,12 +2707,14 @@ msgstr ""
 "meilleurs buteurs."
 
 #. translators: %s: sport.
-#: includes/seo/class-seo.php:266
+#: includes/seo/class-seo.php:272
+#, php-format
 msgid "نتائج ومواعيد مباريات %s اليوم، وآخر الأخبار والتغطيات."
 msgstr "Résultats et programme du jour en %s, et dernières actualités."
 
 #. translators: %s: site name.
-#: includes/seo/class-seo.php:276
+#: includes/seo/class-seo.php:282
+#, php-format
 msgid ""
 "%s: نتائج المباريات المباشرة ومواعيد مباريات اليوم والغد، جداول الترتيب "
 "والهدافين، وآخر أخبار كرة القدم وباقي الرياضات."

@@ -99,6 +99,9 @@ final class Seo {
 	 * @return string
 	 */
 	public static function title() {
+		if ( get_query_var( 'sa_live' ) ) {
+			return __( 'نتائج المباريات المباشرة الآن: كرة القدم والسلة والتنس', 'sportsarena-core' );
+		}
 		if ( get_query_var( 'sa_big' ) ) {
 			return __( 'المباريات الكبرى ودوري أبطال أوروبا: المواعيد والنتائج', 'sportsarena-core' );
 		}
@@ -207,6 +210,9 @@ final class Seo {
 	 * @return string
 	 */
 	public static function description() {
+		if ( get_query_var( 'sa_live' ) ) {
+			return __( 'كل المباريات الجارية الآن مع النتيجة والدقيقة وأصحاب الأهداف، تتحدّث تلقائياً لحظة بلحظة.', 'sportsarena-core' );
+		}
 		if ( get_query_var( 'sa_big' ) ) {
 			return __( 'مواعيد ونتائج المباريات الكبرى بين أشهر الأندية العربية والأوروبية، ومباريات دوري أبطال أوروبا، مع النتائج المباشرة والتشكيلات.', 'sportsarena-core' );
 		}
@@ -284,6 +290,9 @@ final class Seo {
 	 * @return string
 	 */
 	public static function canonical() {
+		if ( get_query_var( 'sa_live' ) ) {
+			return Rewrites::live_url();
+		}
 		if ( get_query_var( 'sa_big' ) ) {
 			return Big_Matches::url();
 		}
@@ -511,7 +520,7 @@ final class Seo {
 		if ( ! $sites || self::is_noindex() ) {
 			return;
 		}
-		$shared = is_front_page() || get_query_var( 'sa_day' ) || get_query_var( 'sa_big' ) || is_tax( Post_Types::TAX_SPORT )
+		$shared = is_front_page() || get_query_var( 'sa_day' ) || get_query_var( 'sa_big' ) || get_query_var( 'sa_live' ) || is_tax( Post_Types::TAX_SPORT )
 			|| is_singular( array( Post_Types::MATCH, Post_Types::TEAM, Post_Types::COMPETITION ) );
 		if ( ! $shared ) {
 			return;
@@ -566,7 +575,7 @@ final class Seo {
 	 * @return bool
 	 */
 	private function is_ours() {
-		return get_query_var( 'sa_day' ) || get_query_var( 'sa_big' )
+		return get_query_var( 'sa_day' ) || get_query_var( 'sa_big' ) || get_query_var( 'sa_live' )
 			|| is_singular( array( Post_Types::MATCH, Post_Types::TEAM, Post_Types::COMPETITION ) )
 			|| is_tax( Post_Types::TAX_SPORT );
 	}
@@ -606,7 +615,7 @@ final class Seo {
 	 * @return string
 	 */
 	public function filter_plugin_canonical( $canonical ) {
-		if ( get_query_var( 'sa_day' ) || get_query_var( 'sa_tab' ) || get_query_var( 'sa_big' ) ) {
+		if ( get_query_var( 'sa_day' ) || get_query_var( 'sa_tab' ) || get_query_var( 'sa_big' ) || get_query_var( 'sa_live' ) ) {
 			return self::canonical();
 		}
 		return $canonical;

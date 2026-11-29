@@ -1,6 +1,6 @@
 <?php
 /**
- * SEO friendly routes: /matches-today/, /matches/2026-10-26/, /big-matches/,
+ * SEO friendly routes: /matches-today/, /matches/2026-10-26/, /big-matches/, /live/,
  * competition tabs.
  *
  * @package SportsArena\Core
@@ -26,9 +26,14 @@ final class Rewrites {
 	const BIG_MATCHES_SLUG = 'big-matches';
 
 	/**
+	 * Slug of the live matches page.
+	 */
+	const LIVE_SLUG = 'live';
+
+	/**
 	 * Bumped when rules change, so they are flushed once on existing sites.
 	 */
-	const RULES_VERSION = '2';
+	const RULES_VERSION = '3';
 
 	/**
 	 * Hook into WordPress.
@@ -59,6 +64,7 @@ final class Rewrites {
 			'top'
 		);
 		add_rewrite_rule( '^' . self::BIG_MATCHES_SLUG . '/?$', 'index.php?post_type=match&sa_big=1', 'top' );
+		add_rewrite_rule( '^' . self::LIVE_SLUG . '/?$', 'index.php?post_type=match&sa_live=1', 'top' );
 		if ( get_option( 'sportsarena_rules_version' ) !== self::RULES_VERSION ) {
 			flush_rewrite_rules( false );
 			update_option( 'sportsarena_rules_version', self::RULES_VERSION );
@@ -75,6 +81,7 @@ final class Rewrites {
 		$vars[] = 'sa_day';
 		$vars[] = 'sa_tab';
 		$vars[] = 'sa_big';
+		$vars[] = 'sa_live';
 		return $vars;
 	}
 
@@ -89,7 +96,7 @@ final class Rewrites {
 		if ( is_admin() || ! $query->is_main_query() ) {
 			return;
 		}
-		if ( $query->get( 'sa_day' ) || $query->get( 'sa_big' ) ) {
+		if ( $query->get( 'sa_day' ) || $query->get( 'sa_big' ) || $query->get( 'sa_live' ) ) {
 			$query->set( 'posts_per_page', 1 );
 			$query->set( 'no_found_rows', true );
 			$query->set( 'fields', 'ids' );
@@ -107,7 +114,7 @@ final class Rewrites {
 	 */
 	public function template_redirect() {
 		$day = get_query_var( 'sa_day' );
-		if ( ! $day && ! get_query_var( 'sa_big' ) && is_post_type_archive( Post_Types::MATCH ) && ! is_feed() ) {
+		if ( ! $day && ! get_query_var( 'sa_big' ) && ! get_query_var( 'sa_live' ) && is_post_type_archive( Post_Types::MATCH ) && ! is_feed() ) {
 			wp_safe_redirect( self::day_url( 'today' ), 301 );
 			exit;
 		}
@@ -134,6 +141,12 @@ final class Rewrites {
 	public function template_include( $template ) {
 		if ( get_query_var( 'sa_big' ) && ! is_404() ) {
 			$found = locate_template( array( 'big-matches.php' ) );
+			if ( $found ) {
+				return $found;
+			}
+		}
+		if ( get_query_var( 'sa_live' ) && ! is_404() ) {
+			$found = locate_template( array( 'live.php' ) );
 			if ( $found ) {
 				return $found;
 			}
@@ -170,6 +183,15 @@ final class Rewrites {
 			return null;
 		}
 		return $day;
+	}
+
+	/**
+	 * URL of the live matches page (/live/).
+	 *
+	 * @return string
+	 */
+	public static function live_url() {
+		return home_url( user_trailingslashit( self::LIVE_SLUG ) );
 	}
 
 	/**

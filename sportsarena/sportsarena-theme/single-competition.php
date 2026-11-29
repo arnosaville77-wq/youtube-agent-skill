@@ -62,6 +62,16 @@ while ( have_posts() ) :
 				<h2 class="sa-section__title"><?php esc_html_e( 'المباريات القادمة', 'sportsarena-theme' ); ?></h2>
 				<?php sportsarena_theme_match_rows( \SportsArena\Core\Repository::competition_matches( $sportsarena_id, 'upcoming', 6 ), __( 'لا توجد مباريات قادمة.', 'sportsarena-theme' ), false ); ?>
 			</section>
+			<?php $sportsarena_recent = \SportsArena\Core\Repository::competition_matches( $sportsarena_id, 'past', 6 ); ?>
+			<?php if ( $sportsarena_recent ) : ?>
+				<section class="sa-section">
+					<div class="sa-section__head">
+						<h2 class="sa-section__title"><?php esc_html_e( 'آخر النتائج', 'sportsarena-theme' ); ?></h2>
+						<a class="sa-more" href="<?php echo esc_url( sportsarena_competition_tab_url( $sportsarena_id, 'matches' ) ); ?>"><?php esc_html_e( 'كل المباريات', 'sportsarena-theme' ); ?></a>
+					</div>
+					<?php sportsarena_theme_match_rows( $sportsarena_recent, '', false ); ?>
+				</section>
+			<?php endif; ?>
 			<section class="sa-section">
 				<div class="sa-section__head">
 					<h2 class="sa-section__title"><?php esc_html_e( 'جدول الترتيب', 'sportsarena-theme' ); ?></h2>

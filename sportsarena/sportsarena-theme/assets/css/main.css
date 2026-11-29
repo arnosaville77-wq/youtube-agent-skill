@@ -98,6 +98,48 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .sa-h2h__team.is-winner{font-weight:700}
 .sa-h2h__score{display:flex;justify-content:center;gap:6px;min-width:56px;text-align:center;padding:2px 8px;border-radius:6px;background:var(--surface-2);font-variant-numeric:tabular-nums}
 
+/* Team page: position, points, recent form */
+.sa-entity__body{flex:1;min-width:0}
+.sa-entity .sa-fav{align-self:flex-start}
+.sa-teamsum{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:12px}
+.sa-teamsum__card{display:flex;flex-direction:column;gap:4px;padding:12px 14px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);text-decoration:none;min-width:0}
+a.sa-teamsum__card:hover{border-color:var(--accent)}
+.sa-teamsum__label{font-size:.75rem;font-weight:700;color:var(--muted)}
+.sa-teamsum__big{font-size:1.8rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.sa-teamsum__comp{display:flex;align-items:center;gap:6px;font-size:.8rem;color:var(--muted);min-width:0}
+.sa-form{list-style:none;margin:2px 0;padding:0;display:flex;gap:6px}
+.sa-form__item{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:7px;color:#fff;font-weight:700;font-size:.85rem;text-decoration:none}
+.sa-form__item--w{background:#16a34a}
+.sa-form__item--d{background:#94a3b8}
+.sa-form__item--l{background:#dc2626}
+.sa-bigcards--one{grid-template-columns:minmax(0,1fr)!important}
+.sa-standings tr.is-current td{background:color-mix(in srgb,var(--surface) 88%,var(--accent));font-weight:700}
+
+/* Competitions directory */
+.sa-dir__sports{padding:0;margin-bottom:12px}
+.sa-dir__grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.sa-dir__country{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.sa-dir__country[hidden],.sa-dir__item[hidden]{display:none}
+.sa-dir__title{display:flex;align-items:center;gap:8px;margin:0;padding:10px 14px;font-size:.9rem;background:var(--surface-2);border-bottom:1px solid var(--border)}
+.sa-dir__list{list-style:none;margin:0;padding:0}
+.sa-dir__item{display:flex;align-items:center;gap:8px;padding:8px 14px}
+.sa-dir__item+.sa-dir__item{border-top:1px solid var(--border)}
+.sa-dir__comp{flex:1;min-width:0;display:flex;align-items:center;gap:10px;text-decoration:none;min-height:44px}
+.sa-dir__name{display:flex;flex-direction:column;min-width:0;line-height:1.35}
+.sa-dir__name strong{font-size:.95rem}
+.sa-dir__name small{color:var(--muted);font-size:.78rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sa-dir__comp:hover strong{color:var(--accent)}
+.sa-dir__links{flex:none;display:flex;gap:6px}
+.sa-dir__links a{display:inline-flex;align-items:center;min-height:32px;padding:0 10px;border-radius:999px;border:1px solid var(--border);font-size:.78rem;font-weight:700;text-decoration:none;color:var(--muted)}
+.sa-dir__links a:hover{border-color:var(--accent);color:var(--accent)}
+@media (min-width:760px){.sa-dir__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:420px){.sa-dir__links{flex-direction:column}}
+
+/* Sport page header */
+.sa-sporthead{display:flex;align-items:center;gap:12px}
+.sa-sporthead__icon{flex:none;display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:14px;background:var(--header-bg);color:#fff}
+.sa-chips__logo{display:inline-flex!important;align-items:center;gap:6px}
+
 /* Tables */
 .sa-table-wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:12px}
 .sa-table{width:100%;border-collapse:collapse;font-size:.92rem}

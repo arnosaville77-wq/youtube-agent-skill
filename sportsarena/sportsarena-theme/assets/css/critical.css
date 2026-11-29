@@ -55,6 +55,10 @@ h1,h2,h3,h4{line-height:1.35;margin:0 0 .5em}
 .sa-menu__list li{flex:none}
 .sa-menu__list a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:76px;height:62px;padding:6px 10px;text-decoration:none;font-size:.78rem;font-weight:600;color:rgba(255,255,255,.78);border-bottom:3px solid transparent;white-space:nowrap}
 .sa-menu__list a:hover{color:#fff;background:rgba(255,255,255,.05)}
+.sa-menu__live{position:relative}
+.sa-menu__dot{width:22px;height:22px;display:flex;align-items:center;justify-content:center}
+.sa-menu__dot::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--live);box-shadow:0 0 0 4px color-mix(in srgb,var(--live) 30%,transparent);animation:sa-pulse 1.6s infinite}
+.sa-menu__count{position:absolute;top:6px;inset-inline-end:14px;min-width:18px;height:18px;padding:0 4px;border-radius:999px;background:var(--live);color:#fff;font-size:.68rem;font-weight:700;line-height:18px;text-align:center}
 .sa-menu__list a[aria-current],.sa-menu__list .current-menu-item>a{color:#fff;border-bottom-color:var(--accent)}
 /* Install bar (only shown when the browser can install the app) */
 .sa-appbar{background:var(--surface);color:var(--text);border-bottom:1px solid var(--border)}
@@ -247,6 +251,17 @@ html:not([dir="rtl"]) .sa-datenav__step .sa-i{transform:scaleX(-1)}
 .sa-widget h2,.sa-widget .wp-block-heading{font-size:1rem;margin:0 0 8px}
 .sa-links li+li{border-top:1px solid var(--border)}
 .sa-links a{display:block;padding:8px 0;text-decoration:none;font-size:.95rem}
+/* Automatic news image (no featured image) */
+.sa-auto{position:relative;display:flex!important;align-items:center;justify-content:center;width:100%;height:100%;aspect-ratio:16/9;overflow:hidden;color:#fff;background:radial-gradient(120% 90% at 85% 15%,color-mix(in srgb,var(--accent) 55%,transparent),transparent 60%),linear-gradient(135deg,var(--header-bg),var(--brand-2))}
+.sa-auto::after{content:"";position:absolute;inset:auto -10% -45% auto;width:70%;aspect-ratio:1;border:2px solid rgba(255,255,255,.08);border-radius:50%}
+.sa-auto__art{position:relative;z-index:1;display:flex;align-items:center;gap:14px}
+.sa-auto__logo{display:inline-flex;align-items:center;justify-content:center;width:76px;height:76px;border-radius:50%;background:rgba(255,255,255,.95);box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.sa-auto__vs{font-weight:700;font-size:.85rem;letter-spacing:.08em;opacity:.85}
+.sa-auto__sport{display:inline-flex;align-items:center;justify-content:center;width:84px;height:84px;border-radius:22px;background:rgba(255,255,255,.12)}
+.sa-auto__tag{position:absolute;z-index:1;bottom:10px;inset-inline-start:12px;padding:2px 10px;border-radius:999px;background:var(--accent);color:var(--accent-text);font-size:.75rem;font-weight:700}
+.sa-cards--compact .sa-auto__logo{width:48px;height:48px}
+.sa-cards--compact .sa-auto__logo img{width:34px;height:34px}
+.sa-cards--compact .sa-auto__tag{display:none}
 /* Home page: competitions | match centre | big matches, news, ad */
 .sa-home{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
 .sa-home__main{min-width:0}

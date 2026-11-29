@@ -27,7 +27,8 @@ function sportsarena_theme_webp_output( $formats ) {
 add_filter( 'image_editor_output_format', 'sportsarena_theme_webp_output' );
 
 /**
- * Card image (or a neutral placeholder with fixed dimensions).
+ * Card image: the featured image, or an automatic one (see
+ * sportsarena_theme_auto_image()) with the same fixed dimensions.
  *
  * @param int    $post_id Post ID.
  * @param string $size    Image size.
@@ -46,6 +47,36 @@ function sportsarena_theme_card_image( $post_id, $size = 'sportsarena-card', $ea
 		}
 		return get_the_post_thumbnail( $post_id, $size, $attrs );
 	}
-	// Generic placeholder (no protected club logos or player photos).
-	return '<span class="sa-card__img sa-card__img--placeholder" aria-hidden="true"><svg viewBox="0 0 64 36" width="640" height="360"><rect width="64" height="36" fill="currentColor" opacity=".08"/><circle cx="32" cy="18" r="9" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".35"/><path d="M32 9v18M23 18h18" stroke="currentColor" stroke-width="1" opacity=".25"/></svg></span>';
+	return sportsarena_theme_auto_image( $post_id );
+}
+
+/**
+ * Automatic image for a news post without a featured image: the site
+ * colours, the logos of up to two linked teams (logos only appear when the
+ * plugin setting allows them, otherwise a neutral shield) or the sport icon,
+ * and the section name.
+ *
+ * @param int $post_id Post ID.
+ * @return string
+ */
+function sportsarena_theme_auto_image( $post_id ) {
+	$teams = array_slice( array_filter( array_map( 'intval', (array) get_post_meta( $post_id, '_sa_team_id' ) ) ), 0, 2 );
+	$sport = get_the_terms( $post_id, 'sport' );
+	$slug  = $sport && ! is_wp_error( $sport ) ? $sport[0]->slug : 'football';
+	$cats  = get_the_category( $post_id );
+	$tag   = $cats ? $cats[0]->name : ( $sport && ! is_wp_error( $sport ) ? $sport[0]->name : '' );
+
+	$art = '';
+	if ( $teams && function_exists( 'sportsarena_team_logo' ) ) {
+		foreach ( $teams as $i => $team ) {
+			if ( $i ) {
+				$art .= '<span class="sa-auto__vs">VS</span>';
+			}
+			$art .= '<span class="sa-auto__logo">' . sportsarena_team_logo( $team, 56 ) . '</span>';
+		}
+	} else {
+		$art = '<span class="sa-auto__sport">' . sportsarena_theme_sport_icon( $slug, 48 ) . '</span>';
+	}
+	return '<span class="sa-card__img sa-auto" aria-hidden="true"><span class="sa-auto__art">' . $art . '</span>'
+		. ( '' !== $tag ? '<span class="sa-auto__tag">' . esc_html( $tag ) . '</span>' : '' ) . '</span>';
 }

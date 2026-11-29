@@ -215,3 +215,30 @@ function sportsarena_theme_excerpt_more() {
 	return '…';
 }
 add_filter( 'excerpt_more', 'sportsarena_theme_excerpt_more' );
+
+/**
+ * The competitions directory lists every competition on one page.
+ *
+ * @param WP_Query $query Query.
+ * @return void
+ */
+function sportsarena_theme_competitions_query( $query ) {
+	if ( ! is_admin() && $query->is_main_query() && $query->is_post_type_archive( 'competition' ) ) {
+		$query->set( 'posts_per_page', -1 );
+		$query->set( 'no_found_rows', true );
+	}
+}
+add_action( 'pre_get_posts', 'sportsarena_theme_competitions_query' );
+
+/**
+ * The directory has a single page: /competitions/page/2/ goes back to it.
+ *
+ * @return void
+ */
+function sportsarena_theme_competitions_redirect() {
+	if ( is_post_type_archive( 'competition' ) && is_paged() ) {
+		wp_safe_redirect( (string) get_post_type_archive_link( 'competition' ), 301 );
+		exit;
+	}
+}
+add_action( 'template_redirect', 'sportsarena_theme_competitions_redirect' );

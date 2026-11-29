@@ -1,6 +1,7 @@
 <?php
 /**
- * Sport page (/sport/basketball/): today's matches, competitions, news.
+ * Sport page (/sport/basketball/): today's matches in the match centre
+ * (status tabs, favourites), the sport's competitions and news.
  *
  * @package SportsArena\Theme
  */
@@ -16,22 +17,33 @@ $sportsarena_comps  = \SportsArena\Core\Repository::competitions( 20, $sportsare
 ?>
 <div class="sa-container sa-layout">
 	<div class="sa-content">
-		<header class="sa-page-head">
-			<h1 class="sa-page-title"><?php single_term_title(); ?></h1>
-			<?php the_archive_description( '<div class="sa-page-desc">', '</div>' ); ?>
+		<header class="sa-page-head sa-sporthead">
+			<span class="sa-sporthead__icon" aria-hidden="true"><?php echo sportsarena_theme_sport_icon( $sportsarena_term->slug, 28 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static SVG. ?></span>
+			<div>
+				<h1 class="sa-page-title"><?php single_term_title(); ?></h1>
+				<?php the_archive_description( '<div class="sa-page-desc">', '</div>' ); ?>
+			</div>
 		</header>
 
-		<section class="sa-section">
-			<h2 class="sa-section__title"><?php esc_html_e( 'مباريات اليوم', 'sportsarena-theme' ); ?></h2>
-			<?php sportsarena_theme_match_list( $sportsarena_groups, __( 'لا توجد مباريات اليوم في هذه الرياضة.', 'sportsarena-theme' ) ); ?>
-		</section>
+		<?php
+		get_template_part(
+			'template-parts/match-center',
+			null,
+			array(
+				'groups' => $sportsarena_groups,
+				'title'  => __( 'مباريات اليوم', 'sportsarena-theme' ),
+				'tag'    => 'h2',
+				'empty'  => __( 'لا توجد مباريات اليوم في هذه الرياضة.', 'sportsarena-theme' ),
+			)
+		);
+		?>
 
 		<?php if ( $sportsarena_comps ) : ?>
 			<section class="sa-section">
 				<h2 class="sa-section__title"><?php esc_html_e( 'البطولات', 'sportsarena-theme' ); ?></h2>
 				<ul class="sa-chips">
 					<?php foreach ( $sportsarena_comps as $sportsarena_comp ) : ?>
-						<li><a href="<?php echo esc_url( get_permalink( $sportsarena_comp ) ); ?>"><?php echo esc_html( get_the_title( $sportsarena_comp ) ); ?></a></li>
+						<li><a class="sa-chips__logo" href="<?php echo esc_url( get_permalink( $sportsarena_comp ) ); ?>"><?php echo sportsarena_competition_logo( $sportsarena_comp, 20 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in helper. ?><?php echo esc_html( get_the_title( $sportsarena_comp ) ); ?></a></li>
 					<?php endforeach; ?>
 				</ul>
 			</section>

@@ -1,6 +1,8 @@
 <?php
 /**
- * Standings table. Args: competition (int), limit (int, 0 = all).
+ * Standings table. Args: competition (int), limit (int, 0 = all),
+ * highlight (team ID, its row is marked), around (int: only this many rows
+ * above and below the highlighted team).
  *
  * @package SportsArena\Theme
  */
@@ -9,6 +11,8 @@ defined( 'ABSPATH' ) || exit;
 
 $sportsarena_rows  = \SportsArena\Core\Repository::standings( (int) ( $args['competition'] ?? 0 ) );
 $sportsarena_limit = (int) ( $args['limit'] ?? 0 );
+$sportsarena_mark  = (int) ( $args['highlight'] ?? 0 );
+$sportsarena_round = (int) ( $args['around'] ?? 0 );
 if ( ! $sportsarena_rows ) {
 	echo '<p class="sa-empty">' . esc_html__( 'جدول الترتيب غير متوفر حالياً.', 'sportsarena-theme' ) . '</p>';
 	return;
@@ -18,7 +22,16 @@ foreach ( $sportsarena_rows as $sportsarena_row ) {
 	$sportsarena_groups[ (string) ( $sportsarena_row['group'] ?? '' ) ][] = $sportsarena_row;
 }
 foreach ( $sportsarena_groups as $sportsarena_group => $sportsarena_list ) :
-	if ( $sportsarena_limit ) {
+	if ( $sportsarena_mark && $sportsarena_round ) {
+		$sportsarena_at = 0;
+		foreach ( $sportsarena_list as $sportsarena_i => $sportsarena_row ) {
+			if ( (int) ( $sportsarena_row['team']['post_id'] ?? 0 ) === $sportsarena_mark ) {
+				$sportsarena_at = $sportsarena_i;
+			}
+		}
+		$sportsarena_from = max( 0, min( $sportsarena_at - $sportsarena_round, count( $sportsarena_list ) - ( 2 * $sportsarena_round + 1 ) ) );
+		$sportsarena_list = array_slice( $sportsarena_list, $sportsarena_from, 2 * $sportsarena_round + 1 );
+	} elseif ( $sportsarena_limit ) {
 		$sportsarena_list = array_slice( $sportsarena_list, 0, $sportsarena_limit );
 	}
 	?>
@@ -43,7 +56,7 @@ foreach ( $sportsarena_groups as $sportsarena_group => $sportsarena_list ) :
 			<tbody>
 			<?php foreach ( $sportsarena_list as $sportsarena_row ) : ?>
 				<?php $sportsarena_team = (int) ( $sportsarena_row['team']['post_id'] ?? 0 ); ?>
-				<tr>
+				<tr<?php echo $sportsarena_mark && $sportsarena_team === $sportsarena_mark ? ' class="is-current" aria-current="true"' : ''; ?>>
 					<td><?php echo esc_html( (string) $sportsarena_row['rank'] ); ?></td>
 					<td class="sa-table__team">
 						<?php if ( $sportsarena_team ) : ?>

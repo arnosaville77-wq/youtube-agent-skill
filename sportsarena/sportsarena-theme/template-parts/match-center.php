@@ -3,7 +3,8 @@
  * Match centre (home page and day pages): title, day navigation, status
  * tabs (all / live / finished / upcoming / favourites), sport filter and the
  * matches grouped by competition.
- * Args: groups (array), date (Y-m-d), title (string), tag (h1|h2), empty (string).
+ * Args: groups (array), date (Y-m-d), title (string), tag (h1|h2), empty (string),
+ * tabs (bool, default true: status tabs), sport_chips (bool, default true).
  *
  * @package SportsArena\Theme
  */
@@ -58,6 +59,7 @@ $sportsarena_tabs = array(
 		<?php endif; ?>
 	</div>
 
+	<?php if ( $args['tabs'] ?? true ) : ?>
 	<div class="sa-mc__tabs" role="tablist" aria-label="<?php esc_attr_e( 'تصفية المباريات', 'sportsarena-theme' ); ?>">
 		<?php foreach ( $sportsarena_tabs as $sportsarena_key => $sportsarena_label ) : ?>
 			<button type="button" role="tab" class="sa-mc__tab<?php echo 'live' === $sportsarena_key ? ' sa-mc__tab--live' : ''; ?>" aria-selected="<?php echo '' === $sportsarena_key ? 'true' : 'false'; ?>" data-sa-status-filter="<?php echo esc_attr( $sportsarena_key ); ?>">
@@ -71,8 +73,9 @@ $sportsarena_tabs = array(
 			</button>
 		<?php endforeach; ?>
 	</div>
+	<?php endif; ?>
 
-	<?php if ( count( $sportsarena_sports ) > 1 ) : ?>
+	<?php if ( count( $sportsarena_sports ) > 1 && ( $args['sport_chips'] ?? true ) ) : ?>
 		<div class="sa-mc__sports" role="tablist" aria-label="<?php esc_attr_e( 'تصفية حسب الرياضة', 'sportsarena-theme' ); ?>">
 			<button type="button" role="tab" class="sa-chip" aria-selected="true" data-sa-filter=""><?php esc_html_e( 'كل الرياضات', 'sportsarena-theme' ); ?></button>
 			<?php foreach ( $sportsarena_sports as $sportsarena_slug => $sportsarena_name ) : ?>

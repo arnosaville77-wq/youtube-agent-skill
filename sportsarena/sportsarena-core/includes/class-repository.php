@@ -303,17 +303,53 @@ final class Repository {
 			'team|' . $team_id . '|' . $when . '|' . $limit,
 			10 * MINUTE_IN_SECONDS,
 			static function () use ( $team_id, $when, $limit ) {
+				// Live matches count as upcoming, never as results.
 				return self::query_matches(
 					array(
-						'team'  => $team_id,
-						'from'  => 'upcoming' === $when ? time() - 3 * HOUR_IN_SECONDS : null,
-						'to'    => 'past' === $when ? time() : null,
-						'order' => 'upcoming' === $when ? 'ASC' : 'DESC',
-						'limit' => $limit,
+						'team'   => $team_id,
+						'status' => 'upcoming' === $when ? array( 'scheduled', 'live', 'halftime' ) : array( 'finished' ),
+						'from'   => 'upcoming' === $when ? time() - 3 * HOUR_IN_SECONDS : null,
+						'to'     => 'past' === $when ? time() : null,
+						'order'  => 'upcoming' === $when ? 'ASC' : 'DESC',
+						'limit'  => $limit,
 					)
 				);
 			}
 		);
+	}
+
+	/**
+	 * League position of a team: the first competition whose standings list
+	 * it (league tables before cups).
+	 *
+	 * @param int $team_id Team ID.
+	 * @return array{competition:int,row:array,rows:array}|null
+	 */
+	public static function team_standing( $team_id ) {
+		$team_id = (int) $team_id;
+		$found   = self::remember(
+			'standing|' . $team_id,
+			HOUR_IN_SECONDS,
+			static function () use ( $team_id ) {
+				foreach ( self::competitions( 100 ) as $competition_id ) {
+					$rows = self::standings( $competition_id );
+					foreach ( $rows as $row ) {
+						if ( (int) ( $row['team']['post_id'] ?? 0 ) === $team_id ) {
+							return array(
+								'competition' => (int) $competition_id,
+								'row'         => $row,
+							);
+						}
+					}
+				}
+				return array();
+			}
+		);
+		if ( ! $found ) {
+			return null;
+		}
+		$found['rows'] = self::standings( $found['competition'] );
+		return $found;
 	}
 
 	/**
@@ -372,6 +408,7 @@ final class Repository {
 				return self::query_matches(
 					array(
 						'competition' => $competition_id,
+						'status'      => 'upcoming' === $when ? array( 'scheduled', 'live', 'halftime' ) : array( 'finished' ),
 						'from'        => 'upcoming' === $when ? time() - 3 * HOUR_IN_SECONDS : null,
 						'to'          => 'past' === $when ? time() : null,
 						'order'       => 'upcoming' === $when ? 'ASC' : 'DESC',

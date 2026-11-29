@@ -74,6 +74,7 @@ final class Sitemaps {
 			Rewrites::day_url( 'tomorrow' ),
 			Rewrites::day_url( 'yesterday' ),
 			Big_Matches::url(),
+			Rewrites::live_url(),
 		);
 	}
 

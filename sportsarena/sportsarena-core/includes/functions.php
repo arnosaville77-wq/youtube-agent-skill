@@ -452,3 +452,12 @@ function sportsarena_text( $text ) {
 function sportsarena_language_links() {
 	return SportsArena\Core\Languages::links();
 }
+
+/**
+ * URL of the live matches page (/live/).
+ *
+ * @return string
+ */
+function sportsarena_live_url() {
+	return Rewrites::live_url();
+}
