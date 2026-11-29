@@ -206,7 +206,7 @@ function sportsarena_team_logo( $team_id, $size = 32 ) {
 			esc_url( $logo ),
 			$size,
 			esc_attr( $title ),
-			esc_attr( 'data:image/svg+xml,' . rawurlencode( sportsarena_team_badge_svg( $team_id, $title ) ) )
+			esc_attr( 'badge~data:image/svg+xml,' . rawurlencode( sportsarena_team_badge_svg( $team_id, $title ) ) )
 		);
 	}
 	if ( $team_id ) {
@@ -268,18 +268,24 @@ function sportsarena_competition_logo( $competition_id, $size = 24 ) {
 			)
 		);
 	}
-	$logo = sportsarena_provider_logo_url( $competition_id );
+	$code  = SportsArena\Core\Data\Countries::code( sportsarena_country_of( $competition_id ) );
+	$last  = $code ? 'flag~' . SPORTSARENA_CORE_URL . 'assets/flags/' . $code . '.png' : 'badge~data:image/svg+xml,' . rawurlencode( sportsarena_competition_badge_svg( $competition_id ) );
+	$logo  = sportsarena_provider_logo_url( $competition_id );
+	$extra = Options::get( 'allow_logos' ) ? SportsArena\Core\Data\Competition_Logos::for_post( $competition_id ) : '';
+	if ( '' === $logo && '' !== $extra ) {
+		$logo  = $extra;
+		$extra = '';
+	}
 	if ( $logo ) {
-		// The theme swaps in the country flag (or the globe for international
-		// competitions) if the emblem cannot be loaded.
-		$code     = SportsArena\Core\Data\Countries::code( sportsarena_country_of( $competition_id ) );
-		$fallback = $code ? SPORTSARENA_CORE_URL . 'assets/flags/' . $code . '.png' : 'data:image/svg+xml,' . rawurlencode( sportsarena_globe_svg() );
+		// If the emblem cannot be loaded the theme tries the next source: the
+		// catalogue emblem, then the country flag (or the competition badge).
+		$chain = array_filter( array( $extra && $extra !== $logo ? 'img~' . $extra : '', $last ) );
 		return sprintf(
 			'<img class="sa-logo sa-logo--comp" src="%1$s" width="%2$d" height="%2$d" alt="%3$s" loading="lazy" decoding="async" data-sa-fallback="%4$s">',
 			esc_url( $logo ),
 			$size,
 			esc_attr( $title ),
-			esc_attr( $fallback )
+			esc_attr( implode( '|', $chain ) )
 		);
 	}
 	$flag = sportsarena_flag( sportsarena_country_of( $competition_id ), $size );
@@ -288,8 +294,23 @@ function sportsarena_competition_logo( $competition_id, $size = 24 ) {
 	}
 	return str_replace(
 		'<svg ',
-		sprintf( '<svg class="sa-flag sa-flag--world" width="%1$d" height="%2$d" role="img" aria-label="%3$s" ', $size, (int) round( $size * 0.75 ), esc_attr( $title ) ),
-		sportsarena_globe_svg()
+		sprintf( '<svg class="sa-logo sa-logo--comp sa-logo--generic" width="%1$d" height="%1$d" role="img" aria-label="%2$s" ', $size, esc_attr( $title ) ),
+		sportsarena_competition_badge_svg( $competition_id )
+	);
+}
+
+/**
+ * Emblem for a competition with no logo at all (tennis tours, new cups):
+ * a coloured shield with a trophy, stable colour per competition.
+ *
+ * @param int $competition_id Competition ID.
+ * @return string Standalone SVG markup.
+ */
+function sportsarena_competition_badge_svg( $competition_id ) {
+	$hue = ( (int) $competition_id * 67 + 200 ) % 360;
+	return sprintf(
+		'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect x="1" y="1" width="30" height="30" rx="8" fill="hsl(%1$d,60%%,38%%)"/><path d="M10 7h12v3a6 6 0 0 1-12 0zM7 8h3v2a3 3 0 0 1-3-2zm18 0h-3v2a3 3 0 0 0 3-2zM14.5 15.5h3V20h-3zM11 21h10v3H11z" fill="#fff"/></svg>',
+		(int) $hue
 	);
 }
 

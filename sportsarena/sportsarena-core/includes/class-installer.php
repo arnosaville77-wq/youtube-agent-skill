@@ -71,6 +71,11 @@ final class Installer {
 			}
 			update_option( 'sportsarena_logos_on', 1, false );
 		}
+		if ( ! get_option( 'sportsarena_comp_logos' ) ) {
+			// Competitions created before the emblem catalogue get theirs.
+			Data\Competition_Logos::backfill();
+			update_option( 'sportsarena_comp_logos', 1, false );
+		}
 	}
 
 	/**

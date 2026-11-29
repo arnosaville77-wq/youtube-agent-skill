@@ -45,11 +45,23 @@
 	// neutral shield otherwise. Same size, no layout shift.
 	var shield = 'data:image/svg+xml,' + encodeURIComponent( '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path d="M16 1 3 6v9c0 8 5.6 13.6 13 16 7.4-2.4 13-8 13-16V6z" fill="#94a3b8"/></svg>' );
 	var logoFallback = function ( img ) {
-		var flag = img.getAttribute( 'data-sa-fallback' );
-		if ( flag ) {
-			img.removeAttribute( 'data-sa-fallback' );
-			img.classList.add( img.classList.contains( 'sa-logo--comp' ) ? 'sa-logo--flag' : 'sa-logo--generic' );
-			img.src = flag;
+		// data-sa-fallback: "kind~url|kind~url", tried in order (kind: img|flag|badge).
+		var list = ( img.getAttribute( 'data-sa-fallback' ) || '' ).split( '|' ).filter( Boolean );
+		if ( list.length ) {
+			var next = list.shift();
+			var cut = next.indexOf( '~' );
+			var kind = cut > -1 ? next.slice( 0, cut ) : 'flag';
+			if ( list.length ) {
+				img.setAttribute( 'data-sa-fallback', list.join( '|' ) );
+			} else {
+				img.removeAttribute( 'data-sa-fallback' );
+			}
+			if ( kind === 'flag' ) {
+				img.classList.add( 'sa-logo--flag' );
+			} else if ( kind === 'badge' ) {
+				img.classList.add( 'sa-logo--generic' );
+			}
+			img.src = cut > -1 ? next.slice( cut + 1 ) : next;
 		} else if ( img.src !== shield ) {
 			img.src = shield;
 		}

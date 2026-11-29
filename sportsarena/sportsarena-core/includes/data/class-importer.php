@@ -301,6 +301,10 @@ final class Importer {
 		if ( empty( $c['external_id'] ) || empty( $c['name'] ) ) {
 			return 0;
 		}
+		if ( empty( $c['logo'] ) ) {
+			// No emblem from the provider: use the built-in catalogue.
+			$c['logo'] = Competition_Logos::url( (string) $c['name'], (string) ( $c['country'] ?? '' ), (string) $sport );
+		}
 		$post_id = $this->find( Post_Types::COMPETITION, $c['external_id'] );
 		if ( $post_id ) {
 			if ( ! empty( $c['logo'] ) && '' === (string) get_post_meta( $post_id, '_sa_logo_url', true ) ) {
