@@ -204,8 +204,11 @@ function sportsarena_team_logo( $team_id, $size = 32 ) {
 	if ( $team_id ) {
 		$english    = (string) get_post_meta( $team_id, '_sa_name_en', true );
 		$individual = has_term( array( 'tennis', 'mma', 'formula-1' ), 'sport', $team_id );
-		$country    = SportsArena\Core\Data\Countries::code( $english ) ? $english : ( $individual ? sportsarena_country_of( $team_id ) : '' );
-		$flag       = $country ? sportsarena_flag( $country, $size ) : '';
+		$home       = sportsarena_country_of( $team_id );
+		// A national team is named after its country (a club such as Monaco is not: its country is France).
+		$national = SportsArena\Core\Data\Countries::code( $english ) && in_array( $home, array( '', 'World', $english ), true );
+		$country  = $national ? $english : ( $individual ? $home : '' );
+		$flag     = $country ? sportsarena_flag( $country, $size ) : '';
 	}
 	$crest = $team_id ? SportsArena\Core\Data\Club_Crests::for_team( $team_id ) : SportsArena\Core\Data\Club_Crests::url( '' );
 	$logo  = sportsarena_provider_logo_url( $team_id );
