@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: SportsArena Core 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sportsarena-core\n"
 "POT-Creation-Date: 2026-11-29T00:04:04+00:00\n"
-"PO-Revision-Date: 2026-12-05T21:20:55+00:00\n"
+"PO-Revision-Date: 2026-12-05T22:46:16+00:00\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: de_DE\n"
 "Language: de_DE\n"
@@ -659,7 +659,7 @@ msgstr "Lösung"
 msgid "ليست لديك صلاحية."
 msgstr "Du hast keine Berechtigung."
 
-#: includes/admin/class-logo-review.php:310
+#: includes/admin/class-logo-review.php:312
 msgid ""
 "أدخل مفتاح API-Football في «البيانات والمزامنة» أولاً: الشعارات الرسمية تأتي"
 " مع بيانات المزوّد."
@@ -668,15 +668,27 @@ msgstr ""
 "ein: Die offiziellen Wappen kommen mit den Daten des Anbieters."
 
 #. translators: %s: number of clubs.
-#: includes/admin/class-logo-review.php:313
+#: includes/admin/class-logo-review.php:315
 #, php-format
 msgid "حُضّرت الشعارات الرسمية لـ %s نادياً. راجعها أدناه ثم اعتمدها."
 msgstr ""
 "Offizielle Wappen für %s Vereine vorbereitet. Prüfe sie unten und gib sie "
 "dann frei."
 
+#. translators: %s: number of clubs.
+#: includes/admin/class-logo-review.php:318
+#, php-format
+msgid ""
+"حُضّرت الشعارات الرسمية لـ %s نادياً من الدليل المدمج. راجعها أدناه ثم "
+"اعتمدها. لإحضار شعارات بقية الأندية أدخل مفتاح API-Football ثم اضغط «تحضير "
+"الشعارات الرسمية» مرة أخرى."
+msgstr ""
+"Offizielle Wappen für %s Vereine aus der eingebauten Liste vorbereitet. "
+"Prüfe sie unten und gib sie frei. Für die übrigen Vereine gib einen API-"
+"Football-Schlüssel ein und klicke erneut auf „Offizielle Logos vorbereiten“."
+
 #. translators: %s: number of competitions.
-#: includes/admin/class-logo-review.php:316
+#: includes/admin/class-logo-review.php:321
 #, php-format
 msgid "حُضّرت الشعارات الرسمية لـ %s بطولة. راجعها أدناه ثم اعتمدها."
 msgstr ""
@@ -684,7 +696,7 @@ msgstr ""
 " dann frei."
 
 #. translators: %s: number of clubs.
-#: includes/admin/class-logo-review.php:319
+#: includes/admin/class-logo-review.php:324
 #, php-format
 msgid ""
 "حُضّرت الشعارات لـ %s نادياً، وتعذّر جلب بعض الدوريات (التفاصيل في السجل). "
@@ -694,64 +706,67 @@ msgstr ""
 "werden (Details im Protokoll). Versuche es später erneut."
 
 #. translators: %s: number of crests.
-#: includes/admin/class-logo-review.php:322
+#: includes/admin/class-logo-review.php:327
 #, php-format
 msgid "نُزّل %s شعاراً إلى موقعك."
 msgstr "%s Wappen auf deine Website heruntergeladen."
 
 #. translators: %s: number of crests.
-#: includes/admin/class-logo-review.php:325
+#: includes/admin/class-logo-review.php:330
 #, php-format
 msgid "اعتُمد %s شعاراً، وأصبح ظاهراً في الموقع."
 msgstr "%s Wappen freigegeben und jetzt auf der Website sichtbar."
 
 #. translators: %s: number of crests.
-#: includes/admin/class-logo-review.php:328
+#: includes/admin/class-logo-review.php:333
 #, php-format
 msgid "رُفض %s شعاراً، وتبقى هذه الأندية بشعار الموقع الخاص."
 msgstr ""
 "%s Wappen abgelehnt; diese Vereine behalten das eigene Wappen der Website."
 
 #. translators: %s: number of crests.
-#: includes/admin/class-logo-review.php:331
+#: includes/admin/class-logo-review.php:336
 #, php-format
 msgid "أُعيد %s شعاراً إلى قائمة الانتظار."
 msgstr "%s Wappen zurück in die Warteliste verschoben."
 
-#: includes/admin/class-logo-review.php:356
+#: includes/admin/class-logo-review.php:361
 msgid "بانتظار موافقتك"
 msgstr "Warten auf deine Freigabe"
 
-#: includes/admin/class-logo-review.php:357
+#: includes/admin/class-logo-review.php:362
 msgid "معتمدة (ظاهرة في الموقع)"
 msgstr "Freigegeben (auf der Website sichtbar)"
 
-#: includes/admin/class-logo-review.php:358
+#: includes/admin/class-logo-review.php:363
 msgid "مرفوضة"
 msgstr "Abgelehnt"
 
-#: includes/admin/class-logo-review.php:362
+#: includes/admin/class-logo-review.php:367
 msgid "الأندية"
 msgstr "Vereine"
 
-#: includes/admin/class-logo-review.php:363
+#: includes/admin/class-logo-review.php:368
 #: includes/admin/class-meta-boxes.php:203 includes/class-post-types.php:101
 msgid "البطولات"
 msgstr "Wettbewerbe"
 
-#: includes/admin/class-logo-review.php:381
+#: includes/admin/class-logo-review.php:386
 msgid "مراجعة الشعارات الرسمية"
 msgstr "Prüfung der offiziellen Logos"
 
-#: includes/admin/class-logo-review.php:390
+#: includes/admin/class-logo-review.php:395
 msgid ""
-"شعارات البطولات تأتي من الدليل المدمج في الإضافة فلا تحتاج مفتاحاً، وشعارات "
-"الأندية تحتاج مفتاح API-Football."
+"شعارات البطولات وأشهر الأندية (نحو 180 نادياً) تأتي من الدليل المدمج في "
+"الإضافة فلا تحتاج مفتاحاً. شعارات بقية الأندية تأتي مع بيانات API-Football "
+"بعد إدخال مفتاحه."
 msgstr ""
-"Wettbewerbslogos stammen aus dem im Plugin enthaltenen Katalog und brauchen "
-"keinen Schlüssel; Vereinswappen brauchen einen API-Football-Schlüssel."
+"Wettbewerbslogos und die Wappen der bekanntesten Vereine (etwa 180) stammen "
+"aus der eingebauten Liste und brauchen keinen Schlüssel. Die Wappen der "
+"übrigen Vereine kommen mit den API-Football-Daten, sobald der Schlüssel "
+"eingegeben ist."
 
-#: includes/admin/class-logo-review.php:391
+#: includes/admin/class-logo-review.php:396
 msgid ""
 "1) «تحضير الشعارات» يجلب كل أندية الدوريات التي تتابعها مع شعاراتها الرسمية "
 "من API-Football (طلب واحد لكل دوري) وينزّلها إلى موقعك. 2) راجعها هنا: "
@@ -765,7 +780,7 @@ msgstr ""
 "überall auf der Website. Nicht freigegebene bleiben verborgen, und der "
 "Verein behält das eigene Wappen der Website."
 
-#: includes/admin/class-logo-review.php:392
+#: includes/admin/class-logo-review.php:397
 msgid ""
 "شعارات الأندية علامات تجارية مملوكة لأصحابها. اعتمدها إذا كانت خطة المزوّد "
 "تسمح بعرضها، واحذف أي شعار إذا طلب صاحبه."
@@ -774,63 +789,64 @@ msgstr ""
 "Tarif die Anzeige erlaubt, und entferne ein Wappen, wenn der Inhaber es "
 "verlangt."
 
-#: includes/admin/class-logo-review.php:395
+#: includes/admin/class-logo-review.php:400
 msgid ""
-"لم يُدخل مفتاح API-Football بعد. أدخله في صفحة «البيانات والمزامنة» ثم عد "
-"إلى هنا."
+"لم يُدخل مفتاح API-Football بعد: سيُحضَّر الآن ما في الدليل المدمج فقط. "
+"لإحضار كل الأندية أدخل المفتاح في صفحة «البيانات والمزامنة» ثم عد إلى هنا."
 msgstr ""
-"Noch kein API-Football-Schlüssel. Gib ihn auf der Seite „Daten und "
-"Synchronisierung“ ein und komm dann hierher zurück."
+"Noch kein API-Football-Schlüssel: Jetzt werden nur die Vereine der "
+"eingebauten Liste vorbereitet. Für alle Vereine gib den Schlüssel unter "
+"„Daten und Synchronisierung“ ein und komm hierher zurück."
 
-#: includes/admin/class-logo-review.php:396
+#: includes/admin/class-logo-review.php:401
 msgid "فتح الإعدادات"
 msgstr "Einstellungen öffnen"
 
-#: includes/admin/class-logo-review.php:400
+#: includes/admin/class-logo-review.php:405
 msgid "خيار «عرض شعارات المزوّد» متوقف، فلن يظهر أي شعار معتمد حتى تفعّله."
 msgstr ""
 "Die Option „Logos des Anbieters anzeigen“ ist aus, daher erscheint kein "
 "freigegebenes Wappen, bis du sie aktivierst."
 
-#: includes/admin/class-logo-review.php:405
+#: includes/admin/class-logo-review.php:409
 msgid "تحضير الشعارات الرسمية"
 msgstr "Offizielle Wappen vorbereiten"
 
-#: includes/admin/class-logo-review.php:407
+#: includes/admin/class-logo-review.php:410
 msgid "تنزيل الدفعة التالية إلى الموقع"
 msgstr "Nächsten Stapel auf die Website laden"
 
-#: includes/admin/class-logo-review.php:420
+#: includes/admin/class-logo-review.php:423
 msgid "لا توجد شعارات بانتظار المراجعة. اضغط «تحضير الشعارات الرسمية» لجلبها."
 msgstr ""
 "Keine Wappen zur Prüfung. Klicke auf „Offizielle Wappen vorbereiten“, um sie"
 " zu holen."
 
-#: includes/admin/class-logo-review.php:420
+#: includes/admin/class-logo-review.php:423
 msgid "لا شيء هنا."
 msgstr "Hier ist nichts."
 
-#: includes/admin/class-logo-review.php:429
+#: includes/admin/class-logo-review.php:432
 msgid "اعتماد المحدد"
 msgstr "Auswahl freigeben"
 
-#: includes/admin/class-logo-review.php:432
+#: includes/admin/class-logo-review.php:435
 msgid "رفض المحدد"
 msgstr "Auswahl ablehnen"
 
-#: includes/admin/class-logo-review.php:435
+#: includes/admin/class-logo-review.php:438
 msgid "إعادة المحدد إلى الانتظار"
 msgstr "Auswahl zurück in die Warteliste"
 
-#: includes/admin/class-logo-review.php:437
+#: includes/admin/class-logo-review.php:440
 msgid "اعتماد كل الشعارات المنتظرة"
 msgstr "Alle wartenden Wappen freigeben"
 
-#: includes/admin/class-logo-review.php:448
+#: includes/admin/class-logo-review.php:451
 msgid "الشعار الرسمي"
 msgstr "Offizielles Wappen"
 
-#: includes/admin/class-logo-review.php:449
+#: includes/admin/class-logo-review.php:452
 msgid "شعار الموقع الحالي"
 msgstr "Aktuelles Wappen der Website"
 

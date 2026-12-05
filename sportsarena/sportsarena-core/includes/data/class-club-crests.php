@@ -404,6 +404,19 @@ final class Club_Crests {
 	}
 
 	/**
+	 * Catalogue name of a club: provider spellings ("Manchester Utd",
+	 * "Bayern München") are mapped to the catalogue entry.
+	 *
+	 * @param string $name English club name.
+	 * @return string
+	 */
+	public static function canonical( $name ) {
+		$name    = trim( (string) $name );
+		$aliases = self::aliases();
+		return $aliases[ $name ] ?? $name;
+	}
+
+	/**
 	 * File name of a club's crest.
 	 *
 	 * @param string $name English club name.

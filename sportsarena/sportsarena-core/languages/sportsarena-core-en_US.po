@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: SportsArena Core 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sportsarena-core\n"
 "POT-Creation-Date: 2026-11-29T00:04:04+00:00\n"
-"PO-Revision-Date: 2026-12-05T21:20:55+00:00\n"
+"PO-Revision-Date: 2026-12-05T22:46:16+00:00\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: en_US\n"
 "Language: en_US\n"
@@ -647,7 +647,7 @@ msgstr "How to fix"
 msgid "ليست لديك صلاحية."
 msgstr "You do not have permission."
 
-#: includes/admin/class-logo-review.php:310
+#: includes/admin/class-logo-review.php:312
 msgid ""
 "أدخل مفتاح API-Football في «البيانات والمزامنة» أولاً: الشعارات الرسمية تأتي"
 " مع بيانات المزوّد."
@@ -656,14 +656,26 @@ msgstr ""
 "come with the provider's data."
 
 #. translators: %s: number of clubs.
-#: includes/admin/class-logo-review.php:313
+#: includes/admin/class-logo-review.php:315
 #, php-format
 msgid "حُضّرت الشعارات الرسمية لـ %s نادياً. راجعها أدناه ثم اعتمدها."
 msgstr ""
 "Official crests prepared for %s clubs. Review them below, then approve them."
 
+#. translators: %s: number of clubs.
+#: includes/admin/class-logo-review.php:318
+#, php-format
+msgid ""
+"حُضّرت الشعارات الرسمية لـ %s نادياً من الدليل المدمج. راجعها أدناه ثم "
+"اعتمدها. لإحضار شعارات بقية الأندية أدخل مفتاح API-Football ثم اضغط «تحضير "
+"الشعارات الرسمية» مرة أخرى."
+msgstr ""
+"Official crests prepared for %s clubs from the built-in list. Review them "
+"below, then approve them. To get the crests of the other clubs, enter an "
+"API-Football key and click \"Prepare official logos\" again."
+
 #. translators: %s: number of competitions.
-#: includes/admin/class-logo-review.php:316
+#: includes/admin/class-logo-review.php:321
 #, php-format
 msgid "حُضّرت الشعارات الرسمية لـ %s بطولة. راجعها أدناه ثم اعتمدها."
 msgstr ""
@@ -671,7 +683,7 @@ msgstr ""
 "approve them."
 
 #. translators: %s: number of clubs.
-#: includes/admin/class-logo-review.php:319
+#: includes/admin/class-logo-review.php:324
 #, php-format
 msgid ""
 "حُضّرت الشعارات لـ %s نادياً، وتعذّر جلب بعض الدوريات (التفاصيل في السجل). "
@@ -681,63 +693,65 @@ msgstr ""
 "the log). Try again later."
 
 #. translators: %s: number of crests.
-#: includes/admin/class-logo-review.php:322
+#: includes/admin/class-logo-review.php:327
 #, php-format
 msgid "نُزّل %s شعاراً إلى موقعك."
 msgstr "%s crests downloaded to your site."
 
 #. translators: %s: number of crests.
-#: includes/admin/class-logo-review.php:325
+#: includes/admin/class-logo-review.php:330
 #, php-format
 msgid "اعتُمد %s شعاراً، وأصبح ظاهراً في الموقع."
 msgstr "%s crests approved and now shown on the site."
 
 #. translators: %s: number of crests.
-#: includes/admin/class-logo-review.php:328
+#: includes/admin/class-logo-review.php:333
 #, php-format
 msgid "رُفض %s شعاراً، وتبقى هذه الأندية بشعار الموقع الخاص."
 msgstr "%s crests rejected; these clubs keep the site's own crest."
 
 #. translators: %s: number of crests.
-#: includes/admin/class-logo-review.php:331
+#: includes/admin/class-logo-review.php:336
 #, php-format
 msgid "أُعيد %s شعاراً إلى قائمة الانتظار."
 msgstr "%s crests moved back to the waiting list."
 
-#: includes/admin/class-logo-review.php:356
+#: includes/admin/class-logo-review.php:361
 msgid "بانتظار موافقتك"
 msgstr "Awaiting your approval"
 
-#: includes/admin/class-logo-review.php:357
+#: includes/admin/class-logo-review.php:362
 msgid "معتمدة (ظاهرة في الموقع)"
 msgstr "Approved (shown on the site)"
 
-#: includes/admin/class-logo-review.php:358
+#: includes/admin/class-logo-review.php:363
 msgid "مرفوضة"
 msgstr "Rejected"
 
-#: includes/admin/class-logo-review.php:362
+#: includes/admin/class-logo-review.php:367
 msgid "الأندية"
 msgstr "Clubs"
 
-#: includes/admin/class-logo-review.php:363
+#: includes/admin/class-logo-review.php:368
 #: includes/admin/class-meta-boxes.php:203 includes/class-post-types.php:101
 msgid "البطولات"
 msgstr "Competitions"
 
-#: includes/admin/class-logo-review.php:381
+#: includes/admin/class-logo-review.php:386
 msgid "مراجعة الشعارات الرسمية"
 msgstr "Official logo review"
 
-#: includes/admin/class-logo-review.php:390
+#: includes/admin/class-logo-review.php:395
 msgid ""
-"شعارات البطولات تأتي من الدليل المدمج في الإضافة فلا تحتاج مفتاحاً، وشعارات "
-"الأندية تحتاج مفتاح API-Football."
+"شعارات البطولات وأشهر الأندية (نحو 180 نادياً) تأتي من الدليل المدمج في "
+"الإضافة فلا تحتاج مفتاحاً. شعارات بقية الأندية تأتي مع بيانات API-Football "
+"بعد إدخال مفتاحه."
 msgstr ""
-"Competition emblems come from the catalogue built into the plugin, so they "
-"need no key; club crests need an API-Football key."
+"Competition emblems and the crests of the best-known clubs (about 180) come "
+"from the list built into the plugin, so they need no key. The other clubs' "
+"crests come with the API-Football data once its key is entered."
 
-#: includes/admin/class-logo-review.php:391
+#: includes/admin/class-logo-review.php:396
 msgid ""
 "1) «تحضير الشعارات» يجلب كل أندية الدوريات التي تتابعها مع شعاراتها الرسمية "
 "من API-Football (طلب واحد لكل دوري) وينزّلها إلى موقعك. 2) راجعها هنا: "
@@ -751,7 +765,7 @@ msgstr ""
 "the site. Anything you do not approve stays hidden, and the club keeps the "
 "site's own crest."
 
-#: includes/admin/class-logo-review.php:392
+#: includes/admin/class-logo-review.php:397
 msgid ""
 "شعارات الأندية علامات تجارية مملوكة لأصحابها. اعتمدها إذا كانت خطة المزوّد "
 "تسمح بعرضها، واحذف أي شعار إذا طلب صاحبه."
@@ -759,62 +773,63 @@ msgstr ""
 "Club crests are trademarks of their owners. Approve them if your provider "
 "plan allows displaying them, and remove any crest if its owner asks."
 
-#: includes/admin/class-logo-review.php:395
+#: includes/admin/class-logo-review.php:400
 msgid ""
-"لم يُدخل مفتاح API-Football بعد. أدخله في صفحة «البيانات والمزامنة» ثم عد "
-"إلى هنا."
+"لم يُدخل مفتاح API-Football بعد: سيُحضَّر الآن ما في الدليل المدمج فقط. "
+"لإحضار كل الأندية أدخل المفتاح في صفحة «البيانات والمزامنة» ثم عد إلى هنا."
 msgstr ""
-"No API-Football key yet. Enter it on the \"Data & sync\" page, then come "
-"back here."
+"No API-Football key yet: only the clubs in the built-in list will be "
+"prepared now. To get every club, enter the key on the \"Data & sync\" page "
+"and come back here."
 
-#: includes/admin/class-logo-review.php:396
+#: includes/admin/class-logo-review.php:401
 msgid "فتح الإعدادات"
 msgstr "Open settings"
 
-#: includes/admin/class-logo-review.php:400
+#: includes/admin/class-logo-review.php:405
 msgid "خيار «عرض شعارات المزوّد» متوقف، فلن يظهر أي شعار معتمد حتى تفعّله."
 msgstr ""
 "The \"Show provider logos\" option is off, so no approved crest will appear "
 "until you turn it on."
 
-#: includes/admin/class-logo-review.php:405
+#: includes/admin/class-logo-review.php:409
 msgid "تحضير الشعارات الرسمية"
 msgstr "Prepare official crests"
 
-#: includes/admin/class-logo-review.php:407
+#: includes/admin/class-logo-review.php:410
 msgid "تنزيل الدفعة التالية إلى الموقع"
 msgstr "Download the next batch to the site"
 
-#: includes/admin/class-logo-review.php:420
+#: includes/admin/class-logo-review.php:423
 msgid "لا توجد شعارات بانتظار المراجعة. اضغط «تحضير الشعارات الرسمية» لجلبها."
 msgstr ""
 "No crests awaiting review. Click \"Prepare official crests\" to fetch them."
 
-#: includes/admin/class-logo-review.php:420
+#: includes/admin/class-logo-review.php:423
 msgid "لا شيء هنا."
 msgstr "Nothing here."
 
-#: includes/admin/class-logo-review.php:429
+#: includes/admin/class-logo-review.php:432
 msgid "اعتماد المحدد"
 msgstr "Approve selected"
 
-#: includes/admin/class-logo-review.php:432
+#: includes/admin/class-logo-review.php:435
 msgid "رفض المحدد"
 msgstr "Reject selected"
 
-#: includes/admin/class-logo-review.php:435
+#: includes/admin/class-logo-review.php:438
 msgid "إعادة المحدد إلى الانتظار"
 msgstr "Move selected back to waiting"
 
-#: includes/admin/class-logo-review.php:437
+#: includes/admin/class-logo-review.php:440
 msgid "اعتماد كل الشعارات المنتظرة"
 msgstr "Approve all waiting crests"
 
-#: includes/admin/class-logo-review.php:448
+#: includes/admin/class-logo-review.php:451
 msgid "الشعار الرسمي"
 msgstr "Official crest"
 
-#: includes/admin/class-logo-review.php:449
+#: includes/admin/class-logo-review.php:452
 msgid "شعار الموقع الحالي"
 msgstr "Site's current crest"
 

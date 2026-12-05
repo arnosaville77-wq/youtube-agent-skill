@@ -118,6 +118,7 @@ final class Logo_Review {
 		$this->verify( 'sportsarena_logos_prepare' );
 		$kind = self::posted_kind();
 		\SportsArena\Core\Data\Competition_Logos::backfill();
+		$builtin  = \SportsArena\Core\Data\Club_Logos::backfill();
 		$provider = Provider_Registry::get( 'api-football' );
 		if ( ! $provider || ! $provider->is_configured() || ! method_exists( $provider, 'get_teams' ) ) {
 			if ( Logo_Cache::enabled() ) {
@@ -126,7 +127,8 @@ final class Logo_Review {
 			if ( 'competitions' === $kind ) {
 				$this->back( 'pending', 'prepared_comps', self::query( 'pending', 1, 1, $kind )['total'], $kind );
 			}
-			$this->back( 'pending', 'no_key' );
+			Logger::info( 'logos', sprintf( 'Prepared official crests of %d clubs from the built-in list.', $builtin ) );
+			$this->back( 'pending', 'prepared_builtin', self::query( 'pending', 1, 1, $kind )['total'], $kind );
 		}
 		$importer = new Importer( $provider->get_id() );
 		$clubs    = 0;
@@ -311,6 +313,9 @@ final class Logo_Review {
 			case 'prepared':
 				/* translators: %s: number of clubs. */
 				return array( 'success', sprintf( __( 'حُضّرت الشعارات الرسمية لـ %s نادياً. راجعها أدناه ثم اعتمدها.', 'sportsarena-core' ), number_format_i18n( $count ) ) );
+			case 'prepared_builtin':
+				/* translators: %s: number of clubs. */
+				return array( 'success', sprintf( __( 'حُضّرت الشعارات الرسمية لـ %s نادياً من الدليل المدمج. راجعها أدناه ثم اعتمدها. لإحضار شعارات بقية الأندية أدخل مفتاح API-Football ثم اضغط «تحضير الشعارات الرسمية» مرة أخرى.', 'sportsarena-core' ), number_format_i18n( $count ) ) );
 			case 'prepared_comps':
 				/* translators: %s: number of competitions. */
 				return array( 'success', sprintf( __( 'حُضّرت الشعارات الرسمية لـ %s بطولة. راجعها أدناه ثم اعتمدها.', 'sportsarena-core' ), number_format_i18n( $count ) ) );
@@ -387,12 +392,12 @@ final class Logo_Review {
 			<?php if ( $text ) : ?>
 				<div class="notice notice-<?php echo esc_attr( $class ); ?> is-dismissible"><p><?php echo esc_html( $text ); ?></p></div>
 			<?php endif; ?>
-			<p><?php esc_html_e( 'شعارات البطولات تأتي من الدليل المدمج في الإضافة فلا تحتاج مفتاحاً، وشعارات الأندية تحتاج مفتاح API-Football.', 'sportsarena-core' ); ?></p>
+			<p><?php esc_html_e( 'شعارات البطولات وأشهر الأندية (نحو 180 نادياً) تأتي من الدليل المدمج في الإضافة فلا تحتاج مفتاحاً. شعارات بقية الأندية تأتي مع بيانات API-Football بعد إدخال مفتاحه.', 'sportsarena-core' ); ?></p>
 			<p><?php esc_html_e( '1) «تحضير الشعارات» يجلب كل أندية الدوريات التي تتابعها مع شعاراتها الرسمية من API-Football (طلب واحد لكل دوري) وينزّلها إلى موقعك. 2) راجعها هنا: الشعار الرسمي بجانب شعار الموقع الحالي. 3) اعتمد ما تريد، فيظهر في كل أماكن الموقع. ما لم تعتمده لا يظهر، ويبقى النادي بشعار الموقع الخاص.', 'sportsarena-core' ); ?></p>
 			<p class="description"><?php esc_html_e( 'شعارات الأندية علامات تجارية مملوكة لأصحابها. اعتمدها إذا كانت خطة المزوّد تسمح بعرضها، واحذف أي شعار إذا طلب صاحبه.', 'sportsarena-core' ); ?></p>
 			<?php if ( ! $has_key && 'teams' === $kind ) : ?>
 				<div class="notice notice-warning inline"><p>
-					<?php esc_html_e( 'لم يُدخل مفتاح API-Football بعد. أدخله في صفحة «البيانات والمزامنة» ثم عد إلى هنا.', 'sportsarena-core' ); ?>
+					<?php esc_html_e( 'لم يُدخل مفتاح API-Football بعد: سيُحضَّر الآن ما في الدليل المدمج فقط. لإحضار كل الأندية أدخل المفتاح في صفحة «البيانات والمزامنة» ثم عد إلى هنا.', 'sportsarena-core' ); ?>
 					<a href="<?php echo esc_url( admin_url( 'admin.php?page=sportsarena' ) ); ?>"><?php esc_html_e( 'فتح الإعدادات', 'sportsarena-core' ); ?></a>
 				</p></div>
 			<?php endif; ?>
@@ -401,9 +406,7 @@ final class Logo_Review {
 			<?php endif; ?>
 			<p>
 				<?php
-				if ( $has_key || 'competitions' === $kind ) {
-					$button( 'sportsarena_logos_prepare', __( 'تحضير الشعارات الرسمية', 'sportsarena-core' ), 'primary' );
-				}
+				$button( 'sportsarena_logos_prepare', __( 'تحضير الشعارات الرسمية', 'sportsarena-core' ), 'primary' );
 				$button( 'sportsarena_logos_download', __( 'تنزيل الدفعة التالية إلى الموقع', 'sportsarena-core' ) );
 				?>
 			</p>
