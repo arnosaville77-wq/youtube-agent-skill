@@ -178,7 +178,9 @@ function sportsarena_provider_logo_url( $post_id ) {
  * 2. The provider logo, only when "allow_logos" is enabled (the data plan
  *    licenses them), served from the local cache when available.
  * 3. The country flag for national teams and individual athletes (tennis, MMA...).
- * 4. A generic shield with the team's initial.
+ * 4. The club's own crest built by the site (SportsArena\Core\Data\Club_Crests),
+ *    which is always available and is also the fallback when a provider
+ *    logo cannot be loaded.
  *
  * @param int $team_id Team ID.
  * @param int $size    Pixel size.
@@ -198,48 +200,34 @@ function sportsarena_team_logo( $team_id, $size = 32 ) {
 			)
 		);
 	}
-	$logo = sportsarena_provider_logo_url( $team_id );
-	if ( $logo ) {
-		// If the crest cannot be loaded, the theme swaps in the coloured badge.
-		return sprintf(
-			'<img class="sa-logo" src="%1$s" width="%2$d" height="%2$d" alt="%3$s" loading="lazy" decoding="async" data-sa-fallback="%4$s">',
-			esc_url( $logo ),
-			$size,
-			esc_attr( $title ),
-			esc_attr( 'badge~data:image/svg+xml,' . rawurlencode( sportsarena_team_badge_svg( $team_id, $title ) ) )
-		);
-	}
+	$flag = '';
 	if ( $team_id ) {
 		$english    = (string) get_post_meta( $team_id, '_sa_name_en', true );
 		$individual = has_term( array( 'tennis', 'mma', 'formula-1' ), 'sport', $team_id );
 		$country    = SportsArena\Core\Data\Countries::code( $english ) ? $english : ( $individual ? sportsarena_country_of( $team_id ) : '' );
 		$flag       = $country ? sportsarena_flag( $country, $size ) : '';
-		if ( $flag ) {
-			return str_replace( 'class="sa-flag"', 'class="sa-logo sa-logo--flag"', $flag );
-		}
 	}
-	return str_replace(
-		'<svg ',
-		sprintf( '<svg class="sa-logo sa-logo--generic" width="%1$d" height="%1$d" role="img" aria-label="%2$s" ', $size, esc_attr( $title ) ),
-		sportsarena_team_badge_svg( $team_id, $title )
-	);
-}
-
-/**
- * Coloured shield with the team's initial (stable colour per team), used
- * when a team has no crest or its crest cannot be loaded.
- *
- * @param int    $team_id Team ID.
- * @param string $title   Team name.
- * @return string Standalone SVG markup.
- */
-function sportsarena_team_badge_svg( $team_id, $title ) {
-	$initial = '' !== $title ? mb_substr( $title, 0, 1 ) : '?';
-	$hue     = $team_id ? ( (int) $team_id * 47 ) % 360 : 210;
+	$crest = $team_id ? SportsArena\Core\Data\Club_Crests::for_team( $team_id ) : SportsArena\Core\Data\Club_Crests::url( '' );
+	$logo  = sportsarena_provider_logo_url( $team_id );
+	if ( $logo ) {
+		// If the provider crest cannot be loaded, the theme swaps in the club's own crest.
+		$code = $flag ? SportsArena\Core\Data\Countries::code( $country ) : '';
+		return sprintf(
+			'<img class="sa-logo" src="%1$s" width="%2$d" height="%2$d" alt="%3$s" loading="lazy" decoding="async" data-sa-fallback="%4$s">',
+			esc_url( $logo ),
+			$size,
+			esc_attr( $title ),
+			esc_attr( $code ? 'flag~' . SPORTSARENA_CORE_URL . 'assets/flags/' . $code . '.png' : 'img~' . $crest )
+		);
+	}
+	if ( $flag ) {
+		return str_replace( 'class="sa-flag"', 'class="sa-logo sa-logo--flag"', $flag );
+	}
 	return sprintf(
-		'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path d="M16 1 3 6v9c0 8 5.6 13.6 13 16 7.4-2.4 13-8 13-16V6z" fill="hsl(%1$d,55%%,42%%)"/><path d="M16 1 3 6v9c0 8 5.6 13.6 13 16V1z" fill="#000" fill-opacity=".12"/><text x="16" y="21" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="Cairo,Tahoma,sans-serif">%2$s</text></svg>',
-		(int) $hue,
-		esc_html( $initial )
+		'<img class="sa-logo sa-logo--crest" src="%1$s" width="%2$d" height="%2$d" alt="%3$s" loading="lazy" decoding="async">',
+		esc_url( $crest, array( 'http', 'https', 'data' ) ),
+		$size,
+		esc_attr( $title )
 	);
 }
 

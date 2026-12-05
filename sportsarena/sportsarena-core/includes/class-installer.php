@@ -76,6 +76,44 @@ final class Installer {
 			Data\Competition_Logos::backfill();
 			update_option( 'sportsarena_comp_logos', 1, false );
 		}
+		if ( ! get_option( 'sportsarena_club_crests' ) ) {
+			// Demo clubs used to point at an unlicensed crest library whose
+			// images do not always load; they now use the site's own crests.
+			self::drop_external_demo_logos();
+			update_option( 'sportsarena_club_crests', 1, false );
+		}
+	}
+
+	/**
+	 * Remove logo URLs of the old demo crest library from teams and
+	 * competitions (and their cached copies).
+	 *
+	 * @return void
+	 */
+	private static function drop_external_demo_logos() {
+		$ids = get_posts(
+			array(
+				'post_type'        => array( 'team', 'competition' ),
+				'post_status'      => 'any',
+				'posts_per_page'   => -1,
+				'fields'           => 'ids',
+				'no_found_rows'    => true,
+				'suppress_filters' => true,
+				'sa_all_languages' => true,
+				'meta_query'       => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- One-time migration.
+					array(
+						'key'     => '_sa_logo_url',
+						'value'   => 'football-logos.cc',
+						'compare' => 'LIKE',
+					),
+				),
+			)
+		);
+		foreach ( $ids as $id ) {
+			delete_post_meta( $id, '_sa_logo_url' );
+			delete_post_meta( $id, '_sa_logo_local' );
+		}
+		Data\Competition_Logos::backfill();
 	}
 
 	/**

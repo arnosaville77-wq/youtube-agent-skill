@@ -19,6 +19,7 @@ defined( 'ABSPATH' ) || exit;
  *     wp sportsarena seed
  *     wp sportsarena sync daily
  *     wp sportsarena pages
+ *     wp sportsarena crests
  */
 final class Cli {
 
@@ -30,6 +31,16 @@ final class Cli {
 	public function seed() {
 		$count = Seeder::seed();
 		\WP_CLI::success( sprintf( 'Demo data created (%d matches).', $count ) );
+	}
+
+	/**
+	 * Build the club crest files (assets/crests/*.svg) from the catalogue.
+	 *
+	 * @return void
+	 */
+	public function crests() {
+		$count = Data\Club_Crests::build();
+		\WP_CLI::success( sprintf( 'Built %d club crests.', $count ) );
 	}
 
 	/**
