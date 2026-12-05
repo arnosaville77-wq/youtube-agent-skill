@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: SportsArena Core 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sportsarena-core\n"
 "POT-Creation-Date: 2026-11-29T00:04:04+00:00\n"
-"PO-Revision-Date: 2026-12-05T21:00:57+00:00\n"
+"PO-Revision-Date: 2026-12-05T21:20:55+00:00\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: tr_TR\n"
 "Language: tr_TR\n"
@@ -653,7 +653,7 @@ msgstr "Nasıl düzeltilir"
 msgid "ليست لديك صلاحية."
 msgstr "Yetkiniz yok."
 
-#: includes/admin/class-logo-review.php:255
+#: includes/admin/class-logo-review.php:310
 msgid ""
 "أدخل مفتاح API-Football في «البيانات والمزامنة» أولاً: الشعارات الرسمية تأتي"
 " مع بيانات المزوّد."
@@ -662,13 +662,19 @@ msgstr ""
 "resmî armalar sağlayıcının verileriyle gelir."
 
 #. translators: %s: number of clubs.
-#: includes/admin/class-logo-review.php:258
+#: includes/admin/class-logo-review.php:313
 #, php-format
 msgid "حُضّرت الشعارات الرسمية لـ %s نادياً. راجعها أدناه ثم اعتمدها."
 msgstr "%s kulübün resmî arması hazırlandı. Aşağıda inceleyip onaylayın."
 
+#. translators: %s: number of competitions.
+#: includes/admin/class-logo-review.php:316
+#, php-format
+msgid "حُضّرت الشعارات الرسمية لـ %s بطولة. راجعها أدناه ثم اعتمدها."
+msgstr "%s turnuvanın resmî logosu hazırlandı. Aşağıda inceleyip onaylayın."
+
 #. translators: %s: number of clubs.
-#: includes/admin/class-logo-review.php:261
+#: includes/admin/class-logo-review.php:319
 #, php-format
 msgid ""
 "حُضّرت الشعارات لـ %s نادياً، وتعذّر جلب بعض الدوريات (التفاصيل في السجل). "
@@ -678,46 +684,63 @@ msgstr ""
 "Daha sonra tekrar deneyin."
 
 #. translators: %s: number of crests.
-#: includes/admin/class-logo-review.php:264
+#: includes/admin/class-logo-review.php:322
 #, php-format
 msgid "نُزّل %s شعاراً إلى موقعك."
 msgstr "%s arma sitenize indirildi."
 
 #. translators: %s: number of crests.
-#: includes/admin/class-logo-review.php:267
+#: includes/admin/class-logo-review.php:325
 #, php-format
 msgid "اعتُمد %s شعاراً، وأصبح ظاهراً في الموقع."
 msgstr "%s arma onaylandı ve artık sitede görünüyor."
 
 #. translators: %s: number of crests.
-#: includes/admin/class-logo-review.php:270
+#: includes/admin/class-logo-review.php:328
 #, php-format
 msgid "رُفض %s شعاراً، وتبقى هذه الأندية بشعار الموقع الخاص."
 msgstr "%s arma reddedildi; bu kulüpler sitenin kendi armasını korur."
 
 #. translators: %s: number of crests.
-#: includes/admin/class-logo-review.php:273
+#: includes/admin/class-logo-review.php:331
 #, php-format
 msgid "أُعيد %s شعاراً إلى قائمة الانتظار."
 msgstr "%s arma bekleme listesine geri alındı."
 
-#: includes/admin/class-logo-review.php:297
+#: includes/admin/class-logo-review.php:356
 msgid "بانتظار موافقتك"
 msgstr "Onayınızı bekliyor"
 
-#: includes/admin/class-logo-review.php:298
+#: includes/admin/class-logo-review.php:357
 msgid "معتمدة (ظاهرة في الموقع)"
 msgstr "Onaylı (sitede görünüyor)"
 
-#: includes/admin/class-logo-review.php:299
+#: includes/admin/class-logo-review.php:358
 msgid "مرفوضة"
 msgstr "Reddedildi"
 
-#: includes/admin/class-logo-review.php:316
-msgid "مراجعة شعارات الأندية الرسمية"
-msgstr "Resmî kulüp armalarının incelenmesi"
+#: includes/admin/class-logo-review.php:362
+msgid "الأندية"
+msgstr "Kulüpler"
 
-#: includes/admin/class-logo-review.php:320
+#: includes/admin/class-logo-review.php:363
+#: includes/admin/class-meta-boxes.php:203 includes/class-post-types.php:101
+msgid "البطولات"
+msgstr "Turnuvalar"
+
+#: includes/admin/class-logo-review.php:381
+msgid "مراجعة الشعارات الرسمية"
+msgstr "Resmî logoların incelenmesi"
+
+#: includes/admin/class-logo-review.php:390
+msgid ""
+"شعارات البطولات تأتي من الدليل المدمج في الإضافة فلا تحتاج مفتاحاً، وشعارات "
+"الأندية تحتاج مفتاح API-Football."
+msgstr ""
+"Turnuva logoları eklentideki yerleşik katalogdan gelir ve anahtar "
+"gerektirmez; kulüp armaları için API-Football anahtarı gerekir."
+
+#: includes/admin/class-logo-review.php:391
 msgid ""
 "1) «تحضير الشعارات» يجلب كل أندية الدوريات التي تتابعها مع شعاراتها الرسمية "
 "من API-Football (طلب واحد لكل دوري) وينزّلها إلى موقعك. 2) راجعها هنا: "
@@ -730,7 +753,7 @@ msgstr ""
 "3) İstediklerinizi onaylayın, sitenin her yerinde görünsünler. "
 "Onaylamadıklarınız gizli kalır ve kulüp sitenin kendi armasını korur."
 
-#: includes/admin/class-logo-review.php:321
+#: includes/admin/class-logo-review.php:392
 msgid ""
 "شعارات الأندية علامات تجارية مملوكة لأصحابها. اعتمدها إذا كانت خطة المزوّد "
 "تسمح بعرضها، واحذف أي شعار إذا طلب صاحبه."
@@ -738,7 +761,7 @@ msgstr ""
 "Kulüp armaları sahiplerinin ticari markalarıdır. Sağlayıcı planınız "
 "göstermeye izin veriyorsa onaylayın ve sahibi isterse armayı kaldırın."
 
-#: includes/admin/class-logo-review.php:324
+#: includes/admin/class-logo-review.php:395
 msgid ""
 "لم يُدخل مفتاح API-Football بعد. أدخله في صفحة «البيانات والمزامنة» ثم عد "
 "إلى هنا."
@@ -746,55 +769,55 @@ msgstr ""
 "Henüz API-Football anahtarı yok. \"Veri ve senkronizasyon\" sayfasına girin,"
 " sonra buraya dönün."
 
-#: includes/admin/class-logo-review.php:325
+#: includes/admin/class-logo-review.php:396
 msgid "فتح الإعدادات"
 msgstr "Ayarları aç"
 
-#: includes/admin/class-logo-review.php:329
+#: includes/admin/class-logo-review.php:400
 msgid "خيار «عرض شعارات المزوّد» متوقف، فلن يظهر أي شعار معتمد حتى تفعّله."
 msgstr ""
 "\"Sağlayıcı logolarını göster\" seçeneği kapalı; açana kadar onaylı hiçbir "
 "arma görünmez."
 
-#: includes/admin/class-logo-review.php:334
+#: includes/admin/class-logo-review.php:405
 msgid "تحضير الشعارات الرسمية"
 msgstr "Resmî armaları hazırla"
 
-#: includes/admin/class-logo-review.php:336
+#: includes/admin/class-logo-review.php:407
 msgid "تنزيل الدفعة التالية إلى الموقع"
 msgstr "Sonraki grubu siteye indir"
 
-#: includes/admin/class-logo-review.php:349
+#: includes/admin/class-logo-review.php:420
 msgid "لا توجد شعارات بانتظار المراجعة. اضغط «تحضير الشعارات الرسمية» لجلبها."
 msgstr ""
 "İnceleme bekleyen arma yok. Almak için \"Resmî armaları hazırla\"ya "
 "tıklayın."
 
-#: includes/admin/class-logo-review.php:349
+#: includes/admin/class-logo-review.php:420
 msgid "لا شيء هنا."
 msgstr "Burada bir şey yok."
 
-#: includes/admin/class-logo-review.php:357
+#: includes/admin/class-logo-review.php:429
 msgid "اعتماد المحدد"
 msgstr "Seçilenleri onayla"
 
-#: includes/admin/class-logo-review.php:360
+#: includes/admin/class-logo-review.php:432
 msgid "رفض المحدد"
 msgstr "Seçilenleri reddet"
 
-#: includes/admin/class-logo-review.php:363
+#: includes/admin/class-logo-review.php:435
 msgid "إعادة المحدد إلى الانتظار"
 msgstr "Seçilenleri beklemeye al"
 
-#: includes/admin/class-logo-review.php:365
+#: includes/admin/class-logo-review.php:437
 msgid "اعتماد كل الشعارات المنتظرة"
 msgstr "Bekleyen tüm armaları onayla"
 
-#: includes/admin/class-logo-review.php:376
+#: includes/admin/class-logo-review.php:448
 msgid "الشعار الرسمي"
 msgstr "Resmî arma"
 
-#: includes/admin/class-logo-review.php:377
+#: includes/admin/class-logo-review.php:449
 msgid "شعار الموقع الحالي"
 msgstr "Sitenin mevcut arması"
 
@@ -978,10 +1001,6 @@ msgstr "Sağlayıcıyla senkronizasyonda otomatik olarak değiştirilir."
 #: includes/admin/class-meta-boxes.php:202 includes/class-post-types.php:83
 msgid "الفرق"
 msgstr "Takımlar"
-
-#: includes/admin/class-meta-boxes.php:203 includes/class-post-types.php:101
-msgid "البطولات"
-msgstr "Turnuvalar"
 
 #: includes/admin/class-meta-boxes.php:223
 msgid ""
@@ -1246,17 +1265,19 @@ msgstr ""
 " göstermeye izin veriyorsa açın. Ülke bayrakları her zaman gösterilir."
 
 #: includes/admin/class-settings.php:372
-msgid "اعتماد شعارات الأندية قبل ظهورها"
-msgstr "Kulüp armalarını görünmeden önce onayla"
+msgid "اعتماد الشعارات الرسمية قبل ظهورها"
+msgstr "Resmî logoları görünmeden önce onayla"
 
 #: includes/admin/class-settings.php:372
 msgid ""
-"الشعارات الرسمية للأندية تُحضَّر أولاً ولا تظهر في الموقع حتى توافق عليها من"
-" صفحة «مراجعة الشعارات». حتى ذلك يظهر شعار الموقع الخاص بالنادي."
+"شعارات الأندية والبطولات الرسمية تُحضَّر أولاً ولا تظهر في الموقع حتى توافق "
+"عليها من صفحة «مراجعة الشعارات». حتى ذلك يظهر شعار الموقع الخاص بالنادي، "
+"وعلم الدولة للبطولة."
 msgstr ""
-"Resmî kulüp armaları önce hazırlanır ve \"Arma incelemesi\" sayfasında "
-"onaylayana kadar sitede görünmez. O zamana kadar sitenin kulüp için kendi "
-"arması gösterilir."
+"Resmî kulüp armaları ve turnuva logoları önce hazırlanır ve \"Logo "
+"incelemesi\" sayfasında onaylayana kadar gizli kalır. O zamana kadar "
+"kulüpler sitenin kendi armasını, turnuvalar ise ülkelerinin bayrağını "
+"gösterir."
 
 #: includes/admin/class-settings.php:373
 msgid "حفظ الشعارات على موقعك"

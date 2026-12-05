@@ -55,14 +55,14 @@ final class Logo_Review {
 
 	/**
 	 * Whether the provider crest of a post may be shown on the site.
-	 * Competitions are not reviewed; clubs need approval when the review
+	 * Club crests and competition emblems need approval when the review
 	 * setting is on.
 	 *
 	 * @param int $post_id Team or competition ID.
 	 * @return bool
 	 */
 	public static function approved( $post_id ) {
-		if ( ! Options::get( 'review_logos' ) || Post_Types::TEAM !== get_post_type( $post_id ) ) {
+		if ( ! Options::get( 'review_logos' ) || ! in_array( get_post_type( $post_id ), array( Post_Types::TEAM, Post_Types::COMPETITION ), true ) ) {
 			return true;
 		}
 		return '1' === (string) get_post_meta( $post_id, self::META, true );
@@ -87,13 +87,15 @@ final class Logo_Review {
 	 * @param string $status Status tab.
 	 * @param string $notice Message code.
 	 * @param int    $count  Number for the message.
+	 * @param string $kind   teams|competitions.
 	 * @return never
 	 */
-	private function back( $status, $notice, $count = 0 ) {
+	private function back( $status, $notice, $count = 0, $kind = 'teams' ) {
 		wp_safe_redirect(
 			add_query_arg(
 				array(
 					'page'      => self::PAGE,
+					'kind'      => 'competitions' === $kind ? 'competitions' : 'teams',
 					'status'    => $status,
 					'sa_notice' => $notice,
 					'sa_count'  => (int) $count,
@@ -105,16 +107,25 @@ final class Logo_Review {
 	}
 
 	/**
-	 * Prepare: fetch every club of the followed leagues with its official
-	 * crest (one API request per league), then download a first batch of
-	 * crest images to the site.
+	 * Prepare: give every competition its official emblem (built-in
+	 * catalogue, no API request), fetch every club of the followed leagues
+	 * with its official crest (one API request per league, needs the
+	 * API-Football key), then download a first batch of images to the site.
 	 *
 	 * @return void
 	 */
 	public function prepare() {
 		$this->verify( 'sportsarena_logos_prepare' );
+		$kind = self::posted_kind();
+		\SportsArena\Core\Data\Competition_Logos::backfill();
 		$provider = Provider_Registry::get( 'api-football' );
 		if ( ! $provider || ! $provider->is_configured() || ! method_exists( $provider, 'get_teams' ) ) {
+			if ( Logo_Cache::enabled() ) {
+				Logo_Cache::run( 40 );
+			}
+			if ( 'competitions' === $kind ) {
+				$this->back( 'pending', 'prepared_comps', self::query( 'pending', 1, 1, $kind )['total'], $kind );
+			}
 			$this->back( 'pending', 'no_key' );
 		}
 		$importer = new Importer( $provider->get_id() );
@@ -133,6 +144,9 @@ final class Logo_Review {
 		if ( Logo_Cache::enabled() ) {
 			Logo_Cache::run( 40 );
 		}
+		if ( 'competitions' === $kind ) {
+			$this->back( 'pending', 'prepared_comps', self::query( 'pending', 1, 1, $kind )['total'], $kind );
+		}
 		$this->back( 'pending', $failed ? 'prepared_partly' : 'prepared', $clubs );
 	}
 
@@ -144,7 +158,7 @@ final class Logo_Review {
 	public function download() {
 		$this->verify( 'sportsarena_logos_download' );
 		$done = Logo_Cache::enabled() ? Logo_Cache::run( 60 ) : 0;
-		$this->back( 'pending', 'downloaded', $done );
+		$this->back( 'pending', 'downloaded', $done, self::posted_kind() );
 	}
 
 	/**
@@ -159,14 +173,15 @@ final class Logo_Review {
 		$status   = isset( $_POST['status'] ) ? sanitize_key( wp_unslash( $_POST['status'] ) ) : 'pending';
 		$ids      = isset( $_POST['ids'] ) ? array_map( 'absint', (array) wp_unslash( $_POST['ids'] ) ) : array();
 		// phpcs:enable WordPress.Security.NonceVerification.Missing
+		$kind = self::posted_kind();
 		if ( 'approve_all' === $decision ) {
-			$ids      = self::query( 'pending', -1 )['ids'];
+			$ids      = self::query( 'pending', -1, 1, $kind )['ids'];
 			$decision = 'approve';
 		}
 		$value = 'approve' === $decision ? '1' : ( 'reject' === $decision ? '0' : '' );
 		$count = 0;
 		foreach ( array_filter( $ids ) as $id ) {
-			if ( Post_Types::TEAM !== get_post_type( $id ) ) {
+			if ( self::post_type( $kind ) !== get_post_type( $id ) ) {
 				continue;
 			}
 			if ( '' === $value ) {
@@ -177,18 +192,40 @@ final class Logo_Review {
 			++$count;
 		}
 		Repository::bump_version();
-		$this->back( in_array( $status, array( 'pending', 'approved', 'rejected' ), true ) ? $status : 'pending', 'decided_' . ( '' === $value ? 'reset' : $decision ), $count );
+		$this->back( in_array( $status, array( 'pending', 'approved', 'rejected' ), true ) ? $status : 'pending', 'decided_' . ( '' === $value ? 'reset' : $decision ), $count, $kind );
 	}
 
 	/**
-	 * Clubs with an official crest in a review state.
+	 * List type sent with a form: clubs or competitions.
+	 *
+	 * @return string teams|competitions.
+	 */
+	private static function posted_kind() {
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Checked by the caller's verify().
+		$kind = isset( $_POST['kind'] ) ? sanitize_key( wp_unslash( $_POST['kind'] ) ) : '';
+		return 'competitions' === $kind ? 'competitions' : 'teams';
+	}
+
+	/**
+	 * Post type of a review list.
+	 *
+	 * @param string $kind teams|competitions.
+	 * @return string
+	 */
+	private static function post_type( $kind ) {
+		return 'competitions' === $kind ? Post_Types::COMPETITION : Post_Types::TEAM;
+	}
+
+	/**
+	 * Clubs or competitions with an official logo in a review state.
 	 *
 	 * @param string $status pending|approved|rejected.
 	 * @param int    $limit  Per page (-1 for all).
 	 * @param int    $page   Page number.
+	 * @param string $kind   teams|competitions.
 	 * @return array{ids:int[],total:int}
 	 */
-	private static function query( $status, $limit = self::PER_PAGE, $page = 1 ) {
+	private static function query( $status, $limit = self::PER_PAGE, $page = 1, $kind = 'teams' ) {
 		$meta = array(
 			array(
 				'key'     => '_sa_logo_url',
@@ -209,7 +246,7 @@ final class Logo_Review {
 		}
 		$query = new \WP_Query(
 			array(
-				'post_type'        => Post_Types::TEAM,
+				'post_type'        => self::post_type( $kind ),
 				'post_status'      => 'publish',
 				'posts_per_page'   => $limit,
 				'paged'            => max( 1, (int) $page ),
@@ -243,6 +280,24 @@ final class Logo_Review {
 	}
 
 	/**
+	 * The site's own image for a club (its crest) or a competition (its
+	 * country flag, or the trophy badge for international events).
+	 *
+	 * @param int $post_id Team or competition ID.
+	 * @return string
+	 */
+	private static function own_url( $post_id ) {
+		if ( Post_Types::TEAM === get_post_type( $post_id ) ) {
+			return Club_Crests::for_team( $post_id );
+		}
+		$code = \SportsArena\Core\Data\Countries::code( sportsarena_country_of( $post_id ) );
+		if ( $code && file_exists( SPORTSARENA_CORE_DIR . 'assets/flags/' . $code . '.png' ) ) {
+			return SPORTSARENA_CORE_URL . 'assets/flags/' . $code . '.png';
+		}
+		return 'data:image/svg+xml,' . rawurlencode( sportsarena_competition_badge_svg( $post_id ) );
+	}
+
+	/**
 	 * Result message.
 	 *
 	 * @param string $code  Message code.
@@ -256,6 +311,9 @@ final class Logo_Review {
 			case 'prepared':
 				/* translators: %s: number of clubs. */
 				return array( 'success', sprintf( __( 'حُضّرت الشعارات الرسمية لـ %s نادياً. راجعها أدناه ثم اعتمدها.', 'sportsarena-core' ), number_format_i18n( $count ) ) );
+			case 'prepared_comps':
+				/* translators: %s: number of competitions. */
+				return array( 'success', sprintf( __( 'حُضّرت الشعارات الرسمية لـ %s بطولة. راجعها أدناه ثم اعتمدها.', 'sportsarena-core' ), number_format_i18n( $count ) ) );
 			case 'prepared_partly':
 				/* translators: %s: number of clubs. */
 				return array( 'warning', sprintf( __( 'حُضّرت الشعارات لـ %s نادياً، وتعذّر جلب بعض الدوريات (التفاصيل في السجل). أعد المحاولة لاحقاً.', 'sportsarena-core' ), number_format_i18n( $count ) ) );
@@ -289,6 +347,7 @@ final class Logo_Review {
 		$paged  = isset( $_GET['paged'] ) ? max( 1, absint( $_GET['paged'] ) ) : 1;
 		$code   = isset( $_GET['sa_notice'] ) ? sanitize_key( wp_unslash( $_GET['sa_notice'] ) ) : '';
 		$count  = isset( $_GET['sa_count'] ) ? absint( $_GET['sa_count'] ) : 0;
+		$kind   = isset( $_GET['kind'] ) && 'competitions' === sanitize_key( wp_unslash( $_GET['kind'] ) ) ? 'competitions' : 'teams';
 		// phpcs:enable WordPress.Security.NonceVerification.Recommended
 		if ( ! in_array( $status, array( 'pending', 'approved', 'rejected' ), true ) ) {
 			$status = 'pending';
@@ -298,14 +357,20 @@ final class Logo_Review {
 			'approved' => __( 'معتمدة (ظاهرة في الموقع)', 'sportsarena-core' ),
 			'rejected' => __( 'مرفوضة', 'sportsarena-core' ),
 		);
-		$list                 = self::query( $status, self::PER_PAGE, $paged );
+		$list                 = self::query( $status, self::PER_PAGE, $paged, $kind );
+		$kinds                = array(
+			'teams'        => __( 'الأندية', 'sportsarena-core' ),
+			'competitions' => __( 'البطولات', 'sportsarena-core' ),
+		);
+		$base                 = add_query_arg( 'kind', $kind, admin_url( 'admin.php?page=' . self::PAGE ) );
 		$provider             = Provider_Registry::get( 'api-football' );
 		$has_key              = $provider && $provider->is_configured();
 		list( $class, $text ) = self::notice( $code, $count );
-		$button               = static function ( $action, $label, $type = 'secondary' ) {
+		$button               = static function ( $action, $label, $type = 'secondary' ) use ( $kind ) {
 			?>
 			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="display:inline-block;margin-inline-end:8px">
 				<input type="hidden" name="action" value="<?php echo esc_attr( $action ); ?>">
+				<input type="hidden" name="kind" value="<?php echo esc_attr( $kind ); ?>">
 				<?php wp_nonce_field( $action ); ?>
 				<?php submit_button( $label, $type, 'submit', false ); ?>
 			</form>
@@ -313,13 +378,19 @@ final class Logo_Review {
 		};
 		?>
 		<div class="wrap sa-admin sa-logo-review">
-			<h1><?php esc_html_e( 'مراجعة شعارات الأندية الرسمية', 'sportsarena-core' ); ?></h1>
+			<h1><?php esc_html_e( 'مراجعة الشعارات الرسمية', 'sportsarena-core' ); ?></h1>
+			<p>
+				<?php foreach ( $kinds as $key => $label ) : ?>
+					<a class="button<?php echo $key === $kind ? ' button-primary' : ''; ?>" href="<?php echo esc_url( add_query_arg( 'kind', $key, admin_url( 'admin.php?page=' . self::PAGE ) ) ); ?>"><?php echo esc_html( $label ); ?></a>
+				<?php endforeach; ?>
+			</p>
 			<?php if ( $text ) : ?>
 				<div class="notice notice-<?php echo esc_attr( $class ); ?> is-dismissible"><p><?php echo esc_html( $text ); ?></p></div>
 			<?php endif; ?>
+			<p><?php esc_html_e( 'شعارات البطولات تأتي من الدليل المدمج في الإضافة فلا تحتاج مفتاحاً، وشعارات الأندية تحتاج مفتاح API-Football.', 'sportsarena-core' ); ?></p>
 			<p><?php esc_html_e( '1) «تحضير الشعارات» يجلب كل أندية الدوريات التي تتابعها مع شعاراتها الرسمية من API-Football (طلب واحد لكل دوري) وينزّلها إلى موقعك. 2) راجعها هنا: الشعار الرسمي بجانب شعار الموقع الحالي. 3) اعتمد ما تريد، فيظهر في كل أماكن الموقع. ما لم تعتمده لا يظهر، ويبقى النادي بشعار الموقع الخاص.', 'sportsarena-core' ); ?></p>
 			<p class="description"><?php esc_html_e( 'شعارات الأندية علامات تجارية مملوكة لأصحابها. اعتمدها إذا كانت خطة المزوّد تسمح بعرضها، واحذف أي شعار إذا طلب صاحبه.', 'sportsarena-core' ); ?></p>
-			<?php if ( ! $has_key ) : ?>
+			<?php if ( ! $has_key && 'teams' === $kind ) : ?>
 				<div class="notice notice-warning inline"><p>
 					<?php esc_html_e( 'لم يُدخل مفتاح API-Football بعد. أدخله في صفحة «البيانات والمزامنة» ثم عد إلى هنا.', 'sportsarena-core' ); ?>
 					<a href="<?php echo esc_url( admin_url( 'admin.php?page=sportsarena' ) ); ?>"><?php esc_html_e( 'فتح الإعدادات', 'sportsarena-core' ); ?></a>
@@ -330,7 +401,7 @@ final class Logo_Review {
 			<?php endif; ?>
 			<p>
 				<?php
-				if ( $has_key ) {
+				if ( $has_key || 'competitions' === $kind ) {
 					$button( 'sportsarena_logos_prepare', __( 'تحضير الشعارات الرسمية', 'sportsarena-core' ), 'primary' );
 				}
 				$button( 'sportsarena_logos_download', __( 'تنزيل الدفعة التالية إلى الموقع', 'sportsarena-core' ) );
@@ -339,8 +410,8 @@ final class Logo_Review {
 
 			<h2 class="nav-tab-wrapper">
 				<?php foreach ( $tabs as $key => $label ) : ?>
-					<a class="nav-tab<?php echo $key === $status ? ' nav-tab-active' : ''; ?>" href="<?php echo esc_url( add_query_arg( 'status', $key, admin_url( 'admin.php?page=' . self::PAGE ) ) ); ?>">
-						<?php echo esc_html( $label ); ?> (<?php echo esc_html( number_format_i18n( self::query( $key, 1 )['total'] ) ); ?>)
+					<a class="nav-tab<?php echo $key === $status ? ' nav-tab-active' : ''; ?>" href="<?php echo esc_url( add_query_arg( 'status', $key, $base ) ); ?>">
+						<?php echo esc_html( $label ); ?> (<?php echo esc_html( number_format_i18n( self::query( $key, 1, 1, $kind )['total'] ) ); ?>)
 					</a>
 				<?php endforeach; ?>
 			</h2>
@@ -351,6 +422,7 @@ final class Logo_Review {
 				<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 					<input type="hidden" name="action" value="sportsarena_logos_decide">
 					<input type="hidden" name="status" value="<?php echo esc_attr( $status ); ?>">
+					<input type="hidden" name="kind" value="<?php echo esc_attr( $kind ); ?>">
 					<?php wp_nonce_field( 'sportsarena_logos_decide' ); ?>
 					<p>
 						<?php if ( 'approved' !== $status ) : ?>
@@ -374,7 +446,7 @@ final class Logo_Review {
 							<label style="display:block;background:#fff;border:1px solid #dcdcde;border-radius:8px;padding:10px;text-align:center;cursor:pointer">
 								<span style="display:flex;justify-content:center;align-items:center;gap:12px;height:72px">
 									<img src="<?php echo esc_url( self::official_url( $team_id ) ); ?>" width="64" height="64" alt="" loading="lazy" style="object-fit:contain" title="<?php esc_attr_e( 'الشعار الرسمي', 'sportsarena-core' ); ?>">
-									<img src="<?php echo esc_url( Club_Crests::for_team( $team_id ), array( 'http', 'https', 'data' ) ); ?>" width="32" height="32" alt="" loading="lazy" style="opacity:.7" title="<?php esc_attr_e( 'شعار الموقع الحالي', 'sportsarena-core' ); ?>">
+									<img src="<?php echo esc_url( self::own_url( $team_id ), array( 'http', 'https', 'data' ) ); ?>" width="32" height="32" alt="" loading="lazy" style="opacity:.7" title="<?php esc_attr_e( 'شعار الموقع الحالي', 'sportsarena-core' ); ?>">
 								</span>
 								<input type="checkbox" name="ids[]" value="<?php echo esc_attr( (string) $team_id ); ?>">
 								<strong><?php echo esc_html( $name ); ?></strong>
@@ -392,7 +464,14 @@ final class Logo_Review {
 					echo wp_kses_post(
 						paginate_links(
 							array(
-								'base'    => add_query_arg( 'paged', '%#%' ),
+								'base'    => add_query_arg(
+									array(
+										'paged'  => '%#%',
+										'kind'   => $kind,
+										'status' => $status,
+									),
+									admin_url( 'admin.php?page=' . self::PAGE )
+								),
 								'format'  => '',
 								'current' => $paged,
 								'total'   => $pages,

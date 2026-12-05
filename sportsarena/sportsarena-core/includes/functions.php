@@ -266,7 +266,7 @@ function sportsarena_competition_logo( $competition_id, $size = 24 ) {
 	$code  = SportsArena\Core\Data\Countries::code( sportsarena_country_of( $competition_id ) );
 	$last  = $code ? 'flag~' . SPORTSARENA_CORE_URL . 'assets/flags/' . $code . '.png' : 'badge~data:image/svg+xml,' . rawurlencode( sportsarena_competition_badge_svg( $competition_id ) );
 	$logo  = sportsarena_provider_logo_url( $competition_id );
-	$extra = Options::get( 'allow_logos' ) ? SportsArena\Core\Data\Competition_Logos::for_post( $competition_id ) : '';
+	$extra = Options::get( 'allow_logos' ) && SportsArena\Core\Admin\Logo_Review::approved( $competition_id ) ? SportsArena\Core\Data\Competition_Logos::for_post( $competition_id ) : '';
 	if ( '' === $logo && '' !== $extra ) {
 		$logo  = $extra;
 		$extra = '';

@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-05T21:00:57+00:00\n"
+"POT-Creation-Date: 2026-12-05T21:20:55+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: sportsarena-core\n"
@@ -574,119 +574,139 @@ msgstr ""
 msgid "ليست لديك صلاحية."
 msgstr ""
 
-#: includes/admin/class-logo-review.php:255
+#: includes/admin/class-logo-review.php:310
 msgid "أدخل مفتاح API-Football في «البيانات والمزامنة» أولاً: الشعارات الرسمية تأتي مع بيانات المزوّد."
 msgstr ""
 
 #. translators: %s: number of clubs.
-#: includes/admin/class-logo-review.php:258
+#: includes/admin/class-logo-review.php:313
 #, php-format
 msgid "حُضّرت الشعارات الرسمية لـ %s نادياً. راجعها أدناه ثم اعتمدها."
 msgstr ""
 
+#. translators: %s: number of competitions.
+#: includes/admin/class-logo-review.php:316
+#, php-format
+msgid "حُضّرت الشعارات الرسمية لـ %s بطولة. راجعها أدناه ثم اعتمدها."
+msgstr ""
+
 #. translators: %s: number of clubs.
-#: includes/admin/class-logo-review.php:261
+#: includes/admin/class-logo-review.php:319
 #, php-format
 msgid "حُضّرت الشعارات لـ %s نادياً، وتعذّر جلب بعض الدوريات (التفاصيل في السجل). أعد المحاولة لاحقاً."
 msgstr ""
 
 #. translators: %s: number of crests.
-#: includes/admin/class-logo-review.php:264
+#: includes/admin/class-logo-review.php:322
 #, php-format
 msgid "نُزّل %s شعاراً إلى موقعك."
 msgstr ""
 
 #. translators: %s: number of crests.
-#: includes/admin/class-logo-review.php:267
+#: includes/admin/class-logo-review.php:325
 #, php-format
 msgid "اعتُمد %s شعاراً، وأصبح ظاهراً في الموقع."
 msgstr ""
 
 #. translators: %s: number of crests.
-#: includes/admin/class-logo-review.php:270
+#: includes/admin/class-logo-review.php:328
 #, php-format
 msgid "رُفض %s شعاراً، وتبقى هذه الأندية بشعار الموقع الخاص."
 msgstr ""
 
 #. translators: %s: number of crests.
-#: includes/admin/class-logo-review.php:273
+#: includes/admin/class-logo-review.php:331
 #, php-format
 msgid "أُعيد %s شعاراً إلى قائمة الانتظار."
 msgstr ""
 
-#: includes/admin/class-logo-review.php:297
+#: includes/admin/class-logo-review.php:356
 msgid "بانتظار موافقتك"
 msgstr ""
 
-#: includes/admin/class-logo-review.php:298
+#: includes/admin/class-logo-review.php:357
 msgid "معتمدة (ظاهرة في الموقع)"
 msgstr ""
 
-#: includes/admin/class-logo-review.php:299
+#: includes/admin/class-logo-review.php:358
 msgid "مرفوضة"
 msgstr ""
 
-#: includes/admin/class-logo-review.php:316
-msgid "مراجعة شعارات الأندية الرسمية"
-msgstr ""
-
-#: includes/admin/class-logo-review.php:320
-msgid "1) «تحضير الشعارات» يجلب كل أندية الدوريات التي تتابعها مع شعاراتها الرسمية من API-Football (طلب واحد لكل دوري) وينزّلها إلى موقعك. 2) راجعها هنا: الشعار الرسمي بجانب شعار الموقع الحالي. 3) اعتمد ما تريد، فيظهر في كل أماكن الموقع. ما لم تعتمده لا يظهر، ويبقى النادي بشعار الموقع الخاص."
-msgstr ""
-
-#: includes/admin/class-logo-review.php:321
-msgid "شعارات الأندية علامات تجارية مملوكة لأصحابها. اعتمدها إذا كانت خطة المزوّد تسمح بعرضها، واحذف أي شعار إذا طلب صاحبه."
-msgstr ""
-
-#: includes/admin/class-logo-review.php:324
-msgid "لم يُدخل مفتاح API-Football بعد. أدخله في صفحة «البيانات والمزامنة» ثم عد إلى هنا."
-msgstr ""
-
-#: includes/admin/class-logo-review.php:325
-msgid "فتح الإعدادات"
-msgstr ""
-
-#: includes/admin/class-logo-review.php:329
-msgid "خيار «عرض شعارات المزوّد» متوقف، فلن يظهر أي شعار معتمد حتى تفعّله."
-msgstr ""
-
-#: includes/admin/class-logo-review.php:334
-msgid "تحضير الشعارات الرسمية"
-msgstr ""
-
-#: includes/admin/class-logo-review.php:336
-msgid "تنزيل الدفعة التالية إلى الموقع"
-msgstr ""
-
-#: includes/admin/class-logo-review.php:349
-msgid "لا توجد شعارات بانتظار المراجعة. اضغط «تحضير الشعارات الرسمية» لجلبها."
-msgstr ""
-
-#: includes/admin/class-logo-review.php:349
-msgid "لا شيء هنا."
-msgstr ""
-
-#: includes/admin/class-logo-review.php:357
-msgid "اعتماد المحدد"
-msgstr ""
-
-#: includes/admin/class-logo-review.php:360
-msgid "رفض المحدد"
+#: includes/admin/class-logo-review.php:362
+msgid "الأندية"
 msgstr ""
 
 #: includes/admin/class-logo-review.php:363
+#: includes/admin/class-meta-boxes.php:203
+#: includes/class-post-types.php:101
+msgid "البطولات"
+msgstr ""
+
+#: includes/admin/class-logo-review.php:381
+msgid "مراجعة الشعارات الرسمية"
+msgstr ""
+
+#: includes/admin/class-logo-review.php:390
+msgid "شعارات البطولات تأتي من الدليل المدمج في الإضافة فلا تحتاج مفتاحاً، وشعارات الأندية تحتاج مفتاح API-Football."
+msgstr ""
+
+#: includes/admin/class-logo-review.php:391
+msgid "1) «تحضير الشعارات» يجلب كل أندية الدوريات التي تتابعها مع شعاراتها الرسمية من API-Football (طلب واحد لكل دوري) وينزّلها إلى موقعك. 2) راجعها هنا: الشعار الرسمي بجانب شعار الموقع الحالي. 3) اعتمد ما تريد، فيظهر في كل أماكن الموقع. ما لم تعتمده لا يظهر، ويبقى النادي بشعار الموقع الخاص."
+msgstr ""
+
+#: includes/admin/class-logo-review.php:392
+msgid "شعارات الأندية علامات تجارية مملوكة لأصحابها. اعتمدها إذا كانت خطة المزوّد تسمح بعرضها، واحذف أي شعار إذا طلب صاحبه."
+msgstr ""
+
+#: includes/admin/class-logo-review.php:395
+msgid "لم يُدخل مفتاح API-Football بعد. أدخله في صفحة «البيانات والمزامنة» ثم عد إلى هنا."
+msgstr ""
+
+#: includes/admin/class-logo-review.php:396
+msgid "فتح الإعدادات"
+msgstr ""
+
+#: includes/admin/class-logo-review.php:400
+msgid "خيار «عرض شعارات المزوّد» متوقف، فلن يظهر أي شعار معتمد حتى تفعّله."
+msgstr ""
+
+#: includes/admin/class-logo-review.php:405
+msgid "تحضير الشعارات الرسمية"
+msgstr ""
+
+#: includes/admin/class-logo-review.php:407
+msgid "تنزيل الدفعة التالية إلى الموقع"
+msgstr ""
+
+#: includes/admin/class-logo-review.php:420
+msgid "لا توجد شعارات بانتظار المراجعة. اضغط «تحضير الشعارات الرسمية» لجلبها."
+msgstr ""
+
+#: includes/admin/class-logo-review.php:420
+msgid "لا شيء هنا."
+msgstr ""
+
+#: includes/admin/class-logo-review.php:429
+msgid "اعتماد المحدد"
+msgstr ""
+
+#: includes/admin/class-logo-review.php:432
+msgid "رفض المحدد"
+msgstr ""
+
+#: includes/admin/class-logo-review.php:435
 msgid "إعادة المحدد إلى الانتظار"
 msgstr ""
 
-#: includes/admin/class-logo-review.php:365
+#: includes/admin/class-logo-review.php:437
 msgid "اعتماد كل الشعارات المنتظرة"
 msgstr ""
 
-#: includes/admin/class-logo-review.php:376
+#: includes/admin/class-logo-review.php:448
 msgid "الشعار الرسمي"
 msgstr ""
 
-#: includes/admin/class-logo-review.php:377
+#: includes/admin/class-logo-review.php:449
 msgid "شعار الموقع الحالي"
 msgstr ""
 
@@ -856,11 +876,6 @@ msgstr ""
 #: includes/admin/class-meta-boxes.php:202
 #: includes/class-post-types.php:83
 msgid "الفرق"
-msgstr ""
-
-#: includes/admin/class-meta-boxes.php:203
-#: includes/class-post-types.php:101
-msgid "البطولات"
 msgstr ""
 
 #: includes/admin/class-meta-boxes.php:223
@@ -1069,11 +1084,11 @@ msgid "شعارات الأندية والبطولات من المزوّد في �
 msgstr ""
 
 #: includes/admin/class-settings.php:372
-msgid "اعتماد شعارات الأندية قبل ظهورها"
+msgid "اعتماد الشعارات الرسمية قبل ظهورها"
 msgstr ""
 
 #: includes/admin/class-settings.php:372
-msgid "الشعارات الرسمية للأندية تُحضَّر أولاً ولا تظهر في الموقع حتى توافق عليها من صفحة «مراجعة الشعارات». حتى ذلك يظهر شعار الموقع الخاص بالنادي."
+msgid "شعارات الأندية والبطولات الرسمية تُحضَّر أولاً ولا تظهر في الموقع حتى توافق عليها من صفحة «مراجعة الشعارات». حتى ذلك يظهر شعار الموقع الخاص بالنادي، وعلم الدولة للبطولة."
 msgstr ""
 
 #: includes/admin/class-settings.php:373
