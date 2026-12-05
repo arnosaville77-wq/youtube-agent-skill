@@ -45,6 +45,7 @@ final class Settings {
 		add_submenu_page( self::SLUG, __( 'البيانات والمزامنة', 'sportsarena-core' ), __( 'البيانات والمزامنة', 'sportsarena-core' ), 'manage_options', self::SLUG, array( $this, 'page_general' ) );
 		add_submenu_page( self::SLUG, __( 'الإعلانات', 'sportsarena-core' ), __( 'الإعلانات', 'sportsarena-core' ), 'manage_options', self::SLUG . '-ads', array( $this, 'page_ads' ) );
 		add_submenu_page( self::SLUG, __( 'الموافقة على الكوكيز', 'sportsarena-core' ), __( 'الموافقة على الكوكيز', 'sportsarena-core' ), 'manage_options', self::SLUG . '-consent', array( $this, 'page_consent' ) );
+		add_submenu_page( self::SLUG, __( 'مراجعة الشعارات', 'sportsarena-core' ), __( 'مراجعة الشعارات', 'sportsarena-core' ), 'manage_options', Logo_Review::PAGE, array( new Logo_Review(), 'page' ) );
 		add_submenu_page( self::SLUG, __( 'السجل', 'sportsarena-core' ), __( 'السجل', 'sportsarena-core' ), 'manage_options', self::SLUG . '-log', array( $this, 'page_log' ) );
 		add_submenu_page( self::SLUG, __( 'الأدوات', 'sportsarena-core' ), __( 'الأدوات', 'sportsarena-core' ), 'manage_options', self::SLUG . '-tools', array( $this, 'page_tools' ) );
 	}
@@ -150,11 +151,11 @@ final class Settings {
 			}
 		}
 		$out['android_sha256'] = implode( "\n", array_unique( $prints ) );
-		$clubs                  = array_filter( array_map( 'sanitize_text_field', preg_split( '/\r\n|\r|\n/', (string) ( $input['big_clubs'] ?? '' ) ) ) );
-		$out['big_clubs']       = implode( "\n", array_unique( $clubs ) );
-		$languages              = array_map( 'sanitize_key', (array) ( $input['languages'] ?? array() ) );
-		$out['languages']       = array_values( array_intersect( array_keys( Languages::supported() ), $languages ) );
-		$names                  = array();
+		$clubs                 = array_filter( array_map( 'sanitize_text_field', preg_split( '/\r\n|\r|\n/', (string) ( $input['big_clubs'] ?? '' ) ) ) );
+		$out['big_clubs']      = implode( "\n", array_unique( $clubs ) );
+		$languages             = array_map( 'sanitize_key', (array) ( $input['languages'] ?? array() ) );
+		$out['languages']      = array_values( array_intersect( array_keys( Languages::supported() ), $languages ) );
+		$names                 = array();
 		foreach ( preg_split( '/\r\n|\r|\n/', (string) ( $input['site_names'] ?? '' ) ) as $line ) {
 			$parts = array_map( 'trim', explode( '=', $line, 2 ) );
 			if ( 2 === count( $parts ) && isset( Languages::supported()[ $parts[0] ] ) && '' !== $parts[1] ) {
@@ -163,7 +164,7 @@ final class Settings {
 			}
 		}
 		$out['site_names'] = implode( "\n", $names );
-		foreach ( array( 'sync_enabled', 'allow_logos', 'cache_logos', 'news_sitemap', 'delete_on_uninstall' ) as $flag ) {
+		foreach ( array( 'sync_enabled', 'allow_logos', 'cache_logos', 'review_logos', 'news_sitemap', 'delete_on_uninstall' ) as $flag ) {
 			$out[ $flag ] = empty( $input[ $flag ] ) ? 0 : 1;
 		}
 		Provider_Registry::reset();
@@ -368,6 +369,7 @@ final class Settings {
 				<table class="form-table" role="presentation">
 					<?php
 					$this->row( $n, 'allow_logos', __( 'عرض شعارات المزوّد', 'sportsarena-core' ), $o['allow_logos'], __( 'شعارات الأندية والبطولات من المزوّد في كل أماكنها (المباريات، الترتيب، الفرق، البطولات). الشعارات علامات تجارية لأصحابها: فعّلها إذا كانت خطة المزوّد تسمح بعرضها. أعلام الدول تظهر دائماً.', 'sportsarena-core' ), 'checkbox' );
+					$this->row( $n, 'review_logos', __( 'اعتماد شعارات الأندية قبل ظهورها', 'sportsarena-core' ), $o['review_logos'], __( 'الشعارات الرسمية للأندية تُحضَّر أولاً ولا تظهر في الموقع حتى توافق عليها من صفحة «مراجعة الشعارات». حتى ذلك يظهر شعار الموقع الخاص بالنادي.', 'sportsarena-core' ), 'checkbox' );
 					$this->row( $n, 'cache_logos', __( 'حفظ الشعارات على موقعك', 'sportsarena-core' ), $o['cache_logos'], __( 'تنزيل شعارات المزوّد إلى مجلد الرفع (128px، WebP) بدفعات كل ساعة بدلاً من تحميلها من خادم المزوّد. أسرع وأكثر استقراراً.', 'sportsarena-core' ), 'checkbox' );
 					$this->row( $n, 'news_sitemap', __( 'Google News Sitemap', 'sportsarena-core' ), $o['news_sitemap'], __( 'إنشاء /news-sitemap.xml لأخبار آخر 48 ساعة.', 'sportsarena-core' ), 'checkbox' );
 					?>

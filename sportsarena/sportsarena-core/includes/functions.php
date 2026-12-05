@@ -164,6 +164,10 @@ function sportsarena_provider_logo_url( $post_id ) {
 	if ( ! $post_id || ! Options::get( 'allow_logos' ) ) {
 		return '';
 	}
+	if ( ! SportsArena\Core\Admin\Logo_Review::approved( $post_id ) ) {
+		// Club crest not approved yet: the site's own crest is shown meanwhile.
+		return '';
+	}
 	$local = (string) get_post_meta( $post_id, '_sa_logo_local', true );
 	if ( '' !== $local ) {
 		$uploads = wp_upload_dir( null, false );

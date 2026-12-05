@@ -72,6 +72,7 @@ final class Plugin {
 			( new Admin\Settings() )->register_hooks();
 			( new Admin\Meta_Boxes() )->register_hooks();
 			( new Admin\Tools() )->register_hooks();
+			( new Admin\Logo_Review() )->register_hooks();
 			( new Admin\Adsense_Check() )->register_hooks();
 			( new Admin\Setup_Checklist() )->register_hooks();
 		}

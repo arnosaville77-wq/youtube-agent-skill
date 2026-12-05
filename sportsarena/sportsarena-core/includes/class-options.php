@@ -40,6 +40,7 @@ final class Options {
 			'live_interval'          => 60,
 			'allow_logos'            => 1,
 			'cache_logos'            => 1,
+			'review_logos'           => 1,
 			'time_display'           => 'gmt',
 			'big_clubs'              => '',
 			'languages'              => array( 'en', 'fr' ),

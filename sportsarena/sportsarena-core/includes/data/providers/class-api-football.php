@@ -311,6 +311,41 @@ class Api_Football implements Provider {
 	}
 
 	/**
+	 * Every club of a league season, with its official crest URL.
+	 *
+	 * @param string $league_id League id.
+	 * @param string $season    Season year.
+	 * @return array<int,array{external_id:string,name:string,logo:string,country:string}>|\WP_Error
+	 */
+	public function get_teams( $league_id, $season ) {
+		$items = $this->request(
+			'teams',
+			array(
+				'league' => $league_id,
+				'season' => $season,
+			),
+			DAY_IN_SECONDS
+		);
+		if ( is_wp_error( $items ) ) {
+			return $items;
+		}
+		$teams = array();
+		foreach ( $items as $item ) {
+			$team = (array) ( $item['team'] ?? array() );
+			if ( empty( $team['id'] ) || empty( $team['name'] ) ) {
+				continue;
+			}
+			$teams[] = array(
+				'external_id' => (string) $team['id'],
+				'name'        => (string) $team['name'],
+				'logo'        => (string) ( $team['logo'] ?? '' ),
+				'country'     => (string) ( $team['country'] ?? '' ),
+			);
+		}
+		return $teams;
+	}
+
+	/**
 	 * Current season of a league (cached for a week).
 	 *
 	 * @param string $league_id League id.

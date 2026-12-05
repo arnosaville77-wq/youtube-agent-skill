@@ -285,7 +285,7 @@ final class Demo_Clock {
 	 * @return bool Whether anything changed.
 	 */
 	private static function apply( $id, array $state ) {
-		$meta = array(
+		$meta    = array(
 			'_sa_status'     => $state['status'],
 			'_sa_status_raw' => $state['status_raw'],
 			'_sa_elapsed'    => null === $state['elapsed'] ? '' : (string) $state['elapsed'],

@@ -218,6 +218,39 @@ final class Importer {
 	}
 
 	/**
+	 * Create or update the clubs of a league with their official crests
+	 * (used by the crest review page). New or changed crests wait for the
+	 * site owner's approval before they are shown.
+	 *
+	 * @param array  $teams Normalized teams (external_id, name, logo, country).
+	 * @param string $sport Sport slug.
+	 * @return int Number of clubs handled.
+	 */
+	public function save_teams( array $teams, $sport = 'football' ) {
+		$count = 0;
+		foreach ( $teams as $team ) {
+			if ( empty( $team['name'] ) ) {
+				continue;
+			}
+			$team_id = $this->ensure_team(
+				array(
+					'external_id' => (string) ( $team['external_id'] ?? '' ),
+					'name'        => (string) $team['name'],
+					'logo'        => (string) ( $team['logo'] ?? '' ),
+					'country'     => (string) ( $team['country'] ?? '' ),
+				),
+				$sport
+			);
+			if ( $team_id && ! empty( $team['logo'] ) ) {
+				$this->refresh_logo( $team_id, (string) $team['logo'] );
+			}
+			$count += $team_id ? 1 : 0;
+		}
+		Repository::bump_version();
+		return $count;
+	}
+
+	/**
 	 * Store a new provider logo URL when it changed (rebrands, new crests),
 	 * dropping the cached local copy so it is downloaded again.
 	 *
@@ -232,6 +265,8 @@ final class Importer {
 		}
 		update_post_meta( $post_id, '_sa_logo_url', $url );
 		delete_post_meta( $post_id, '_sa_logo_local' );
+		// A new crest (rebrand) waits for approval again.
+		delete_post_meta( $post_id, \SportsArena\Core\Admin\Logo_Review::META );
 	}
 
 	/**
