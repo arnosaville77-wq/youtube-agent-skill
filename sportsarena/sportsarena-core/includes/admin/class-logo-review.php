@@ -54,18 +54,23 @@ final class Logo_Review {
 	}
 
 	/**
-	 * Whether the provider crest of a post may be shown on the site.
-	 * Club crests and competition emblems need approval when the review
-	 * setting is on.
+	 * Whether the official logo of a post may be shown on the site.
+	 * By default every official logo shows and only the ones rejected on
+	 * the review page are hidden. With the review setting on, club crests
+	 * and competition emblems show only once approved.
 	 *
 	 * @param int $post_id Team or competition ID.
 	 * @return bool
 	 */
 	public static function approved( $post_id ) {
-		if ( ! Options::get( 'review_logos' ) || ! in_array( get_post_type( $post_id ), array( Post_Types::TEAM, Post_Types::COMPETITION ), true ) ) {
+		if ( ! in_array( get_post_type( $post_id ), array( Post_Types::TEAM, Post_Types::COMPETITION ), true ) ) {
 			return true;
 		}
-		return '1' === (string) get_post_meta( $post_id, self::META, true );
+		$decision = (string) get_post_meta( $post_id, self::META, true );
+		if ( ! Options::get( 'review_logos' ) ) {
+			return '0' !== $decision;
+		}
+		return '1' === $decision;
 	}
 
 	/**
@@ -358,7 +363,7 @@ final class Logo_Review {
 			$status = 'pending';
 		}
 		$tabs                 = array(
-			'pending'  => __( 'بانتظار موافقتك', 'sportsarena-core' ),
+			'pending'  => Options::get( 'review_logos' ) ? __( 'بانتظار موافقتك', 'sportsarena-core' ) : __( 'لم تُراجَع بعد (ظاهرة)', 'sportsarena-core' ),
 			'approved' => __( 'معتمدة (ظاهرة في الموقع)', 'sportsarena-core' ),
 			'rejected' => __( 'مرفوضة', 'sportsarena-core' ),
 		);
@@ -400,6 +405,9 @@ final class Logo_Review {
 					<?php esc_html_e( 'لم يُدخل مفتاح API-Football بعد: سيُحضَّر الآن ما في الدليل المدمج فقط. لإحضار كل الأندية أدخل المفتاح في صفحة «البيانات والمزامنة» ثم عد إلى هنا.', 'sportsarena-core' ); ?>
 					<a href="<?php echo esc_url( admin_url( 'admin.php?page=sportsarena' ) ); ?>"><?php esc_html_e( 'فتح الإعدادات', 'sportsarena-core' ); ?></a>
 				</p></div>
+			<?php endif; ?>
+			<?php if ( ! Options::get( 'review_logos' ) ) : ?>
+				<div class="notice notice-info inline"><p><?php esc_html_e( 'الشعارات الرسمية ظاهرة الآن في الموقع دون انتظار موافقة. ارفض أي شعار لا تريده فيختفي ويحل محله شعار الموقع الخاص. لتشترط الموافقة قبل ظهور أي شعار فعّل «اعتماد الشعارات الرسمية قبل ظهورها» في الإعدادات.', 'sportsarena-core' ); ?></p></div>
 			<?php endif; ?>
 			<?php if ( ! Options::get( 'allow_logos' ) ) : ?>
 				<div class="notice notice-warning inline"><p><?php esc_html_e( 'خيار «عرض شعارات المزوّد» متوقف، فلن يظهر أي شعار معتمد حتى تفعّله.', 'sportsarena-core' ); ?></p></div>

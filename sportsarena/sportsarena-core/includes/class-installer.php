@@ -82,6 +82,22 @@ final class Installer {
 			self::drop_external_demo_logos();
 			update_option( 'sportsarena_club_crests', 1, false );
 		}
+		if ( ! get_option( 'sportsarena_official_logos' ) ) {
+			// The site owner approved the official logos: every club and
+			// competition gets its official logo and it shows right away.
+			// Logos can still be rejected one by one on the review page, or
+			// the approval step turned back on in the settings.
+			$general = get_option( Options::GENERAL );
+			if ( is_array( $general ) ) {
+				$general['review_logos'] = 0;
+				$general['allow_logos']  = 1;
+				update_option( Options::GENERAL, $general );
+			}
+			Data\Competition_Logos::backfill();
+			Data\Club_Logos::backfill();
+			Repository::bump_version();
+			update_option( 'sportsarena_official_logos', 1, false );
+		}
 	}
 
 	/**

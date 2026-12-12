@@ -412,6 +412,10 @@ final class Importer {
 			}
 			return $post_id;
 		}
+		if ( empty( $t['logo'] ) && 'football' === $sport ) {
+			// No crest from the source: the official one from the built-in list.
+			$t['logo'] = Club_Logos::url( (string) $t['name'] );
+		}
 		$slug = sanitize_title( $t['name'] );
 		if ( get_page_by_path( $slug, OBJECT, Post_Types::TEAM ) ) {
 			$slug = sanitize_title( $t['name'] . '-' . $sport );
