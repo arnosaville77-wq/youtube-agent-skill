@@ -135,6 +135,30 @@
 		document.cookie = 'sa_favs=' + cookie + ';path=/;max-age=31536000;SameSite=Lax' + ( location.protocol === 'https:' ? ';Secure' : '' );
 	}
 
+	// The favourites page is built on the server from the favourites cookie:
+	// after a change, fetch it again and swap the list in place (never a
+	// full-page reload).
+	function refreshFavPage() {
+		var page = document.querySelector( '[data-sa-favpage]' );
+		if ( ! page || ! window.fetch || ! window.DOMParser ) {
+			return;
+		}
+		fetch( window.location.href, { credentials: 'same-origin', cache: 'no-store' } )
+			.then( function ( r ) {
+				return r.ok ? r.text() : '';
+			} )
+			.then( function ( html ) {
+				var fresh = html ? new DOMParser().parseFromString( html, 'text/html' ).querySelector( '[data-sa-favpage]' ) : null;
+				if ( ! fresh ) {
+					return;
+				}
+				page.innerHTML = fresh.innerHTML;
+				localizeAll( page );
+				syncStars();
+			} )
+			.catch( function () {} );
+	}
+
 	function syncStars() {
 		document.querySelectorAll( '.sa-fav[data-sa-fav]' ).forEach( function ( btn ) {
 			btn.setAttribute( 'aria-pressed', isFav( btn.getAttribute( 'data-sa-fav' ), btn.getAttribute( 'data-id' ) ) ? 'true' : 'false' );
@@ -213,9 +237,7 @@
 		syncStars();
 		renderFavs();
 		document.querySelectorAll( '[data-sa-mc]' ).forEach( filterMc );
-		if ( document.querySelector( '[data-sa-favpage]' ) ) {
-			window.location.reload();
-		}
+		refreshFavPage();
 	} );
 
 	/* ---------- Match centre: status tabs + sport chips ---------- */
@@ -316,9 +338,7 @@
 	renderFavs();
 	if ( document.cookie.indexOf( 'sa_favs=' ) === -1 && Object.keys( favs.match ).length + Object.keys( favs.team ).length + Object.keys( favs.competition ).length ) {
 		saveFavs();
-		if ( document.querySelector( '[data-sa-favpage]' ) ) {
-			window.location.reload();
-		}
+		refreshFavPage();
 	}
 
 	/* ---------- Date picker ---------- */
